@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2 - Pruebas Escritas y Metodología</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .content-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .key-takeaway {
+            background-color: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+        /* Estilos para el acordeón */
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #374151;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-header svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header svg {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Botón para volver al inicio -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Volver al Menú Principal
+            </a>
+        </div>
+
+        <!-- Encabezado del Módulo -->
+        <header class="mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Módulo 2: Pruebas Escritas – Estructura y Metodología</h1>
+            <p class="text-lg text-gray-400">Comprende cómo serás evaluado para prepararte estratégicamente.</p>
+        </header>
+
+        <main>
+            <!-- Sección 1: Tipos de Pruebas -->
+            <section id="tipos-pruebas">
+                <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">Tipos de Pruebas y Ponderación</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Card Funcionales -->
+                    <div class="content-card text-center">
+                        <h3 class="text-xl font-bold text-blue-400 mb-2">Competencias Funcionales</h3>
+                        <p class="text-5xl font-bold text-white">60%</p>
+                        <p class="text-red-400 font-semibold mt-2">Eliminatoria</p>
+                        <p class="text-gray-300 mt-3 text-sm">Evalúa tus conocimientos y habilidades para el cargo. Debes obtener más de 65/100 para continuar.</p>
+                    </div>
+                    <!-- Card Comportamentales -->
+                    <div class="content-card text-center">
+                        <h3 class="text-xl font-bold text-blue-400 mb-2">Competencias Comportamentales</h3>
+                        <p class="text-5xl font-bold text-white">20%</p>
+                        <p class="text-green-400 font-semibold mt-2">Clasificatoria</p>
+                        <p class="text-gray-300 mt-3 text-sm">Mide tus actitudes y habilidades del "ser". Tu puntaje suma, pero no te elimina del proceso.</p>
+                    </div>
+                    <!-- Card Antecedentes -->
+                    <div class="content-card text-center">
+                        <h3 class="text-xl font-bold text-blue-400 mb-2">Valoración de Antecedentes</h3>
+                        <p class="text-5xl font-bold text-white">20%</p>
+                        <p class="text-green-400 font-semibold mt-2">Clasificatoria</p>
+                        <p class="text-gray-300 mt-3 text-sm">Asigna puntaje a tu formación y experiencia adicionales a los requisitos mínimos del cargo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección 2: Competencias Comportamentales -->
+            <section id="competencias-comportamentales" class="mt-12">
+                <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">Detalle de Competencias Comportamentales</h2>
+                <p class="text-gray-300 mb-6">Esta prueba evalúa las "competencias del ser", basadas en el Decreto 815 de 2018. Haz clic en cada competencia para ver su definición y conductas asociadas.</p>
+                
+                <div class="space-y-4" id="accordion-container">
+                    <!-- Acordeón para Competencias Nivel Profesional -->
+                    <div class="accordion-item bg-gray-800 rounded-lg">
+                        <div class="accordion-header flex justify-between items-center p-4">
+                            <h3 class="text-lg font-semibold text-white">Nivel Profesional</h3>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                        <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                            <ul class="list-disc list-inside space-y-3 mt-4">
+                                <li><strong>Aporte técnico profesional:</strong> Aporta soluciones alternativas en sus saberes específicos.</li>
+                                <li><strong>Comunicación efectiva:</strong> Establece comunicación positiva, utiliza canales claros y redacta con claridad.</li>
+                                <li><strong>Gestión de procedimientos:</strong> Revisa procedimientos para mejorar tiempos y resultados, anticipando soluciones.</li>
+                                <li><strong>Instrumentación de decisiones:</strong> Toma decisiones con base en información válida y rigurosa.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón para Competencias Nivel Técnico -->
+                     <div class="accordion-item bg-gray-800 rounded-lg">
+                        <div class="accordion-header flex justify-between items-center p-4">
+                            <h3 class="text-lg font-semibold text-white">Nivel Técnico</h3>
+                             <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                        <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                            <ul class="list-disc list-inside space-y-3 mt-4">
+                                <li><strong>Confiabilidad técnica:</strong> Desarrolla actividades acorde a las instrucciones recibidas.</li>
+                                <li><strong>Disciplina:</strong> Se adapta a las políticas institucionales y genera información acorde con los procesos.</li>
+                                <li><strong>Responsabilidad:</strong> Asume eficientemente las tareas encomendadas.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Acordeón para Competencias Nivel Asistencial -->
+                     <div class="accordion-item bg-gray-800 rounded-lg">
+                        <div class="accordion-header flex justify-between items-center p-4">
+                            <h3 class="text-lg font-semibold text-white">Nivel Asistencial</h3>
+                             <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                        <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                             <ul class="list-disc list-inside space-y-3 mt-4">
+                                <li><strong>Colaboración:</strong> Articula sus actuaciones con las de otros y ayuda a sus compañeros.</li>
+                                <li><strong>Manejo de la información:</strong> Maneja con responsabilidad la información personal e institucional.</li>
+                                <li><strong>Relaciones interpersonales:</strong> Establece y mantiene relaciones cordiales y efectivas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección 3: Metodología y Guías -->
+            <section id="metodologia" class="mt-12">
+                 <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">Metodología y Preparación</h2>
+                 <div class="content-card">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Metodología de Juicio Situacional</h3>
+                    <p class="text-gray-300">Ambas pruebas escritas utilizan esta metodología. La estructura es:</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 mt-4">
+                        <li>Cada pregunta inicia con un <strong>caso hipotético</strong> que debes analizar.</li>
+                        <li>Las preguntas tienen un enunciado y <strong>tres opciones de respuesta</strong>.</li>
+                        <li>Solo una opción es correcta; las otras son "distractores". La clave es elegir la <strong>respuesta más completa</strong>.</li>
+                    </ul>
+                 </div>
+                 <div class="content-card">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Guías de Orientación y Citación</h3>
+                    <div class="key-takeaway">
+                        <p class="font-semibold">¡Acción Clave!</p>
+                        <p class="text-gray-200">Consulta las <strong>Guías de Orientación al Aspirante</strong> publicadas por la CNSC. Detallan la metodología y los ejes temáticos que serán evaluados.</p>
+                    </div>
+                    <p class="text-gray-300 mt-4">La citación (fecha, hora y lugar) se informará en la web de la CNSC y en tu cuenta de SIMO con al menos <strong>cinco días hábiles</strong> de anticipación.</p>
+                 </div>
+            </section>
+
+            <!-- Gamificación: Botón de Completado -->
+            <div class="mt-12 text-center">
+                 <button id="complete-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105">
+                    Marcar Módulo como Completado
+                </button>
+                <p id="completion-message" class="text-green-400 mt-4 font-semibold hidden">¡Excelente! Has finalizado el Módulo 2.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Lógica para el acordeón
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            header.addEventListener('click', () => {
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    content.style.maxHeight = '0px';
+                }
+            });
+        });
+
+        // Lógica para el botón de completado
+        document.getElementById('complete-button').addEventListener('click', function() {
+            this.textContent = 'Módulo Completado ✓';
+            this.disabled = true;
+            this.classList.remove('bg-green-600', 'hover:bg-green-700');
+            this.classList.add('bg-gray-500', 'cursor-not-allowed');
+            document.getElementById('completion-message').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
+

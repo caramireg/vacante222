@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 - Conocimientos y Competencias</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .content-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        /* Estilos para el acordeón */
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #374151;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-header svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header svg {
+            transform: rotate(90deg);
+        }
+        .simulacro-btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .simulacro-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Botón para volver al inicio -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Volver al Menú Principal
+            </a>
+        </div>
+
+        <!-- Encabezado del Módulo -->
+        <header class="mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Módulo 3: Contenido – Conocimientos y Competencias</h1>
+            <p class="text-lg text-gray-400">Domina los temas y habilidades clave para tu éxito en las pruebas.</p>
+        </header>
+
+        <main>
+            <!-- Sección I: Competencias Básicas y Funcionales -->
+            <section id="competencias-funcionales">
+                <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">I. Competencias Básicas y Funcionales (Conocimientos)</h2>
+                <div class="content-card">
+                    <p class="text-gray-300 mb-6">Esta prueba <strong>eliminatoria</strong> mide tu capacidad para aplicar conocimientos. Los temas se definen en la OPEC de tu cargo en SIMO. A continuación, se detallan los temas más relevantes.</p>
+                    <div class="space-y-2">
+                        <!-- Acordeón de temas funcionales -->
+                        <div class="accordion-item bg-gray-800 rounded-lg">
+                            <div class="accordion-header flex justify-between items-center p-4">
+                                <span class="font-medium text-white">Contratación Estatal</span>
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </div>
+                            <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                                <ul class="list-disc list-inside space-y-2 mt-4">
+                                    <li><strong>Etapas:</strong> Precontractual (estudio de mercado), Contractual (ejecución, adiciones, prórrogas) y Postcontractual (liquidación).</li>
+                                    <li><strong>Plan Anual de Adquisiciones:</strong> Lista de bienes, obras y servicios a adquirir, detallando necesidad, valor y modalidad.</li>
+                                    <li><strong>Modalidades de Selección:</strong> Licitación Pública, Selección Abreviada, Contratación Directa, Concurso de Méritos.</li>
+                                    <li><strong>Modificaciones:</strong> Se realizan a través de adendas antes del vencimiento del plazo para ofertar.</li>
+                                    <li><strong>Audiencias Obligatorias:</strong> Asignación de Riesgos y Adjudicación.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-gray-800 rounded-lg">
+                            <div class="accordion-header flex justify-between items-center p-4">
+                                <span class="font-medium text-white">Gestión Documental y Archivo</span>
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </div>
+                            <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                               <ul class="list-disc list-inside space-y-2 mt-4">
+                                    <li><strong>Principios:</strong> Planeación, eficiencia, economía, control, transparencia, oportunidad, entre otros.</li>
+                                    <li><strong>Reserva Legal:</strong> La reserva sobre cualquier documento cesa a los 30 años de su expedición.</li>
+                                    <li><strong>Tipos de Procesos:</strong> Estratégicos (políticas), Misionales (razón de ser de la entidad), de Apoyo (recursos) y de Evaluación (medición).</li>
+                                    <li><strong>Documentos deteriorados:</strong> Se debe suministrar la información mediante un sistema de reproducción que no afecte su conservación.</li>
+                                </ul>
+                            </div>
+                        </div>
+                         <div class="accordion-item bg-gray-800 rounded-lg">
+                            <div class="accordion-header flex justify-between items-center p-4">
+                                <span class="font-medium text-white">Atención al Ciudadano y Derecho de Petición</span>
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </div>
+                            <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                               <ul class="list-disc list-inside space-y-2 mt-4">
+                                    <li><strong>Principios de Atención:</strong> Actitud amigable, escucha atenta, no interrupción, explicaciones claras.</li>
+                                    <li><strong>Atención Preferencial:</strong> Prioridad a adultos mayores, mujeres embarazadas, niños, personas con discapacidad, etc. (Niños primero).</li>
+                                    <li><strong>Términos de Respuesta Peticiones:</strong> Documentos e información (10 días hábiles), Peticiones generales (15 días hábiles), Consultas (30 días hábiles).</li>
+                                    <li><strong>Incompetencia de la Entidad:</strong> Si la entidad no es competente, debe remitir la petición en 5 días al responsable e informar al ciudadano.</li>
+                                     <li><strong>Falta de Requisitos:</strong> Se debe requerir al peticionario en 10 días para que complete en un mes. Si no lo hace, se decreta el desistimiento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección II: Habilidades y Destrezas -->
+            <section id="habilidades-destrezas" class="mt-12">
+                <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">II. Habilidades y Destrezas para la Función Pública</h2>
+                 <div class="content-card">
+                    <p class="text-gray-300 mb-6">Esta sección se enfoca en fortalecer habilidades básicas que se incluyen con regularidad en los concursos.</p>
+                     <div class="space-y-2">
+                        <div class="accordion-item bg-gray-800 rounded-lg">
+                            <div class="accordion-header flex justify-between items-center p-4">
+                                <span class="font-medium text-white">Herramientas Ofimáticas</span>
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </div>
+                            <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                               <p class="mt-4"><strong>Atajos Clave en Word:</strong></p>
+                               <ul class="list-disc list-inside ml-4">
+                                   <li>Guardar: Ctrl + G</li>
+                                   <li>Centrar texto: Ctrl + T</li>
+                                   <li>Deshacer: Ctrl + Z</li>
+                                   <li>Seleccionar todo: Ctrl + E</li>
+                                   <li>Copiar formato: Ctrl + Mayús + C</li>
+                                   <li>Pegar formato: Ctrl + Mayús + V</li>
+                               </ul>
+                               <p class="mt-4"><strong>Funciones Clave en Excel:</strong></p>
+                               <ul class="list-disc list-inside ml-4">
+                                   <li><strong>BDCONTARA:</strong> Contar celdas no vacías que cumplen un criterio.</li>
+                                   <li><strong>MAX:</strong> Obtener el valor máximo de un rango.</li>
+                                   <li><strong>PROMEDIO:</strong> Calcular la media aritmética.</li>
+                               </ul>
+                            </div>
+                        </div>
+                         <div class="accordion-item bg-gray-800 rounded-lg">
+                            <div class="accordion-header flex justify-between items-center p-4">
+                                <span class="font-medium text-white">Comprensión Lectora y Ortografía</span>
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </div>
+                            <div class="accordion-content px-4 pb-4 text-gray-300 border-t border-gray-700">
+                               <ul class="list-disc list-inside space-y-2 mt-4">
+                                   <li><strong>Tipos de Textos:</strong> Argumentativo (defiende una tesis), Expositivo (explica objetivamente), Narrativo y Descriptivo.</li>
+                                   <li><strong>Acentuación:</strong> Las palabras esdrújulas (acento en la antepenúltima sílaba) siempre llevan tilde.</li>
+                                   <li><strong>Uso de porqué/por qué/porque:</strong> Distinguir entre sustantivo (el porqué), interrogación (¿por qué?) y causa (porque).</li>
+                                   <li><strong>Punto Seguido:</strong> Separa enunciados independientes pero relacionados dentro de un mismo párrafo.</li>
+                               </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: Simulacros Prácticos -->
+            <section id="simulacros" class="mt-12">
+                <h2 class="text-2xl font-semibold text-white border-b-2 border-blue-500 pb-2 mb-6">III. Simulacros Prácticos</h2>
+                <p class="text-gray-300 mb-6 text-center">¡Es hora de poner a prueba tus conocimientos! Selecciona un simulacro para comenzar.</p>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <a href="simulacro_conocimientos_generales.html" class="simulacro-btn block bg-blue-600 p-6 rounded-lg text-white font-semibold hover:bg-blue-700">Conocimientos Generales de la Función Pública</a>
+                    <a href="simulacro_conocimientos_especificos.html" class="simulacro-btn block bg-blue-600 p-6 rounded-lg text-white font-semibold hover:bg-blue-700">Prueba de Conocimientos Específicos</a>
+                    <a href="simulacro_comportamentales.html" class="simulacro-btn block bg-blue-600 p-6 rounded-lg text-white font-semibold hover:bg-blue-700">Pruebas Comportamentales</a>
+                </div>
+            </section>
+
+            <!-- Gamificación: Botón de Completado -->
+            <div class="mt-12 text-center">
+                 <button id="complete-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105">
+                    Marcar Módulo como Completado
+                </button>
+                <p id="completion-message" class="text-green-400 mt-4 font-semibold hidden">¡Felicidades! Has completado el Módulo 3.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Lógica para el acordeón
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            header.addEventListener('click', () => {
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    content.style.maxHeight = '0px';
+                }
+            });
+        });
+
+        // Lógica para el botón de completado
+        document.getElementById('complete-button').addEventListener('click', function() {
+            this.textContent = 'Módulo Completado ✓';
+            this.disabled = true;
+            this.classList.remove('bg-green-600', 'hover:bg-green-700');
+            this.classList.add('bg-gray-500', 'cursor-not-allowed');
+            document.getElementById('completion-message').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
+

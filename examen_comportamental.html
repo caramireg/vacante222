@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Prueba Comportamental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #111827; color: #f9fafb; }
+        .quiz-container { background-color: #1f2937; border: 1px solid #374151; }
+        .option-btn:hover:not(:disabled) { background-color: #374151; }
+        .option-btn.correct { background-color: #10b981; border-color: #059669; }
+        .option-btn.incorrect { background-color: #ef4444; border-color: #dc2626; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Examen: Prueba Comportamental</h1>
+            <a href="modulo_examen_final.html" class="inline-flex items-center text-blue-400 hover:text-blue-300">Volver al Examen Final</a>
+        </header>
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300"></div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+            <div id="question-card">
+                <p id="question-situation" class="text-gray-400 mb-4 p-4 bg-gray-900/50 rounded-md"></p>
+                <h3 class="text-xl font-semibold mb-6 text-white">Usted decide:</h3>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg">Siguiente</button>
+            </div>
+        </div>
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Prueba Finalizada!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+            { situation: "Su área de trabajo ha recibido quejas sobre la lentitud en la aprobación de documentos debido a un procedimiento obsoleto.", options: ["Comunicar a su jefe la situación y esperar instrucciones.", "Investigar el procedimiento, identificar mejoras y proponer alternativas basadas en su conocimiento técnico.", "Priorizar los documentos más urgentes para reducir el impacto de las quejas."], answer: "Investigar el procedimiento, identificar mejoras y proponer alternativas basadas en su conocimiento técnico." },
+            { situation: "Durante una reunión, se presenta un informe con datos que, según su experticia, contienen inconsistencias significativas.", options: ["Permite que la discusión continúe, esperando que otro colega note las inconsistencias.", "Cuestiona la validez de los datos de forma general sin ofrecer una explicación detallada.", "Interviene constructivamente, señalando las inconsistencias con argumentos técnicos sólidos."], answer: "Interviene constructivamente, señalando las inconsistencias con argumentos técnicos sólidos." },
+            { situation: "Un compañero expresa frustración por no entender una nueva herramienta de análisis necesaria para un proyecto urgente.", options: ["Le sugiere que busque tutoriales en línea en su tiempo libre.", "Se ofrece a realizar sesiones de apoyo cortas y focalizadas para él y otros compañeros.", "Informa al jefe sobre la dificultad del compañero."], answer: "Se ofrece a realizar sesiones de apoyo cortas y focalizadas para él y otros compañeros." },
+            { situation: "Se le asigna redactar un comunicado oficial de alta complejidad técnica para la ciudadanía.", options: ["Redacta el comunicado con el lenguaje técnico preciso.", "Solicita a un colega que revise solo la gramática y ortografía.", "Se esfuerza por traducir los conceptos técnicos a un lenguaje claro y accesible."], answer: "Se esfuerza por traducir los conceptos técnicos a un lenguaje claro y accesible." },
+            { situation: "Ha identificado una oportunidad para implementar una nueva metodología que mejoraría la eficiencia, pero implicaría un cambio significativo para varios compañeros.", options: ["Espera una directriz de la dirección para presentar su propuesta.", "Comenta la idea informalmente con algunos compañeros.", "Prepara un análisis de la propuesta con beneficios, costos y un plan de implementación para presentar a su superior."], answer: "Prepara un análisis de la propuesta con beneficios, costos y un plan de implementación para presentar a su superior." },
+            { situation: "Recibe una solicitud urgente de otra área que requiere información técnica detallada de su parte para una decisión crítica.", options: ["Responde que la información no está disponible inmediatamente.", "Prioriza la búsqueda y análisis de la información, aplicando su experticia para entregar una respuesta precisa y oportuna.", "Remite la solicitud a un compañero con más antigüedad."], answer: "Prioriza la búsqueda y análisis de la información, aplicando su experticia para entregar una respuesta precisa y oportuna." },
+            { situation: "Un nuevo sistema de gestión ha generado resistencia. Usted domina el sistema y observa que algunos compañeros cometen errores recurrentes.", options: ["Sigue las reglas sin preocuparse por los errores de los demás.", "Se acerca proactivamente a los compañeros con dificultades, ofreciendo su ayuda y compartiendo trucos.", "Notifica a su superior sobre la falta de adaptación de los compañeros."], answer: "Se acerca proactivamente a los compañeros con dificultades, ofreciendo su ayuda y compartiendo trucos." },
+            { situation: "Debe evaluar propuestas de proveedores. Identifica que una, aunque cumple los requisitos, tiene un costo excesivamente bajo que le genera dudas.", options: ["Acepta la propuesta de menor costo.", "Profundiza en el análisis, buscando información adicional y proyectando riesgos antes de emitir una recomendación.", "Desestima la propuesta directamente por ser 'demasiado buena para ser verdad'."], answer: "Profundiza en el análisis, buscando información adicional y proyectando riesgos antes de emitir una recomendación." },
+            { situation: "La normativa de su sector ha cambiado. Su jefe le pide que 'vea qué se puede hacer' para cumplir.", options: ["Espera a que la entidad implemente una capacitación formal.", "Toma la iniciativa de estudiar la nueva normativa, diseñar las actualizaciones necesarias y proponer un cronograma.", "Solicita a su jefe que le asigne un equipo de trabajo."], answer: "Toma la iniciativa de estudiar la nueva normativa, diseñar las actualizaciones necesarias y proponer un cronograma." },
+            { situation: "En una reunión, un colega interrumpe constantemente sus explicaciones con preguntas irrelevantes.", options: ["Ignora las interrupciones y trata de continuar.", "Aborda al colega en privado y respetuosamente después de la reunión para sugerir una mejor manera de interactuar.", "Responde brevemente a cada interrupción, aunque pierda tiempo."], answer: "Aborda al colega en privado y respetuosamente después de la reunión para sugerir una mejor manera de interactuar." },
+            { situation: "Un compañero propone una solución ingeniosa pero riesgosa para un proyecto con obstáculos técnicos.", options: ["Apoya la solución porque es innovadora.", "Evalúa la viabilidad técnica y los riesgos, y presenta una perspectiva objetiva al equipo.", "Deja que el equipo decida, sin expresar una opinión fuerte."], answer: "Evalúa la viabilidad técnica y los riesgos, y presenta una perspectiva objetiva al equipo." },
+            { situation: "Debe preparar un informe de gestión con libertad total en el formato y contenido.", options: ["Prepara un informe estándar, resumiendo las actividades.", "Diseña un informe que utiliza indicadores clave de desempeño y un análisis de impacto.", "Se enfoca en la cantidad de tareas completadas."], answer: "Diseña un informe que utiliza indicadores clave de desempeño y un análisis de impacto." },
+            { situation: "Un ciudadano se queja por un trámite demorado. Usted confirma que el retraso se debe a un cuello de botella en otra dependencia.", options: ["Responde al ciudadano que la demora es responsabilidad de otra dependencia.", "Comunica al ciudadano el motivo del retraso, explica las acciones a tomar y escala el problema internamente.", "Prioriza la queja para darle una solución rápida, sin abordar el problema de fondo."], answer: "Comunica al ciudadano el motivo del retraso, explica las acciones a tomar y escala el problema internamente." },
+            { situation: "Ha notado que una herramienta digital en su área no está optimizada y requiere pasos manuales repetitivos.", options: ["Continúa utilizando la herramienta actual.", "Investiga una alternativa, compara funcionalidades y presenta una propuesta formal para su adopción.", "Sugiere a sus compañeros que prueben la alternativa por su cuenta."], answer: "Investiga una alternativa, compara funcionalidades y presenta una propuesta formal para su adopción." },
+            { situation: "Su superior le pide una recomendación sobre un proyecto, basándose en un informe preliminar que usted considera incompleto.", options: ["Hace la recomendación, señalando las debilidades del informe.", "Solicita tiempo adicional para realizar un análisis más profundo y recopilar datos válidos.", "Se niega a dar una recomendación."], answer: "Solicita tiempo adicional para realizar un análisis más profundo y recopilar datos válidos." },
+            { situation: "Debe presentar los resultados de un proyecto a un público diverso (expertos y directivos no especializados).", options: ["Se enfoca en los detalles técnicos para los expertos.", "Prepara dos presentaciones separadas.", "Diseña una presentación que balancea el rigor técnico con la claridad conceptual."], answer: "Diseña una presentación que balancea el rigor técnico con la claridad conceptual." },
+            { situation: "En su equipo, hay discrepancias recurrentes sobre la mejor manera de abordar tareas.", options: ["Realiza las tareas a su manera, demostrando con el ejemplo.", "Propone una reunión para discutir los enfoques y buscar un consenso sobre un procedimiento estandarizado.", "Espera que la gerencia intervenga."], answer: "Propone una reunión para discutir los enfoques y buscar un consenso sobre un procedimiento estandarizado." },
+            { situation: "Un nuevo colega tiene dificultades para comprender los procesos internos.", options: ["Asume que el colega eventualmente se adaptará.", "Se ofrece para ser su mentor, brindando orientación y acompañamiento.", "Pasa por alto la situación, enfocado en sus propias responsabilidades."], answer: "Se ofrece para ser su mentor, brindando orientación y acompañamiento." },
+            { situation: "Su jefe le pide que investigue y recomiende si una inversión en una nueva tecnología costosa es justificada.", options: ["Se basa en la información proporcionada por los vendedores.", "Realiza un estudio exhaustivo de costo-beneficio, evalúa la pertinencia y consulta a expertos.", "Sugiere posponer la decisión."], answer: "Realiza un estudio exhaustivo de costo-beneficio, evalúa la pertinencia y consulta a expertos." },
+            { situation: "Ha detectado que un protocolo de seguridad de la información en su área es vulnerable.", options: ["Reporta la vulnerabilidad a la mesa de ayuda técnica.", "Analiza el alcance, investiga soluciones y presenta a su superior un informe con recomendaciones.", "Se asegura de que sus propios datos estén protegidos."], answer: "Analiza el alcance, investiga soluciones y presenta a su superior un informe con recomendaciones." },
+            { situation: "Un compañero le pide ayuda para resolver un problema técnico complejo fuera de su área de especialización.", options: ["Le explica que no es su área y lo remite a otro colega.", "Busca información, consulta con expertos y colabora para encontrar una solución.", "Le da consejos generales."], answer: "Busca información, consulta con expertos y colabora para encontrar una solución." },
+            { situation: "En su departamento, hay baja participación en las actividades de capacitación.", options: ["Participa activamente, dando ejemplo.", "Diseña una estrategia de comunicación interna para destacar los beneficios y fomentar la participación.", "Sugiere a la dirección que haga obligatoria la asistencia."], answer: "Diseña una estrategia de comunicación interna para destacar los beneficios y fomentar la participación." },
+            { situation: "Revisa un proyecto de un equipo externo y encuentra deficiencias en la planificación.", options: ["Informa a su jefe sobre las deficiencias.", "Redacta un informe técnico detallado con observaciones y propuestas de corrección.", "Decide corregir las deficiencias usted mismo."], answer: "Redacta un informe técnico detallado con observaciones y propuestas de corrección." },
+            { situation: "Un colega comparte un rumor sobre cambios organizacionales que generarían incertidumbre.", options: ["Escucha el rumor y lo comparte con otros colegas.", "Se abstiene de participar en rumores y espera la comunicación oficial.", "Pregunta directamente al jefe sobre la veracidad del rumor."], answer: "Se abstiene de participar en rumores y espera la comunicación oficial." },
+            { situation: "Recibe una propuesta de colaboración de otra entidad que tiene grandes ventajas pero también desafíos logísticos.", options: ["Acepta la colaboración, confiando en que los desafíos se resolverán.", "Realiza un análisis de beneficios y riesgos, y propone soluciones para los desafíos.", "Rechaza la propuesta debido a los desafíos logísticos."], answer: "Realiza un análisis de beneficios y riesgos, y propone soluciones para los desafíos." },
+            { situation: "Se le presenta un informe estadístico, pero los gráficos y la narrativa no transmiten claramente los hallazgos.", options: ["Acepta el informe tal como está.", "Sugiere la reestructuración del informe, proponiendo nuevos formatos de visualización y una narrativa más concisa.", "Se enfoca en identificar errores menores de formato."], answer: "Sugiere la reestructuración del informe, proponiendo nuevos formatos de visualización y una narrativa más concisa." },
+            { situation: "Su área está desarrollando un nuevo sistema, pero el equipo de desarrollo no considera las necesidades de los usuarios finales.", options: ["Asume que el equipo de desarrollo tiene la mejor visión técnica.", "Inicia un canal de comunicación con los usuarios finales para recopilar sus necesidades y las presenta al equipo.", "Espera que los usuarios finales presenten sus quejas una vez implementado el sistema."], answer: "Inicia un canal de comunicación con los usuarios finales para recopilar sus necesidades y las presenta al equipo." },
+            { situation: "Debe decidir la asignación de recursos limitados para dos proyectos: uno con mayor impacto social y otro con mayor eficiencia económica.", options: ["Prioriza el proyecto con mayor impacto social.", "Prioriza el proyecto con mayor eficiencia económica.", "Analiza exhaustivamente ambos proyectos con criterios objetivos y justifica su decisión con datos rigurosos."], answer: "Analiza exhaustivamente ambos proyectos con criterios objetivos y justifica su decisión con datos rigurosos." },
+            { situation: "Un compañero le pide ayuda para completar un informe, pero usted también tiene un plazo ajustado.", options: ["Le dice que no puede ayudarlo.", "Ofrece una colaboración limitada, ayudándole con una parte específica sin comprometer sus responsabilidades.", "Se ofrece a hacer el informe completo para él."], answer: "Ofrece una colaboración limitada, ayudándole con una parte específica sin comprometer sus responsabilidades." },
+            { situation: "Se ha detectado un error recurrente en el registro de información en un proceso crucial.", options: ["Señala el error a los operadores y espera que corrijan.", "Analiza la causa raíz, desarrolla una guía de procedimiento mejorada y organiza una capacitación.", "Documenta el error y lo incluye en el próximo informe de riesgos."], answer: "Analiza la causa raíz, desarrolla una guía de procedimiento mejorada y organiza una capacitación." }
+        ];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const questionSituation = document.getElementById('question-situation');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionSituation.textContent = `Situación: ${currentQuestion.situation}`;
+            optionsContainer.innerHTML = '';
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerHTML = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+            nextBtn.classList.add('hidden');
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                if (btn.innerHTML === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+            } else {
+                button.classList.add('incorrect');
+            }
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Prueba';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        loadQuestion();
+    </script>
+</body>
+</html>

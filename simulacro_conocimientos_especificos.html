@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro - Conocimientos Específicos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .quiz-container {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+        }
+        .option-btn {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #374151;
+        }
+        .option-btn.correct {
+            background-color: #10b981; /* Green */
+            border-color: #059669;
+        }
+        .option-btn.incorrect {
+            background-color: #ef4444; /* Red */
+            border-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <!-- Encabezado y navegación -->
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Simulacro: Conocimientos Específicos</h1>
+            <a href="modulo3.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Volver al Módulo 3
+            </a>
+        </header>
+
+        <!-- Contenedor del Quiz -->
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <!-- Escenario General -->
+            <div class="mb-8 p-4 bg-gray-800 rounded-lg border-l-4 border-blue-500">
+                <h2 class="font-bold text-lg text-blue-300">Escenario General</h2>
+                <p class="text-gray-300 mt-2 text-sm">La Secretaría de Infraestructura Física del municipio de Pueblo Nuevo está planeando un proyecto ambicioso para modernizar y expandir su infraestructura vial y eléctrica. Este proyecto no solo busca mejorar la movilidad y la calidad del suministro eléctrico, sino también integrar tecnologías avanzadas para una gestión más eficiente y asegurar el cumplimiento de las normativas ambientales y de seguridad. Como Profesional Especializado, su rol será crucial en la formulación, ejecución y supervisión de este proyecto.</p>
+            </div>
+
+            <!-- Progreso y Puntaje -->
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300">Pregunta 1 / 12</div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+
+            <!-- Pregunta -->
+            <div id="question-card">
+                <p id="question-situation" class="text-gray-400 mb-4 p-4 bg-gray-900/50 rounded-md"></p>
+                <h2 id="question-title" class="text-xl font-semibold mb-6 text-white"></h2>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+
+            <!-- Retroalimentación -->
+            <div id="feedback-container" class="mt-6 hidden">
+                <h3 id="feedback-title" class="text-xl font-bold"></h3>
+                <p id="feedback-explanation" class="text-gray-300 mt-2"></p>
+            </div>
+
+            <!-- Navegación del Quiz -->
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Simulacro Finalizado!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <p id="results-summary" class="text-lg text-gray-300 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { situation: "Durante la fase de preparación del proyecto, se ha identificado la necesidad de integrar la gestión de inventarios de materiales y equipos con el sistema de planificación de recursos empresariales existente (SAP).", question: "Considerando su conocimiento en sistemas de información automatizados y SAP, ¿cuál de las siguientes acciones sería la más estratégica para lograr esta integración eficiente?", options: ["Diseñar un nuevo sistema de inventario independiente y exportar datos periódicamente a SAP.", "Implementar el módulo SAP MM (Gestión de Materiales) y SAP PM (Mantenimiento de Planta) para integrar la gestión de inventarios y mantenimiento.", "Contratar una consultoría externa para desarrollar una solución de software a medida.", "Utilizar hojas de cálculo compartidas y realizar actualizaciones manuales."], answer: "Implementar el módulo SAP MM (Gestión de Materiales) y SAP PM (Mantenimiento de Planta) para integrar la gestión de inventarios y mantenimiento.", explanation: "Integrar la gestión de inventarios y mantenimiento directamente a través de los módulos nativos de SAP (MM y PM) es la acción más estratégica porque proporciona una solución robusta, eficiente y centralizada, optimizando los recursos y la toma de decisiones." },
+            { situation: "Su equipo ha identificado varias alternativas para abordar la congestión vehicular. Para presentar la más viable ante el Banco Nacional de Programas y Proyectos (BPIN), es fundamental seguir la Metodología General Ajustada (MGA).", question: "De acuerdo con la MGA, ¿cuál de los siguientes pasos es esencial realizar durante la fase de 'Preparación' para asegurar la calidad y viabilidad de la alternativa seleccionada?", options: ["Definir la problemática y el árbol de objetivos sin estudios técnicos detallados.", "Registrar el proyecto en el BPIN web directamente.", "Realizar estudios técnicos especializados para comparar alternativas, estimar costos y beneficios, y definir el alcance.", "Centrarse únicamente en la evaluación financiera del proyecto."], answer: "Realizar estudios técnicos especializados para comparar alternativas, estimar costos y beneficios, y definir el alcance.", explanation: "La fase de 'Preparación' en la MGA exige la elaboración de estudios técnicos detallados para comparar alternativas, reducir la incertidumbre y decidir cuál es la más adecuada para alcanzar el objetivo propuesto, asegurando la calidad de la formulación." },
+            { situation: "Para elaborar un diagnóstico completo sobre el estado actual de la infraestructura vial y eléctrica, incluyendo deficiencias y necesidades, debe aplicar una metodología de investigación rigurosa.", question: "¿Cuál de las siguientes metodologías de investigación sería la más adecuada para recopilar información técnica y validar las necesidades de la comunidad?", options: ["Investigación puramente teórica, consultando únicamente bibliografía académica.", "Un enfoque mixto que combine análisis de datos técnicos con información cualitativa de la comunidad (grupos focales, encuestas).", "Un estudio de caso único sobre un proyecto similar en otro municipio.", "Realizar un experimento de campo controlando variables."], answer: "Un enfoque mixto que combine análisis de datos técnicos con información cualitativa de la comunidad (grupos focales, encuestas).", explanation: "Un enfoque mixto es el más adecuado porque integra la recolección de datos técnicos objetivos (informes, datos de consumo) con la recopilación de información cualitativa de la comunidad, lo cual se alinea con las responsabilidades del cargo y la complejidad de los proyectos de infraestructura." },
+            { situation: "El proyecto de modernización de la infraestructura debe estar en plena concordancia con el Plan de Desarrollo Municipal y el Plan de Ordenamiento Territorial (POT).", question: "¿Qué implicación fundamental tiene la revisión del Plan de Desarrollo y el POT para el diseño y la implementación de este proyecto?", options: ["Determina la ubicación de los cuartos eléctricos provisionales.", "Define el perfil de las competencias del personal a contratar.", "Establece los lineamientos de uso del suelo, zonas de servidumbre y los objetivos de desarrollo socioeconómico que el proyecto debe satisfacer.", "Regula el proceso de reclamación de los ciudadanos."], answer: "Establece los lineamientos de uso del suelo, zonas de servidumbre y los objetivos de desarrollo socioeconómico que el proyecto debe satisfacer.", explanation: "El Plan de Desarrollo y el POT son marcos normativos esenciales que guían la planificación y ejecución de proyectos de infraestructura, asegurando su coherencia con la visión de desarrollo y el uso del suelo del municipio." },
+            { situation: "El diseño de las nuevas vías y la instalación de postes y redes eléctricas deben considerar el impacto en el espacio público peatonal, según el Manual de Espacio Público recientemente adoptado.", question: "¿Cuál es el propósito principal del Manual de Espacio Público en el contexto de intervenciones urbanas?", options: ["Establecer los requisitos para la certificación de productos eléctricos.", "Indicar los requerimientos técnicos de diseño para las intervenciones en elementos del sistema de espacio público peatonal.", "Definir las responsabilidades de los diseñadores y constructores.", "Regular la ubicación de los semáforos y las señales de tránsito."], answer: "Indicar los requerimientos técnicos de diseño para las intervenciones en elementos del sistema de espacio público peatonal.", explanation: "El Manual de Espacio Público es la guía técnica para el diseño de intervenciones en el espacio público, asegurando que se cumplan criterios específicos para su funcionalidad, calidad y seguridad." },
+            { situation: "Durante la construcción del nuevo alumbrado público, se deben instalar transformadores en postes en zonas rurales, cumpliendo con el Reglamento Técnico de Instalaciones Eléctricas (RETIE).", question: "¿Cuál de los siguientes requisitos debe cumplirse para la instalación de subestaciones tipo poste según el RETIE?", options: ["Pueden instalarse sin encerramiento si superan los 250 kVA.", "Los transformadores de <= 25 kVA en zonas rurales pueden instalarse en postes de madera con resistencia < 510 kgf, si se garantiza la estabilidad mecánica.", "No requieren análisis de esfuerzos si su potencia es inferior a 150 kVA.", "Se prohíbe la instalación de transformadores en postes en zonas urbanas."], answer: "Los transformadores de <= 25 kVA en zonas rurales pueden instalarse en postes de madera con resistencia < 510 kgf, si se garantiza la estabilidad mecánica.", explanation: "Esta afirmación es correcta y se encuentra textualmente en la normativa del RETIE, que permite esta excepción para instalaciones rurales siempre que se realice un análisis de esfuerzos y se garantice la estabilidad." },
+            { situation: "El proyecto contempla la construcción de vías cerca de cuerpos de agua. Es fundamental cumplir con la normativa sanitaria y ambiental vigente.", question: "¿Cuál de los siguientes aspectos es una consideración ambiental clave en el diseño de infraestructura?", options: ["El uso de materiales con altos niveles de bifenilos policlorados (PCB).", "La realización de análisis de impacto ambiental y la búsqueda de alternativas de diseño que minimicen la alteración del medio ambiente.", "La descarga directa de aguas residuales de la construcción en los cuerpos de agua.", "La prohibición de la siembra de árboles nativos en las zonas de servidumbre."], answer: "La realización de análisis de impacto ambiental y la búsqueda de alternativas de diseño que minimicen la alteración del medio ambiente.", explanation: "La gestión ambiental en proyectos de infraestructura se centra en analizar los riesgos y buscar soluciones de diseño que prevengan o minimicen el impacto negativo en el medio ambiente, como lo exige la normativa." },
+            { situation: "Asegurar la durabilidad y funcionalidad de la nueva infraestructura vial requiere una planificación y ejecución adecuadas de su mantenimiento.", question: "¿Cuál es un objetivo clave en la planificación del mantenimiento de la infraestructura vial?", options: ["Realizar mantenimiento correctivo solo cuando se presenten fallas críticas.", "Implementar programas de mantenimiento preventivo que prolonguen la vida útil de las vías.", "Delegar completamente el mantenimiento a los usuarios de la vía.", "Posponer las reparaciones hasta que los daños sean visibles."], answer: "Implementar programas de mantenimiento preventivo que prolonguen la vida útil de las vías.", explanation: "Un enfoque integral de gestión de infraestructura prioriza el mantenimiento preventivo para optimizar el uso de recursos, prolongar la vida útil de los activos y asegurar la prestación continua de servicios." },
+            { situation: "La Secretaría de Infraestructura busca implementar un Sistema de Gestión de Calidad para mejorar la eficiencia y la efectividad en la ejecución de sus proyectos.", question: "De acuerdo con los principios de un Sistema de Gestión de Calidad, ¿qué implica el enfoque basado en procesos?", options: ["Enfocarse exclusivamente en la auditoría externa.", "La determinación y gestión de actividades interrelacionadas para generar valor, y la gestión sistemática de su interacción.", "La asignación de responsabilidades individuales sin coordinación.", "La priorización de la cantidad sobre la calidad de los servicios."], answer: "La determinación y gestión de actividades interrelacionadas para generar valor, y la gestión sistemática de su interacción.", explanation: "El enfoque basado en procesos de un SGC consiste en la gestión sistemática de la interacción e interrelación entre los procesos que conforman el sistema para generar valor y asegurar la calidad." },
+            { situation: "Para monitorear el progreso del proyecto y asegurar el cumplimiento de los objetivos, es fundamental establecer y hacer seguimiento a indicadores de gestión.", question: "¿Qué característica clave debe tener un 'Indicador de Gestión' para ser efectivo?", options: ["Debe ser un dato cualitativo sobre el sentimiento de la comunidad.", "Debe medir únicamente el presupuesto total ejecutado.", "Debe identificar los recursos (físicos, humanos, financieros) y medir la cantidad de acciones, procesos y operaciones realizadas.", "Debe ser complejo y de difícil interpretación."], answer: "Debe identificar los recursos (físicos, humanos, financieros) y medir la cantidad de acciones, procesos y operaciones realizadas.", explanation: "Un indicador de gestión efectivo debe ser una representación cuantitativa que permita medir el avance en el logro de un objetivo, identificando los recursos utilizados y las operaciones realizadas." },
+            { situation: "La Secretaría de Infraestructura, como entidad pública, debe mantener un robusto Sistema de Control Interno (SCI) para asegurar la eficiencia de sus operaciones.", question: "¿Cuál es un propósito clave del Sistema de Control Interno (SCI) y de su componente de Ambiente de Control?", options: ["Delegar la responsabilidad del control de riesgos exclusivamente a la Oficina de Control Interno.", "Establecer la Política de Administración de Riesgos, determinar lineamientos para el direccionamiento estratégico y monitorear indicadores.", "Limitar el seguimiento a los procesos financieros.", "Realizar auditorías solo en respuesta a quejas ciudadanas."], answer: "Establecer la Política de Administración de Riesgos, determinar lineamientos para el direccionamiento estratégico y monitorear indicadores.", explanation: "El SCI y su componente de Ambiente de Control tienen como propósito clave establecer políticas de riesgo, alinear la gestión con la estrategia de la entidad y monitorear indicadores para la toma de decisiones." },
+            { situation: "Para la planificación de la expansión de la red eléctrica, se requiere un análisis espacial que permita identificar zonas de mayor demanda y optimizar la ubicación de nuevas subestaciones.", question: "¿Cómo pueden los Sistemas de Información Geográfica (SIG) apoyar de manera más efectiva este proceso?", options: ["Generando mapas impresos estáticos.", "Proporcionando una plataforma para integrar, analizar y visualizar información geográficamente referenciada.", "Sirviendo únicamente como un repositorio de documentos.", "Utilizando modelos topológicos exclusivamente para diseño arquitectónico."], answer: "Proporcionando una plataforma para integrar, analizar y visualizar información geográficamente referenciada.", explanation: "La capacidad de un SIG para integrar, analizar y visualizar múltiples capas de información georreferenciada es crucial para la toma de decisiones complejas en la planificación de infraestructura." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const questionTitle = document.getElementById('question-title');
+        const questionSituation = document.getElementById('question-situation');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtn = document.getElementById('next-btn');
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+        const resultsSummary = document.getElementById('results-summary');
+
+        function loadQuestion() {
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionTitle.textContent = currentQuestion.question;
+            questionSituation.textContent = currentQuestion.situation;
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+                feedbackTitle.textContent = '¡Correcto!';
+                feedbackTitle.classList.remove('text-red-400');
+                feedbackTitle.classList.add('text-green-400');
+            } else {
+                button.classList.add('incorrect');
+                feedbackTitle.textContent = 'Incorrecto';
+                feedbackTitle.classList.remove('text-green-400');
+                feedbackTitle.classList.add('text-red-400');
+            }
+            
+            feedbackExplanation.textContent = quizData[currentQuestionIndex].explanation;
+            feedbackContainer.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Simulacro';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+            const percentage = (score / quizData.length) * 100;
+            let summaryText = `Obtuviste ${score} de ${quizData.length} respuestas correctas (${percentage.toFixed(1)}%). `;
+            if (percentage >= 70) {
+                summaryText += "¡Excelente trabajo! Demuestras un sólido conocimiento específico.";
+            } else if (percentage >= 50) {
+                summaryText += "¡Buen resultado! Continúa profundizando en estos temas.";
+            } else {
+                summaryText += "Sigue estudiando. Reforzar estos conocimientos es clave para el éxito.";
+            }
+            resultsSummary.textContent = summaryText;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        loadQuestion();
+        nextBtn.classList.add('hidden');
+    </script>
+</body>
+</html>

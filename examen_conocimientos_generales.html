@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Conocimientos Generales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #111827; color: #f9fafb; }
+        .quiz-container { background-color: #1f2937; border: 1px solid #374151; }
+        .option-btn:hover:not(:disabled) { background-color: #374151; }
+        .option-btn.correct { background-color: #10b981; border-color: #059669; }
+        .option-btn.incorrect { background-color: #ef4444; border-color: #dc2626; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Examen: Conocimientos Generales</h1>
+            <a href="modulo_examen_final.html" class="inline-flex items-center text-blue-400 hover:text-blue-300">Volver al Examen Final</a>
+        </header>
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300"></div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+            <div id="question-card">
+                <p id="question-situation" class="text-gray-400 mb-4 p-4 bg-gray-900/50 rounded-md"></p>
+                <h2 id="question-title" class="text-xl font-semibold mb-6 text-white"></h2>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg">Siguiente</button>
+            </div>
+        </div>
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Prueba Finalizada!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+            { situation: "Un nuevo alcalde asume su cargo y busca entender el alcance de la autonomía de su entidad territorial.", question: "¿Qué derecho específico relacionado con los recursos puede ejercer su municipio?", options: ["Decidir unilateralmente sobre la distribución de las rentas nacionales.", "Establecer, recaudar y administrar tributos a favor del orden municipal.", "Gestionar sus propios intereses sin ninguna limitación legal."], answer: "Establecer, recaudar y administrar tributos a favor del orden municipal." },
+            { situation: "Una consultora gubernamental está explicando cómo se clasifican los municipios en Colombia.", question: "¿Qué criterios principales se utilizan para establecer las categorías de los municipios?", options: ["Ubicación geográfica y relevancia histórica.", "Población, recursos fiscales e importancia económica.", "Densidad poblacional y nivel de desarrollo tecnológico."], answer: "Población, recursos fiscales e importancia económica." },
+            { situation: "Un representante de la alcaldía necesita explicar cómo su municipio debe interactuar con otras entidades estatales.", question: "¿Qué implica el principio de coordinación en el ordenamiento territorial?", options: ["Que las autoridades municipales pueden actuar de forma independiente.", "Que deben conciliar su actuación con otras entidades estatales de diferentes niveles.", "Que las entidades de mayor nivel siempre dictarán las acciones a seguir."], answer: "Que deben conciliar su actuación con otras entidades estatales de diferentes niveles." },
+            { situation: "Un joven profesional está investigando las características de los empleos públicos en Colombia.", question: "¿Cuál es la naturaleza de la carrera administrativa en Colombia?", options: ["Todos los empleos son de libre nombramiento y remoción.", "Los empleos son de carrera administrativa, salvo excepciones, y buscan eficiencia y mérito.", "Prioriza la estabilidad laboral sobre la igualdad de oportunidades."], answer: "Los empleos son de carrera administrativa, salvo excepciones, y buscan eficiencia y mérito." },
+            { situation: "Se ha presentado una queja sobre irregularidades en un concurso de méritos.", question: "¿Qué órgano autónomo está encargado de la administración y vigilancia de la carrera de los servidores públicos?", options: ["La Contraloría General de la República.", "La Procuraduría General de la Nación.", "La Comisión Nacional del Servicio Civil (CNSC)."], answer: "La Comisión Nacional del Servicio Civil (CNSC)." },
+            { situation: "Un candidato necesita saber los plazos para aceptar y tomar posesión de un cargo.", question: "¿Cuánto tiempo tiene para aceptar el nombramiento y cuánto tiempo tiene la entidad para dar posesión?", options: ["5 días hábiles para aceptar y 5 para la posesión.", "10 días hábiles para aceptar y 10 para la posesión.", "15 días hábiles para aceptar y 15 para la posesión."], answer: "10 días hábiles para aceptar y 10 para la posesión." },
+            { situation: "Un servidor público ha sido alertado sobre una prohibición específica relacionada con la contratación de personal.", question: "¿Cuál es esa prohibición?", options: ["Recibir más de una asignación del tesoro público.", "Desempeñar simultáneamente más de un empleo público.", "Tener a su servicio personas ajenas a la entidad para labores propias del despacho."], answer: "Tener a su servicio personas ajenas a la entidad para labores propias del despacho." },
+            { situation: "El equipo de contratación está revisando un nuevo proyecto.", question: "¿Cuáles son las tres etapas principales de la contratación estatal?", options: ["Pre-aprobación, Ejecución, Finalización.", "Precontractual, Contractual y Postcontractual.", "Licitación, Adjudicación, Liquidación."], answer: "Precontractual, Contractual y Postcontractual." },
+            { situation: "Un nuevo funcionario se encarga de elaborar el Plan Anual de Adquisiciones.", question: "¿Qué información debe detallar el Plan Anual de Adquisiciones?", options: ["Solo el valor estimado y la modalidad de selección.", "La necesidad, clasificador de bienes, valor estimado, tipo de recursos y modalidad de selección.", "Exclusivamente la lista de proveedores potenciales."], answer: "La necesidad, clasificador de bienes, valor estimado, tipo de recursos y modalidad de selección." },
+            { situation: "Un contratista está calculando su capacidad para participar en una licitación.", question: "¿Cuál es la fórmula para calcular la capacidad residual?", options: ["Presupuesto oficial estimado + Anticipo.", "Presupuesto oficial estimado – Anticipo.", "Presupuesto oficial estimado / Anticipo."], answer: "Presupuesto oficial estimado – Anticipo." },
+            { situation: "Una entidad necesita hacer una corrección a los pliegos de condiciones de una licitación en curso.", question: "¿Cómo y cuándo se realiza la modificación?", options: ["Verbalmente en la audiencia de adjudicación.", "A través de adendas antes del vencimiento del plazo para presentar ofertas.", "En cualquier momento antes de la firma del contrato."], answer: "A través de adendas antes del vencimiento del plazo para presentar ofertas." },
+            { situation: "Una alcaldía necesita adquirir bienes de manera urgente debido a una calamidad pública.", question: "¿Qué se requiere para la contratación directa en este caso?", options: ["Siempre requiere licitación pública.", "El acto declaratorio de urgencia manifiesta suple los estudios previos.", "Solo requiere la aprobación del alcalde sin justificación."], answer: "El acto declaratorio de urgencia manifiesta suple los estudios previos." },
+            { situation: "El equipo de gestión documental está definiendo sus procedimientos.", question: "¿Qué es un documento de archivo?", options: ["Cualquier documento con información financiera.", "Un instrumento que describe cómo funciona un proceso, con sus componentes.", "Solamente documentos históricos de valor cultural."], answer: "Un instrumento que describe cómo funciona un proceso, con sus componentes." },
+            { situation: "Un ciudadano solicita información archivada de hace varias décadas.", question: "¿Cuál es el plazo para que cese la reserva legal sobre un documento?", options: ["10 años.", "20 años.", "30 años."], answer: "30 años." },
+            { situation: "Un nuevo funcionario está recibiendo capacitación sobre cómo interactuar con los ciudadanos.", question: "¿Cuáles son los principios clave para una buena atención?", options: ["Ser conciso, rápido y evitar el contacto visual.", "Actitud amigable, escucha atenta, no interrupción y explicaciones claras.", "Priorizar la rapidez sobre la comprensión."], answer: "Actitud amigable, escucha atenta, no interrupción y explicaciones claras." },
+            { situation: "Un funcionario atiende a un ciudadano agresivo.", question: "¿Qué se recomienda hacer?", options: ["Replicar la agresión.", "Exigir respeto cortésmente y, si persiste, llamar al jefe inmediato.", "Ignorar al ciudadano."], answer: "Exigir respeto cortésmente y, si persiste, llamar al jefe inmediato." },
+            { situation: "Un ciudadano presenta una petición solicitando documentos.", question: "¿Cuál es el término de respuesta?", options: ["15 días hábiles.", "30 días hábiles.", "10 días hábiles."], answer: "10 días hábiles." },
+            { situation: "Un funcionario recibe un derecho de petición que no es competencia de su entidad.", question: "¿Qué debe hacer la entidad?", options: ["Archivar la petición.", "Informar al interesado en 5 días y remitir la petición al competente.", "Esperar a que el ciudadano reubique su petición."], answer: "Informar al interesado en 5 días y remitir la petición al competente." },
+            { situation: "Un funcionario va a atender a una persona con discapacidad visual.", question: "¿Qué acciones se recomiendan?", options: ["Evitar el contacto físico y hablar en voz alta.", "Informar su presencia con un toque suave, ponerse en su campo de visión y vocalizar correctamente.", "Asumir que entiende todo sin aclaraciones."], answer: "Informar su presencia con un toque suave, ponerse en su campo de visión y vocalizar correctamente." },
+            { situation: "Un equipo de planificación financiera diseña el presupuesto anual.", question: "¿Cuáles son algunos principios presupuestales clave?", options: ["Flexibilidad, adaptabilidad y maximización del gasto.", "Anualidad, planificación, universalidad y unidad de caja.", "Regionalización, descentralización y temporalidad."], answer: "Anualidad, planificación, universalidad y unidad de caja." },
+            { situation: "El contador de una entidad categoriza los egresos.", question: "¿Qué tipo de gastos son los sueldos y los pagos de laudos arbitrales?", options: ["Todos son gastos de funcionamiento.", "Sueldos son de funcionamiento; laudos son obligaciones, no gastos de funcionamiento o inversión.", "Todos son gastos de inversión."], answer: "Sueldos son de funcionamiento; laudos son obligaciones, no gastos de funcionamiento o inversión." },
+            { situation: "Un municipio productor busca beneficiarse del SGR.", question: "¿Qué porcentaje de anticipo puede recibir del SGR?", options: ["Un 10%.", "Un 5%.", "No reciben anticipos."], answer: "Un 5%." },
+            { situation: "Una gobernación evalúa propuestas de proyectos para ser financiados con SGR.", question: "¿Qué deben justificar los proyectos del SGR?", options: ["Solo la viabilidad técnica.", "Viabilidad, pertinencia e impacto, y atender a la metodología del DNP.", "No requieren justificación detallada."], answer: "Viabilidad, pertinencia e impacto, y atender a la metodología del DNP." },
+            { situation: "Un nuevo director busca entender el MIPG.", question: "¿Cómo se define el MIPG?", options: ["Un sistema exclusivo para la gestión financiera.", "Un mecanismo para integrar Sistemas de Desarrollo Administrativo, Gestión de Calidad y Control Interno.", "Un conjunto de políticas para la atención al ciudadano."], answer: "Un mecanismo para integrar Sistemas de Desarrollo Administrativo, Gestión de Calidad y Control Interno." },
+            { situation: "El alcalde pide a su equipo una explicación sobre las dimensiones del MIPG.", question: "¿Cuáles son algunas dimensiones principales del MIPG?", options: ["Presupuesto, Contratación y Comunicación.", "Talento humano, direccionamiento estratégico y planeación, y control interno.", "Digitalización, infraestructura y relaciones públicas."], answer: "Talento humano, direccionamiento estratégico y planeación, y control interno." },
+            { situation: "En una capacitación sobre el MIPG, se enfatiza la dimensión de Talento Humano.", question: "¿Por qué se considera el 'corazón' del MIPG?", options: ["Porque consume más recursos.", "Porque busca fortalecer mérito, capacitación y bienestar, siendo clave para el éxito del modelo.", "Porque es la primera dimensión a implementar."], answer: "Porque busca fortalecer mérito, capacitación y bienestar, siendo clave para el éxito del modelo." },
+            { situation: "La oficina de planeación debe reportar el desempeño institucional.", question: "¿Mediante qué instrumento se realiza anualmente?", options: ["El Plan Anual de Adquisiciones (PAA).", "El Formulario Único de Reporte y Avance de Gestión (FURAG).", "El Manual de Funciones (MEFCL)."], answer: "El Formulario Único de Reporte y Avance de Gestión (FURAG)." },
+            { situation: "Un auditor explica la estructura del control interno.", question: "¿Quiénes conforman la Primera Línea de Defensa?", options: ["La Oficina de Control Interno.", "Servidores con responsabilidades de monitoreo (jefes de planeación).", "Gerentes públicos y líderes de procesos."], answer: "Gerentes públicos y líderes de procesos." },
+            { situation: "Un aspirante es 'No admitido' en la VRM.", question: "¿Dentro de cuántos días hábiles puede interponer una reclamación?", options: ["5 días hábiles.", "2 días hábiles.", "10 días hábiles."], answer: "2 días hábiles." },
+            { situation: "Se debe impartir una capacitación a servidores de diversos niveles.", question: "¿Qué estrategia de comunicación debería utilizar?", options: ["Una exposición oral básica.", "Una capacitación con exigencia intermedia, apoyada en ayudas audiovisuales.", "Enviar documentos para lectura previa y luego realizar una capacitación completa."], answer: "Una capacitación con exigencia intermedia, apoyada en ayudas audiovisuales." }
+        ];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const questionTitle = document.getElementById('question-title');
+        const questionSituation = document.getElementById('question-situation');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionSituation.textContent = `Caso: ${currentQuestion.situation}`;
+            questionTitle.textContent = `Pregunta: ${currentQuestion.question}`;
+            optionsContainer.innerHTML = '';
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerHTML = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+            nextBtn.classList.add('hidden');
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                if (btn.innerHTML === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+            } else {
+                button.classList.add('incorrect');
+            }
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Prueba';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        loadQuestion();
+    </script>
+</body>
+</html>

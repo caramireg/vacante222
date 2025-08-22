@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo - Preguntas Frecuentes</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        /* Estilos para el acordeón */
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-header:hover {
+            background-color: #374151;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #1f2937;
+        }
+        .accordion-header svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header svg {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Botón para volver al inicio -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Volver al Menú Principal
+            </a>
+        </div>
+
+        <!-- Encabezado del Módulo -->
+        <header class="mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Preguntas Frecuentes (FAQ)</h1>
+            <p class="text-lg text-gray-400">Respuestas a las dudas más comunes sobre el proceso de selección y la administración pública.</p>
+        </header>
+
+        <main class="max-w-4xl mx-auto space-y-4">
+            <!-- Pregunta 1 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">1. ¿Qué es la Verificación de Requisitos Mínimos (VRM)?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>Es un proceso que asegura que cada aspirante cumpla con los requisitos de <strong>educación</strong> y <strong>experiencia</strong> exigidos para el cargo. Se validan diplomas, actas de grado y certificaciones laborales que deben detallar fechas, dedicación y funciones.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 2 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">2. ¿Cuáles son las categorías de cargos en la Función Pública?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <ul class="list-disc list-inside space-y-2">
+                           <li><strong>Nivel Asistencial:</strong> Requiere competencias como colaboración y manejo de la información.</li>
+                           <li><strong>Nivel Técnico:</strong> Se enfoca en la disciplina, responsabilidad y confiabilidad técnica.</li>
+                           <li><strong>Nivel Profesional:</strong> Exige gestión de procedimientos, instrumentación de decisiones, comunicación efectiva y aporte técnico.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">3. ¿Qué significa que los recursos de Regalías (SGR) sean inembargables?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>Significa que ninguna autoridad judicial puede ordenar el embargo de estos fondos. Si un juez lo hiciera, podría enfrentar un proceso disciplinario. Sin embargo, la administración sí tiene la obligación de usar estos recursos para pagar sentencias judiciales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">4. ¿Cuáles son los principios de la Administración Pública a nivel territorial?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>Se rige por principios como buena fe, igualdad, moralidad, celeridad, eficacia y transparencia. La relación entre la Nación y los territorios se basa en:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                           <li><strong>Coordinación:</strong> Actuación conciliada entre entidades de diferentes niveles.</li>
+                           <li><strong>Concurrencia:</strong> Competencias comunes sobre un mismo asunto.</li>
+                           <li><strong>Subsidiariedad:</strong> Apoyo de entidades de mayor nivel a las de menor desarrollo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 5 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">5. ¿Cómo se gestionan los derechos de petición?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>Los plazos de respuesta son: <strong>10 días hábiles</strong> para documentos, <strong>15 días</strong> para peticiones generales y <strong>30 días</strong> para consultas. Si una entidad no es competente, debe remitir la petición en 5 días. Si la petición está incompleta, se requiere al ciudadano para que la complete en un mes; si no lo hace, se archiva.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">6. ¿Cuáles son algunas funciones y atajos básicos de ofimática?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                         <ul class="list-disc list-inside space-y-2">
+                           <li><strong>Word:</strong> Guardar (Ctrl+G), Centrar (Ctrl+T), Deshacer (Ctrl+Z), Seleccionar todo (Ctrl+E).</li>
+                           <li><strong>Excel:</strong> Cerrar libro (Ctrl+W), Copiar (Ctrl+C), Pegar (Ctrl+V), Función TRUNCAR (convierte decimal a entero).</li>
+                           <li><strong>PowerPoint:</strong> Iniciar presentación (Ctrl+O), Detener comando (ESC), Crear video (Archivo > Exportar > Crear video).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">7. ¿Cuáles son las normativas de la Carrera Administrativa?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>La carrera se basa en el mérito y es vigilada por la <strong>CNSC</strong>. Conceptos clave:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                           <li><strong>Lista de Elegibles:</strong> Resultado del concurso. Se puede solicitar la exclusión de un miembro en 5 días hábiles.</li>
+                           <li><strong>Periodo de Prueba:</strong> Generalmente de 6 meses. Al superarlo, se inscribe en el registro de carrera.</li>
+                           <li><strong>Evaluación del Desempeño (EDL):</strong> Obligatoria. Una calificación no satisfactoria puede causar el retiro del servicio.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pregunta 8 -->
+            <div class="accordion-item bg-gray-800 rounded-lg">
+                <div class="accordion-header flex justify-between items-center p-5">
+                    <h2 class="font-semibold text-lg text-white">8. ¿Qué es el Modelo Integrado de Planeación y Gestión (MIPG)?</h2>
+                    <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                     <div class="p-5 border-t border-gray-700 text-gray-300 space-y-3">
+                        <p>Es un marco que articula los sistemas de gestión para mejorar el desempeño institucional. Opera a través de <strong>siete dimensiones</strong>, siendo la de <strong>Talento Humano</strong> considerada el "corazón" del modelo, ya que se enfoca en potenciar y cuidar a los funcionarios públicos como el activo más importante de las entidades.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            header.addEventListener('click', () => {
+                // Cierra otros acordeones abiertos
+                accordionItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                    }
+                });
+
+                // Abre o cierra el actual
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    content.style.maxHeight = '0px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

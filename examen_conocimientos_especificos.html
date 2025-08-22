@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Final - Conocimientos Específicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #111827; color: #f9fafb; }
+        .quiz-container { background-color: #1f2937; border: 1px solid #374151; }
+        .option-btn:hover:not(:disabled) { background-color: #374151; }
+        .option-btn.correct { background-color: #10b981; border-color: #059669; }
+        .option-btn.incorrect { background-color: #ef4444; border-color: #dc2626; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Examen: Conocimientos Específicos</h1>
+            <a href="modulo_examen_final.html" class="inline-flex items-center text-blue-400 hover:text-blue-300">Volver al Examen Final</a>
+        </header>
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300"></div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+            <div id="question-card">
+                <h2 id="question-title" class="text-xl font-semibold mb-6 text-white"></h2>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg">Siguiente</button>
+            </div>
+        </div>
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Prueba Finalizada!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+    </div>
+    <script>
+        const quizData = [
+            { question: "El propósito principal del empleo de Profesional Especializado, Código 222, es elaborar, implementar y evaluar metodologías, estrategias y actividades que contribuyan al mejoramiento continuo. ¿Mediante qué se logra esto?", options: ["La aplicación de conocimientos especializados, de conformidad con la normatividad vigente.", "La supervisión directa de equipos de trabajo técnico en campo.", "La gestión de recursos humanos y materiales a gran escala."], answer: "La aplicación de conocimientos especializados, de conformidad con la normatividad vigente." },
+            { question: "Una función del cargo implica analizar información para la toma de decisiones. ¿Qué tipo de conocimiento es indispensable para esta función?", options: ["Habilidades de negociación y resolución de conflictos.", "Conocimientos en sistemas de información automatizados y metodologías de investigación.", "Experiencia en la elaboración de documentos de archivo."], answer: "Conocimientos en sistemas de información automatizados y metodologías de investigación." },
+            { question: "Para gestionar requerimientos y peticiones en temas de planes, programas y proyectos, este cargo requiere un conocimiento esencial. ¿Cuál es?", options: ["Habilidades de oratoria y presentaciones públicas.", "Conocimientos especializados aplicados a la garantía de prestación de servicios.", "Dominio de idiomas extranjeros."], answer: "Conocimientos especializados aplicados a la garantía de prestación de servicios." },
+            { question: "Entre los conocimientos básicos para este cargo, se mencionan diversas metodologías. ¿Cuáles están directamente relacionadas con la formulación y evaluación de proyectos?", options: ["Manejo de SAP y Manual de Espacio Público.", "Metodología General Ajustada (MGA) y Metodologías BPIN.", "Normatividad en contratación y supervisión."], answer: "Metodología General Ajustada (MGA) y Metodologías BPIN." },
+            { question: "El Plan de Desarrollo es un conocimiento esencial para un Profesional Especializado en Infraestructura Física. ¿Cuál es su implicación principal?", options: ["Permite conocer las preferencias políticas de la administración.", "Es fundamental para alinear los proyectos con las directrices estratégicas de la entidad.", "Facilita la elaboración de informes financieros."], answer: "Es fundamental para alinear los proyectos con las directrices estratégicas de la entidad." },
+            { question: "La normatividad en redes e instalaciones eléctricas es un conocimiento esencial. ¿Cuál es su relevancia para el Profesional Especializado?", options: ["Le permite realizar directamente las instalaciones eléctricas.", "Es crucial para aplicar las regulaciones técnicas en proyectos de infraestructura eléctrica.", "Se enfoca en la gestión de permisos de espacios públicos."], answer: "Es crucial para aplicar las regulaciones técnicas en proyectos de infraestructura eléctrica." },
+            { question: "El conocimiento en sistemas automatizados y SAP son esenciales. ¿Qué beneficio principal aportan?", options: ["Facilita la comunicación con contabilidad.", "Permite la optimización de la gestión de información y la toma de decisiones basada en datos.", "Son requisitos para capacitaciones de nivel superior."], answer: "Permite la optimización de la gestión de información y la toma de decisiones basada en datos." },
+            { question: "La Metodología General Ajustada (MGA) es un conocimiento básico. ¿En qué aspecto principal contribuye al desempeño del cargo?", options: ["En la estandarización de protocolos de atención al ciudadano.", "En la planeación y gestión de proyectos de inversión pública.", "En la resolución de conflictos laborales."], answer: "En la planeación y gestión de proyectos de inversión pública." },
+            { question: "En los procesos de contratación estatal, se distinguen tres etapas principales. ¿Cuáles son?", options: ["Pre-aprobación, Ejecución y Cierre.", "Precontractual, Contractual y Postcontractual.", "Licitación, Adjudicación y Liquidación."], answer: "Precontractual, Contractual y Postcontractual." },
+            { question: "El Plan Anual de Adquisiciones es crucial. ¿Qué información debe detallar para identificar un bien, obra o servicio?", options: ["Solo el valor estimado y el tipo de recursos.", "La necesidad, clasificador, valor estimado, tipo de recursos y modalidad de selección.", "Los datos de contacto de los posibles oferentes."], answer: "La necesidad, clasificador, valor estimado, tipo de recursos y modalidad de selección." },
+            { question: "Si una entidad tiene un presupuesto de $150.000 y entrega un anticipo de $30.000, ¿cuál es la capacidad residual?", options: ["$180.000", "$120.000", "$30.000"], answer: "$120.000" },
+            { question: "En un proceso de contratación, ¿hasta cuándo es posible modificar el cronograma?", options: ["Solo durante la etapa precontractual.", "Antes del vencimiento del término de ofertas y antes de la adjudicación.", "Una vez iniciado el contrato, mediante acta de inicio."], answer: "Antes del vencimiento del término de ofertas y antes de la adjudicación." },
+            { question: "En la audiencia de asignación de riesgos de una licitación, ¿qué sucede?", options: ["Se presentan las ofertas económicas.", "La entidad presenta el análisis de riesgos y realiza la asignación definitiva.", "Se evalúa la experiencia previa de los contratistas."], answer: "La entidad presenta el análisis de riesgos y realiza la asignación definitiva." },
+            { question: "Para la contratación directa, en situaciones excepcionales, un documento puede suplir los estudios previos. ¿Cuál es?", options: ["El Plan Anual de Adquisiciones.", "La minuta del contrato.", "El acto declaratorio en caso de urgencia manifiesta."], answer: "El acto declaratorio en caso de urgencia manifiesta." },
+            { question: "La Selección Abreviada se utiliza principalmente para:", options: ["Obras de infraestructura de gran envergadura.", "Bienes y servicios de características técnicas uniformes y de común utilización.", "Proyectos que requieren un alto grado de innovación."], answer: "Bienes y servicios de características técnicas uniformes y de común utilización." },
+            { question: "El principio de selección objetiva es fundamental. ¿Cuándo se entiende que la selección es objetiva?", options: ["Cuando se elige la oferta con el precio más bajo.", "Cuando se elige la oferta más favorable a la entidad, sin motivaciones subjetivas.", "Cuando la entidad tiene la libertad de seleccionar cualquier proponente."], answer: "Cuando se elige la oferta más favorable a la entidad, sin motivaciones subjetivas." },
+            { question: "La carrera administrativa es el régimen legal para los empleos públicos. ¿Cuál es uno de sus principales objetivos?", options: ["Garantizar la discrecionalidad en la selección.", "Promover la eficiencia y la igualdad de oportunidades basada en el mérito.", "Facilitar la rotación constante de funcionarios."], answer: "Promover la eficiencia y la igualdad de oportunidades basada en el mérito." },
+            { question: "¿Cuál es el órgano autónomo encargado de la administración y vigilancia de la carrera de los servidores públicos?", options: ["La Procuraduría General de la Nación.", "La Contraloría General de la República.", "La Comisión Nacional del Servicio Civil (CNSC)."], answer: "La Comisión Nacional del Servicio Civil (CNSC)." },
+            { question: "Una vez que un elegible es notificado de un nombramiento, ¿en cuántos días hábiles debe aceptarlo?", options: ["5 días hábiles.", "10 días hábiles.", "15 días hábiles."], answer: "10 días hábiles." },
+            { question: "En relación con la posesión del cargo, son posibles prórrogas de hasta 90 días. ¿Cuáles son las razones justificadas?", options: ["Dificultades personales del elegible.", "Retrasos administrativos de la entidad.", "Residencia lejana o causa justificada."], answer: "Residencia lejana o causa justificada." },
+            { question: "Si un servidor público obtiene resultados no satisfactorios en la Evaluación del Desempeño, ¿qué recursos proceden?", options: ["Recurso de nulidad.", "Recurso de revisión excepcional.", "Recursos de reposición y apelación."], answer: "Recursos de reposición y apelación." },
+            { question: "Una prohibición para los servidores públicos es tener a su servicio personas ajenas a la entidad para labores del despacho. ¿Qué acción se debe tomar?", options: ["Obtener una autorización del jefe.", "Desistir de sus servicios, so pena de incurrir en una prohibición.", "Regularizar la situación con un contrato."], answer: "Desistir de sus servicios, so pena de incurrir en una prohibición." },
+            { question: "El MIPG es un marco de referencia. ¿Qué busca principalmente?", options: ["La centralización de decisiones.", "La eficiencia y la calidad en la administración pública.", "La reducción de la planta de personal."], answer: "La eficiencia y la calidad en la administración pública." },
+            { question: "El MIPG opera a través de dimensiones. ¿Cómo interactúan para alcanzar sus propósitos?", options: ["De forma aislada.", "De manera secuencial.", "De manera articulada e intercomunicada."], answer: "De manera articulada e intercomunicada." },
+            { question: "En la administración pública, los indicadores de eficiencia definen su foco de acción en:", options: ["Análisis financieros de ejecuciones presupuestales.", "Validez del tipo de gasto en bancos de proyectos.", "El examen de costos en los que incurren las entidades para lograr sus objetivos."], answer: "El examen de costos en los que incurren las entidades para lograr sus objetivos." },
+            { question: "Si una entidad presta 10.200 atenciones, y 6.150 son a población con discapacidad, ¿cuál es la fórmula para el indicador de eficacia?", options: ["(Total atenciones / Total atenciones a población con discapacidad) * 100.", "(Total atenciones * Total atenciones a población con discapacidad) / 100.", "(Total atenciones a población con discapacidad / Total atenciones) * 100."], answer: "(Total atenciones a población con discapacidad / Total atenciones) * 100." },
+            { question: "Una persona presenta un derecho de petición sobre un asunto que no es una solicitud de documentos o una consulta. ¿Cuál es el término general de respuesta?", options: ["10 días hábiles.", "15 días hábiles.", "30 días hábiles."], answer: "15 días hábiles." },
+            { question: "Si una entidad recibe un derecho de petición y no es competente, ¿qué debe hacer?", options: ["Archivar la petición y notificar.", "Informar al interesado en 5 días y remitir la petición al competente.", "Intentar resolver internamente."], answer: "Informar al interesado en 5 días y remitir la petición al competente." },
+            { question: "Cuando se niega una petición por reserva legal, ¿qué debe indicar la entidad?", options: ["Que la información es confidencial sin más detalles.", "Que cuenta con reserva legal y solo se entregará al titular.", "Que se debe interponer un recurso de reposición."], answer: "Que cuenta con reserva legal y solo se entregará al titular." },
+            { question: "Si un funcionario atiende a un ciudadano agresivo, ¿cuál es la primera acción recomendada?", options: ["Entrar en discusión.", "Exigir respeto cortésmente y, si persiste, llamar al jefe inmediato.", "Interrumpir la atención."], answer: "Exigir respeto cortésmente y, si persiste, llamar al jefe inmediato." }
+        ];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const questionTitle = document.getElementById('question-title');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionTitle.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerHTML = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+            nextBtn.classList.add('hidden');
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                if (btn.innerHTML === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+            } else {
+                button.classList.add('incorrect');
+            }
+            nextBtn.classList.remove('hidden');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Prueba';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        loadQuestion();
+    </script>
+</body>
+</html>

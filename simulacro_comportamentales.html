@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro - Pruebas Comportamentales</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .quiz-container {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+        }
+        .option-btn {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #374151;
+        }
+        .option-btn.correct {
+            background-color: #10b981; /* Green */
+            border-color: #059669;
+        }
+        .option-btn.incorrect {
+            background-color: #ef4444; /* Red */
+            border-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <!-- Encabezado y navegación -->
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Simulacro: Pruebas Comportamentales</h1>
+            <a href="modulo3.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Volver al Módulo 3
+            </a>
+        </header>
+
+        <!-- Contenedor del Quiz -->
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <!-- Progreso y Puntaje -->
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300">Pregunta 1 / 16</div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+
+            <!-- Pregunta -->
+            <div id="question-card">
+                <div class="mb-4 p-4 bg-gray-800 rounded-lg border-l-4 border-blue-500">
+                    <h2 id="competency-title" class="font-bold text-lg text-blue-300"></h2>
+                    <p id="competency-definition" class="text-gray-300 mt-2 text-sm"></p>
+                </div>
+                <p id="question-situation" class="text-gray-300 mb-4"></p>
+                <h3 class="text-xl font-semibold mb-6 text-white">¿Cuál de las siguientes acciones tomaría?</h3>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+
+            <!-- Retroalimentación -->
+            <div id="feedback-container" class="mt-6 hidden">
+                <h3 id="feedback-title" class="text-xl font-bold"></h3>
+                <p id="feedback-explanation" class="text-gray-300 mt-2"></p>
+            </div>
+
+            <!-- Navegación del Quiz -->
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Simulacro Finalizado!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <p id="results-summary" class="text-lg text-gray-300 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            { competency: "Aprendizaje continuo", definition: "Adquirir y desarrollar permanentemente conocimientos, destrezas y habilidades, con el fin de mantener altos estándares de eficacia organizacional.", situation: "La entidad para la que usted trabaja está implementando un nuevo sistema de información geográfica (SIG). Aunque se ofrece una capacitación inicial, usted siente que sus conocimientos actuales son básicos.", options: ["Asiste a la capacitación ofrecida, confiando en que será suficiente.", "Adicionalmente a la capacitación, busca proactivamente cursos en línea y manuales para profundizar sus conocimientos en SIG.", "Se enfoca en aprender solo las funciones más básicas, delegando las tareas más complejas a compañeros con más experiencia."], answer: "Adicionalmente a la capacitación, busca proactivamente cursos en línea y manuales para profundizar sus conocimientos en SIG.", explanation: "Esta opción demuestra 'Aprendizaje continuo' al ir más allá de la capacitación mínima, buscando activamente la actualización para mantener un alto nivel de eficacia y aprovechar el potencial de nuevas herramientas." },
+            { competency: "Orientación a resultados", definition: "Realizar las funciones y cumplir los compromisos organizacionales con eficacia y calidad.", situation: "Su dependencia tiene la meta de reducir en un 15% el tiempo de respuesta a las PQRS. Actualmente, el promedio está ligeramente por encima de lo esperado.", options: ["Se asegura de responder sus propias PQRS a tiempo, dejando que cada compañero gestione sus tiempos.", "Analiza el proceso para identificar cuellos de botella, propone ajustes y coordina con otros equipos para optimizar el flujo de trabajo y superar la meta.", "Prioriza las PQRS más sencillas para reducir rápidamente su propio tiempo de respuesta."], answer: "Analiza el proceso para identificar cuellos de botella, propone ajustes y coordina con otros equipos para optimizar el flujo de trabajo y superar la meta.", explanation: "Esta opción ejemplifica 'Orientación a resultados' al tomar un rol proactivo para identificar problemas, proponer soluciones y coordinar esfuerzos para cumplir y superar una meta organizacional específica." },
+            { competency: "Orientación al usuario y al ciudadano", definition: "Dirigir las decisiones y acciones a la satisfacción de las necesidades e intereses de los usuarios y ciudadanos.", situation: "Un ciudadano llega a la entidad visiblemente ofuscado, quejándose por la demora en la respuesta a una solicitud importante que ha superado los plazos legales.", options: ["Le informa fríamente que su solicitud está en proceso y que debe seguir esperando.", "Mantiene una actitud amigable, escucha activamente sus quejas, le explica las razones del retraso con transparencia y busca alternativas para agilizar su respuesta.", "Se disculpa, pero le indica que no es su responsabilidad directa el retraso y lo remite a otra área."], answer: "Mantiene una actitud amigable, escucha activamente sus quejas, le explica las razones del retraso con transparencia y busca alternativas para agilizar su respuesta.", explanation: "Esta opción refleja 'Orientación al usuario' al implicar una actitud amigable, escucha activa y una comunicación transparente, buscando soluciones para satisfacer la necesidad del ciudadano." },
+            { competency: "Compromiso con la organización", definition: "Alinear el propio comportamiento a las necesidades, prioridades y metas organizacionales.", situation: "La entidad anuncia una reestructuración interna que implicará su posible traslado a un cargo crucial en una nueva sede, lo que implica un cambio de rutina personal importante.", options: ["Manifiesta su inconformidad y busca formas de evitar el traslado, priorizando su comodidad personal.", "Acepta el reto, se informa a fondo sobre las nuevas funciones y se prepara para asumir el cargo con la mejor disposición, demostrando sentido de pertenencia.", "Negocia para que le asignen un cargo en la misma sede actual, aunque no sea el más prioritario."], answer: "Acepta el reto, se informa a fondo sobre las nuevas funciones y se prepara para asumir el cargo con la mejor disposición, demostrando sentido de pertenencia.", explanation: "Esta opción demuestra 'Compromiso con la organización'. A pesar de las implicaciones personales, el funcionario se alinea con las necesidades y prioridades de la entidad." },
+            { competency: "Trabajo en equipo", definition: "Trabajar con otros de forma integrada y armónica para la consecución de metas institucionales comunes.", situation: "Su grupo interdisciplinario detecta fallas en la oportunidad de respuesta a ciudadanos debido a demoras de otra dependencia y a discrepancias de conceptos entre compañeros.", options: ["Resuelve su parte de forma individual, esperando que los problemas se resuelvan solos.", "Propone una reunión para unificar criterios y, como grupo, coordina con la otra dependencia para solucionar la raíz del problema de comunicación.", "Informa a su jefe inmediato sobre los problemas, esperando que él tome todas las medidas."], answer: "Propone una reunión para unificar criterios y, como grupo, coordina con la otra dependencia para solucionar la raíz del problema de comunicación.", explanation: "Esta opción describe 'Trabajo en equipo' al enfocarse en la colaboración, la discusión interna y la coordinación interdepartamental para resolver problemas que afectan el objetivo común." },
+            { competency: "Adaptación al cambio", definition: "Enfrentar con flexibilidad las situaciones nuevas asumiendo un manejo positivo y constructivo de los cambios.", situation: "Su entidad ha implementado un nuevo aplicativo. Algunos compañeros tienen dificultades para adaptarse y su superior le pide que los apoye.", options: ["Envía el instructivo de funcionamiento del aplicativo a sus compañeros y les pide que lo lean.", "Organiza encuentros, explica el funcionamiento y brinda apoyo personalizado hasta lograr su comprensión, motivando una actitud positiva.", "Busca al compañero que tiene menos dudas y le pide que sea él quien comparta sus conocimientos."], answer: "Organiza encuentros, explica el funcionamiento y brinda apoyo personalizado hasta lograr su comprensión, motivando una actitud positiva.", explanation: "Esta opción demuestra 'Adaptación al cambio' al tomar la iniciativa para apoyar a los compañeros en la asimilación del nuevo sistema, mostrando flexibilidad y una actitud constructiva." },
+            { competency: "Responsabilidad social", definition: "Tomar decisiones y realizar acciones que consideren el impacto social y el bienestar de la comunidad, promoviendo el desarrollo sostenible y la equidad.", situation: "En la formulación del Plan de Desarrollo Municipal, se detecta que un proyecto de inversión propuesto podría tener un impacto ambiental negativo, aunque sea muy rentable a corto plazo.", options: ["Prioriza la rentabilidad económica del proyecto.", "Aboga por la inclusión de medidas de mitigación y compensación ambiental, incluso si esto aumenta los costos, para asegurar que el desarrollo sea sostenible.", "Sugiere que el impacto ambiental se evalúe en una fase posterior para no retrasar la aprobación."], answer: "Aboga por la inclusión de medidas de mitigación y compensación ambiental, incluso si esto aumenta los costos, para asegurar que el desarrollo sea sostenible.", explanation: "Esta opción demuestra 'Responsabilidad social' al priorizar el bienestar a largo plazo de la comunidad y el medio ambiente, buscando un equilibrio entre las dimensiones económica, social y ambiental." },
+            { competency: "Promoción del ejercicio de la ciudadanía", definition: "Incentivar, facilitar y valorar la participación ciudadana en la gestión pública y la toma de decisiones.", situation: "El Consejo Territorial de Planeación debe emitir un concepto sobre el Plan de Desarrollo, pero no todos los sectores de la sociedad civil han logrado presentar sus propuestas.", options: ["Se apega al cronograma establecido, considerando que los tiempos son inamovibles.", "Facilita espacios adicionales de consulta con los colectivos y organizaciones para asegurar que el PDM sea incluyente y con respaldo ciudadano.", "Recomienda emitir el concepto con la información disponible, asumiendo que la participación es responsabilidad exclusiva de la ciudadanía."], answer: "Facilita espacios adicionales de consulta con los colectivos y organizaciones para asegurar que el PDM sea incluyente y con respaldo ciudadano.", explanation: "Esta opción demuestra la 'Promoción del ejercicio de la ciudadanía' al ir más allá de lo mínimo requerido para asegurar que el Plan de Desarrollo sea participativo y responda a las necesidades reales de la población." },
+            { competency: "Aporte técnico-profesional", definition: "Poner a disposición de la administración sus saberes profesionales específicos y experiencias previas, gestionando la actualización de sus saberes.", situation: "Su división se verá afectada por nuevos cambios normativos. Usted detecta que una implementación sin preparación podría generar traumatismos.", options: ["Investiga la información sobre los cambios para estar preparado individualmente.", "Estudia los cambios anticipadamente y elabora una guía que facilite la adaptación de toda la división a los nuevos requisitos.", "Se adapta eficientemente a los cambios que surgen, sin tomar una acción adicional."], answer: "Estudia los cambios anticipadamente y elabora una guía que facilite la adaptación de toda la división a los nuevos requisitos.", explanation: "Esta opción refleja 'Aporte técnico-profesional' al utilizar su experticia para crear un mecanismo que beneficia a todo el equipo, anticipando soluciones a problemas." },
+            { competency: "Comunicación efectiva", definition: "Establecer comunicación efectiva y positiva con superiores, pares y ciudadanos.", situation: "En una reunión, se discute un problema complejo y observa que varios compañeros no están captando la información clave.", options: ["Continúa escuchando, asumiendo que los compañeros que no comprenden preguntarán.", "Interviene, reformulando la información de manera más clara y concisa, utilizando ejemplos para asegurar que todos comprendan.", "Se comunica con el líder del equipo después de la reunión para sugerirle que cambie su estilo."], answer: "Interviene, reformulando la información de manera más clara y concisa, utilizando ejemplos para asegurar que todos comprendan.", explanation: "Esta opción demuestra 'Comunicación efectiva' al tomar la iniciativa para asegurar que la información sea comprendida por todos, adaptando el mensaje a las necesidades de la audiencia." },
+            { competency: "Gestión de procedimientos", definition: "Desarrollar las tareas a cargo en el marco de los procedimientos vigentes y proponer acciones para la mejora continua.", situation: "En su área, el proceso de aprobación de informes tiene etapas burocráticas que generan retrasos. Ha identificado que eliminar un paso podría agilizar el proceso.", options: ["Sigue el procedimiento establecido, ya que no es su función modificarlo.", "Documenta el problema, analiza la viabilidad de su propuesta y la presenta formalmente a su superior, explicando cómo mejorará la productividad.", "Comenta informalmente la posible mejora con sus compañeros."], answer: "Documenta el problema, analiza la viabilidad de su propuesta y la presenta formalmente a su superior, explicando cómo mejorará la productividad.", explanation: "Esta opción es un claro ejemplo de 'Gestión de procedimientos' al proponer e introducir acciones para acelerar la mejora continua y la productividad." },
+            { competency: "Instrumentación de decisiones", definition: "Decidir sobre las cuestiones en las que es responsable con criterios de economía, eficacia, eficiencia y transparencia.", situation: "Debe seleccionar un proveedor para un servicio esencial. Existen tres opciones con diferentes ofertas en costos, calidad y plazos. La presión para decidir es alta.", options: ["Elige al proveedor con la oferta más económica.", "Realiza un análisis exhaustivo de las tres ofertas, considerando datos de calidad, tiempos, reputación y costos para tomar una decisión objetiva.", "Se basa en la recomendación del proveedor con el que ya ha trabajado en el pasado."], answer: "Realiza un análisis exhaustivo de las tres ofertas, considerando datos de calidad, tiempos, reputación y costos para tomar una decisión objetiva.", explanation: "Esta opción demuestra 'Instrumentación de decisiones' al basar la elección en un análisis riguroso y objetivo, sopesando múltiples criterios para una decisión transparente e informada." },
+            { competency: "Experticia profesional", definition: "Aplicar el conocimiento profesional para orientar proyectos, aconsejar decisiones y comprender el entorno organizacional.", situation: "Se le ha asignado apoyar la actualización de la caracterización de procesos de la entidad, para lo cual debe estudiar diferentes conceptos.", options: ["Se enfoca en los conceptos básicos que ya conoce.", "Investiga a fondo los diferentes conceptos, herramientas normativas y etapas de la caracterización para asegurar que la actualización sea completa.", "Espera a que le proporcionen todos los documentos y guías específicas."], answer: "Investiga a fondo los diferentes conceptos, herramientas normativas y etapas de la caracterización para asegurar que la actualización sea completa.", explanation: "Esta opción describe 'Experticia profesional' al demostrar la búsqueda activa y exhaustiva de información y metodologías para realizar una tarea compleja de manera precisa." },
+            { competency: "Aprendizaje autónomo", definition: "Capacidad de buscar y gestionar espacios de estudio y aprendizaje propios para adquirir conocimientos y habilidades.", situation: "En sus nuevas funciones, usted debe hacer uso de conocimientos que no son su punto fuerte.", options: ["Pide apoyo a sus compañeros en aquellos asuntos que le sean ajenos.", "Gestiona espacios de estudio y aprendizaje (cursos, seminarios, lecturas) para apropiarse de los conocimientos necesarios.", "Se exige cotidianamente en la práctica para afianzar los conocimientos."], answer: "Gestiona espacios de estudio y aprendizaje (cursos, seminarios, lecturas) para apropiarse de los conocimientos necesarios.", explanation: "Esta opción es la más representativa de 'Aprendizaje autónomo', ya que el funcionario toma la iniciativa de buscar y gestionar activamente su propia formación." },
+            { competency: "Creatividad e innovación", definition: "Generar y desarrollar nuevas ideas, conceptos, métodos y soluciones.", situation: "La entidad organiza un concurso para premiar la creatividad en una campaña sobre racionalización del consumo de papel. Usted tiene una excelente idea.", options: ["Aplica los conocimientos técnicos que posee y los plasma en su proyecto para presentarlo individualmente.", "Comparte su idea con sus compañeros para que la mejoren y presenten el proyecto en grupo.", "Se abstiene de participar, esperando que otros propongan ideas."], answer: "Aplica los conocimientos técnicos que posee y los plasma en su proyecto para presentarlo individualmente.", explanation: "Esta opción resalta la aplicación directa de su idea y conocimientos para generar una solución novedosa, un indicador clave de esta competencia." },
+            { competency: "Trabajo colaborativo", definition: "Trabajar con otros de forma conjunta y participativa, integrando esfuerzos para la consecución de metas comunes.", situation: "Su grupo interdisciplinario tiene discrepancias de conceptos. Un ciudadano realiza una petición sobre aspectos legales que no son su área de experticia.", options: ["Resuelve la solicitud desde su conocimiento, permitiendo que el abogado se enfoque en otras actividades.", "Propone que el abogado resuelva completamente la solicitud.", "Recibe el concepto del compañero abogado y aporta desde su propia competencia para resolverla de fondo, colaborando en una respuesta completa."], answer: "Recibe el concepto del compañero abogado y aporta desde su propia competencia para resolverla de fondo, colaborando en una respuesta completa.", explanation: "Esta opción demuestra 'Trabajo colaborativo' al buscar la integración de conocimientos y esfuerzos entre diferentes disciplinas para lograr un resultado común y de alta calidad." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const competencyTitle = document.getElementById('competency-title');
+        const competencyDefinition = document.getElementById('competency-definition');
+        const questionSituation = document.getElementById('question-situation');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtn = document.getElementById('next-btn');
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+        const resultsSummary = document.getElementById('results-summary');
+
+        function loadQuestion() {
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            competencyTitle.textContent = `Competencia: ${currentQuestion.competency}`;
+            competencyDefinition.textContent = currentQuestion.definition;
+            questionSituation.textContent = currentQuestion.situation;
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+                feedbackTitle.textContent = 'Respuesta Correcta';
+                feedbackTitle.classList.remove('text-red-400');
+                feedbackTitle.classList.add('text-green-400');
+            } else {
+                button.classList.add('incorrect');
+                feedbackTitle.textContent = 'Respuesta Incorrecta';
+                feedbackTitle.classList.remove('text-green-400');
+                feedbackTitle.classList.add('text-red-400');
+            }
+            
+            feedbackExplanation.textContent = quizData[currentQuestionIndex].explanation;
+            feedbackContainer.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Simulacro';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+            const percentage = (score / quizData.length) * 100;
+            let summaryText = `Obtuviste ${score} de ${quizData.length} respuestas correctas (${percentage.toFixed(1)}%). `;
+            if (percentage >= 80) {
+                summaryText += "¡Excelente! Demuestras un gran alineamiento con las competencias esperadas.";
+            } else if (percentage >= 60) {
+                summaryText += "¡Buen trabajo! Has demostrado varias de las competencias clave. Sigue practicando.";
+            } else {
+                summaryText += "Sigue analizando las situaciones. Comprender el porqué de cada respuesta te ayudará a mejorar.";
+            }
+            resultsSummary.textContent = summaryText;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        loadQuestion();
+        nextBtn.classList.add('hidden');
+    </script>
+</body>
+</html>

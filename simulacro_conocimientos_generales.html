@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro - Conocimientos Generales</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        .quiz-container {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+        }
+        .option-btn {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #374151;
+        }
+        .option-btn.correct {
+            background-color: #10b981; /* Green */
+            border-color: #059669;
+        }
+        .option-btn.incorrect {
+            background-color: #ef4444; /* Red */
+            border-color: #dc2626;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <!-- Encabezado y navegación -->
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-white">Simulacro: Conocimientos Generales</h1>
+            <a href="modulo3.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                Volver al Módulo 3
+            </a>
+        </header>
+
+        <!-- Contenedor del Quiz -->
+        <div id="quiz-container" class="quiz-container p-6 md:p-8 rounded-2xl">
+            <!-- Progreso y Puntaje -->
+            <div class="flex justify-between items-center mb-6">
+                <div id="question-counter" class="text-lg font-medium text-gray-300">Pregunta 1 / 20</div>
+                <div id="score-counter" class="text-lg font-bold text-blue-400">Puntaje: 0</div>
+            </div>
+
+            <!-- Pregunta -->
+            <div id="question-card">
+                <h2 id="question-title" class="text-xl font-semibold mb-2 text-white"></h2>
+                <p id="question-situation" class="text-gray-300 mb-6"></p>
+                <div id="options-container" class="space-y-4"></div>
+            </div>
+
+            <!-- Retroalimentación -->
+            <div id="feedback-container" class="mt-6 hidden">
+                <h3 id="feedback-title" class="text-xl font-bold"></h3>
+                <p id="feedback-explanation" class="text-gray-300 mt-2"></p>
+            </div>
+
+            <!-- Navegación del Quiz -->
+            <div class="mt-8 flex justify-end">
+                <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="results-container" class="hidden text-center quiz-container p-8 rounded-2xl">
+            <h2 class="text-3xl font-bold text-white mb-4">¡Simulacro Finalizado!</h2>
+            <p class="text-xl text-gray-300 mb-2">Tu puntaje final es:</p>
+            <p id="final-score" class="text-6xl font-bold text-blue-400 mb-8"></p>
+            <p id="results-summary" class="text-lg text-gray-300 mb-8"></p>
+            <button onclick="location.reload()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg">Intentar de Nuevo</button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = [
+            { situation: "En la oficina de su dependencia, se le ha asignado la tarea de consolidar el total de derechos de petición recibidos durante el último trimestre. La información está organizada en una hoja de cálculo de Excel, y los números de peticiones por día se encuentran en las celdas B2 a B13.", question: "¿Qué fórmula de Excel debe utilizar para calcular el total exacto de derechos de petición recibidos en este rango de celdas?", options: ["=PROMEDIO(B2:B13)", "=CONTAR(B2:B13)", "=SUMA(B2:B13)"], answer: "=SUMA(B2:B13)", explanation: "La función SUMA se utiliza para obtener el total de los valores en un rango de celdas. La competencia de manejo de herramientas ofimáticas es evaluada en las pruebas de Competencias Funcionales." },
+            { situation: "Usted está analizando los resultados de un control de progreso de una actividad en Excel, y necesita identificar el valor más alto registrado en el rango de celdas D2 a D11 para la tercera columna.", question: "¿Qué fórmula de Excel le permitiría obtener el valor máximo dentro de ese rango?", options: ["=PROMEDIO(D2:D11)", "=SUMA(D2:D11)", "=MAX(D2:D11)"], answer: "=MAX(D2:D11)", explanation: "La función MAX en Excel es utilizada para encontrar el valor más alto dentro de un rango de datos. Este tipo de pregunta se enmarca en las habilidades relacionadas con el uso de tecnologías y herramientas ofimáticas." },
+            { situation: "Se encuentra realizando una presentación importante en PowerPoint y necesita exportarla como video para compartirla con un público amplio que no tiene el software instalado. Está usando un computador diferente al habitual y debe recordar los atajos de teclado para agilizar su trabajo.", question: "¿Qué opción de menú o combinación de teclas debería usar para exportar su presentación como video?", options: ["Control + G para guardar y luego buscar opción de exportar en otro menú.", "Control + E para seleccionar todo y luego buscar la opción de video.", "Seleccionar la opción Archivo, luego Exportar, y finalmente Crear video."], answer: "Seleccionar la opción Archivo, luego Exportar, y finalmente Crear video.", explanation: "La ruta para exportar una presentación de PowerPoint como video es a través del menú Archivo, seleccionando Exportar y luego Crear video. Las habilidades en el uso de herramientas ofimáticas son conocimientos básicos evaluados." },
+            { situation: "Usted trabaja en una entidad pública y recibe diariamente derechos de petición. Un caso particular llega a su escritorio, y tras analizarlo, se da cuenta de que el asunto es competencia de otra entidad.", question: "¿Cuál es el procedimiento correcto a seguir según la normativa colombiana para los derechos de petición que no son de su competencia?", options: ["Archivar la petición y notificar al ciudadano que debe dirigirse a la entidad competente.", "Reenviar la petición a la entidad que tiene la competencia.", "Devolver la petición al ciudadano para que él la radique en la entidad correcta."], answer: "Reenviar la petición a la entidad que tiene la competencia.", explanation: "Cuando un derecho de petición es recibido por una entidad que no tiene la competencia para resolverlo, debe ser enviado a la entidad competente. Los conocimientos sobre actuaciones administrativas y atención al ciudadano son componentes evaluados." },
+            { situation: "Siguiendo el caso anterior, la petición fue enviada a la entidad competente. Ahora se debe determinar el plazo para que esta nueva entidad emita una respuesta.", question: "¿A partir de qué momento se contarán los términos para que la entidad competente decida o responda la petición?", options: ["Se contarán a partir del día de la recepción de la petición por la autoridad competente.", "Se contarán a partir del día siguiente a la recepción de la petición por la autoridad competente.", "Se contarán a partir del día en que fue radicada por primera vez en la entidad equivocada."], answer: "Se contarán a partir del día de la recepción de la petición por la autoridad competente.", explanation: "Los términos para responder una petición reasignada a la autoridad competente se cuentan desde el día de la recepción por parte de dicha autoridad. Este escenario evalúa conocimientos sobre el derecho procesal administrativo." },
+            { situation: "El Departamento Administrativo de la Función Pública está formulando una política de gestión y desempeño institucional. El Modelo Integrado de Planeación y Gestión (MIPG) es la base para mejorar la gestión pública.", question: "¿Cuántas dimensiones agrupan las políticas de gestión y desempeño institucional en el MIPG?", options: ["Cinco (5)", "Seis (6)", "Siete (7)"], answer: "Siete (7)", explanation: "El Modelo Integrado de Planeación y Gestión opera a través de siete dimensiones que agrupan las políticas de gestión y desempeño institucional." },
+            { situation: "Dentro del Modelo Integrado de Planeación y Gestión (MIPG), hay una dimensión que es considerada fundamental y se le denomina el 'corazón' del modelo, ya que concibe a los servidores públicos como el activo más importante de las entidades.", question: "¿Cuál es la dimensión del MIPG considerada como el 'corazón' del modelo?", options: ["Control interno", "Talento humano", "Evaluación para el resultado", "Direccionamiento estratégico y planeación"], answer: "Talento humano", explanation: "De acuerdo con el Manual Operativo del MIPG, la dimensión de talento humano es el corazón de este modelo, reconociendo a los empleados como el activo más importante." },
+            { situation: "Como analista de gestión, se le pide calcular un indicador de eficiencia que muestre la relación entre los usuarios atendidos y el número de funcionarios disponibles para la atención en un periodo.", question: "Para hallar el indicador solicitado que mide la eficiencia en la atención, ¿qué fórmula se debe usar?", options: ["I = Usuarios atendidos / número de funcionarios", "I = Número de funcionarios / usuarios atendidos", "I = Usuarios atendidos * Número de funcionarios"], answer: "I = Usuarios atendidos / número de funcionarios", explanation: "Los indicadores de eficiencia buscan medir la relación entre el logro de un objetivo y los recursos empleados. La fórmula 'Usuarios atendidos / número de funcionarios' representa esta relación." },
+            { situation: "En su entidad, se está llevando a cabo una auditoría de gestión de calidad, y se le solicita identificar los diferentes tipos de documentos según la norma NTCGP 1000:2009.", question: "¿Cuál de las siguientes opciones describe correctamente los tipos de documentos, según la norma NTCGP 1000:2009?", options: ["Información o medios de soporte, que pueden ser papel, magnético, óptico o electrónico, fotografía o una combinación de estos.", "Solamente documentos en papel con firmas originales.", "Archivos digitales almacenados en la nube."], answer: "Información o medios de soporte, que pueden ser papel, magnético, óptico o electrónico, fotografía o una combinación de estos.", explanation: "La norma NTCGP 1000:2009 define los documentos como informaciones o medios de soporte, que pueden ser papel, magnético, óptico o electrónico, fotografía o una combinación de estos." },
+            { situation: "Luego de haber participado exitosamente en un concurso de méritos de la CNSC, se ha publicado la lista de elegibles. Usted quiere saber por cuánto tiempo tiene validez dicha lista.", question: "¿Cuál es el término de vigencia de una lista de elegibles expedida por la Comisión Nacional del Servicio Civil?", options: ["Dos (2) años", "Tres (3) años", "Cinco (5) años", "Cuatro (4) años"], answer: "Dos (2) años", explanation: "Cada lista de elegibles, en los concursos de méritos de la CNSC, tendrá un término de vigencia de dos (2) años." },
+            { situation: "Usted desea postularse a un empleo en la Convocatoria Antioquia 3. Ya ha consultado la OPEC y seleccionado el empleo. Ahora, necesita formalizar su inscripción.", question: "Después de realizar el pago de los Derechos de Participación, ¿qué debe hacer el aspirante en el sistema SIMO para formalizar su inscripción?", options: ["Esperar a que el sistema lo inscriba automáticamente.", "Seleccionar en el sistema la opción 'INSCRIPCIÓN' para que SIMO genere la Constancia de Inscripción.", "Enviar por correo electrónico una copia del recibo de pago a la CNSC."], answer: "Seleccionar en el sistema la opción 'INSCRIPCIÓN' para que SIMO genere la Constancia de Inscripción.", explanation: "La formalización de la inscripción se realiza seleccionando la opción 'INSCRIPCIÓN' en SIMO, lo que genera una constancia de inscripción." },
+            { situation: "Ya ha formalizado su inscripción en la Convocatoria Antioquia 3, pero se da cuenta de que necesita actualizar o añadir un documento de experiencia relevante. La fecha de cierre de inscripciones aún no ha pasado.", question: "¿Cuál es la ruta correcta en SIMO para actualizar los documentos después de haber formalizado la inscripción, pero antes del cierre?", options: ["Panel de control → Mis Empleos → Confirmar empleo → Actualización de Documentos", "Mis datos → Actualizar información personal.", "No es posible actualizar documentos una vez la inscripción ha sido formalizada."], answer: "Panel de control → Mis Empleos → Confirmar empleo → Actualización de Documentos", explanation: "SIMO permite actualizar, modificar, reemplazar, adicionar o eliminar la información y documentos registrados hasta la fecha de cierre de inscripciones, siguiendo la ruta indicada." },
+            { situation: "Usted ha participado en un concurso de méritos de la CNSC y se encuentra en la etapa de Verificación de Requisitos Mínimos (VRM).", question: "¿En qué consiste principalmente la etapa de Verificación de Requisitos Mínimos?", options: ["La aplicación de pruebas escritas para evaluar conocimientos.", "La valoración de la formación académica y experiencia adicionales.", "La revisión de los certificados de educación y experiencia para determinar si cumple con los requisitos del cargo."], answer: "La revisión de los certificados de educación y experiencia para determinar si cumple con los requisitos del cargo.", explanation: "La VRM consiste en revisar que el aspirante cumpla con los requisitos mínimos del cargo al cual se postuló, contrastando los certificados de formación y experiencia con los requisitos exigidos." },
+            { situation: "Un aspirante se postula a un cargo que exige un título específico, pero presenta un título diferente o no presenta ningún título.", question: "¿Cuál sería la consecuencia de esta acción en la etapa de Verificación de Requisitos Mínimos?", options: ["El aspirante será admitido, pero con menor puntaje.", "El aspirante deberá ser excluido del Concurso de Méritos.", "Se le dará un plazo adicional para presentar el título correcto."], answer: "El aspirante deberá ser excluido del Concurso de Méritos.", explanation: "Si un concursante aporta un título diferente al exigido o no aporta ninguno, será excluido del concurso por no acreditar el requisito mínimo de formación académica." },
+            { situation: "Un estudiante ha realizado una práctica laboral como opción para obtener su título profesional, y ahora desea que este tiempo sea reconocido como experiencia profesional.", question: "Según la normativa, ¿cómo se considera el tiempo de práctica laboral para efectos de experiencia profesional o relacionada?", options: ["No se considera experiencia profesional, solo académica.", "Se reconoce de manera obligatoria como experiencia profesional y/o relacionada.", "Solo se considera si fue en el sector público."], answer: "Se reconoce de manera obligatoria como experiencia profesional y/o relacionada.", explanation: "La Ley 2043 de 2020 establece que las prácticas laborales deben ser reconocidas obligatoriamente como experiencia profesional y/o relacionada." },
+            { situation: "Un aspirante ha trabajado simultáneamente en dos entidades durante un periodo. Al momento de certificar su experiencia para la prueba de valoración de antecedentes, debe contabilizar este tiempo.", question: "¿Cómo se contabiliza la experiencia adquirida de manera simultánea en una o varias instituciones (tiempos traslapados)?", options: ["Se contabilizará por una sola vez.", "Se sumarán los días de cada experiencia para obtener el total.", "Se tomará en cuenta solo la experiencia de mayor duración."], answer: "Se contabilizará por una sola vez.", explanation: "El Decreto 1083 de 2015 establece que la experiencia adquirida de manera simultánea (tiempos traslapados) se contabilizará por una sola vez." },
+            { situation: "Usted ha presentado las pruebas escritas y está en desacuerdo con su calificación. Desea solicitar acceso al material de las pruebas para fundamentar su reclamación.", question: "Al acceder a las pruebas presentadas, ¿qué está permitido hacer para complementar su reclamación?", options: ["Reproducir física y/o digitalmente las pruebas.", "Tomar notas sucintas sobre las preguntas cuya calificación genera dudas razonables.", "Transcribir parcial o totalmente los contenidos de las preguntas."], answer: "Tomar notas sucintas sobre las preguntas cuya calificación genera dudas razonables.", explanation: "El aspirante solo puede tomar notas sucintas sobre preguntas específicas que generen dudas, y está prohibida la reproducción o transcripción del contenido." },
+            { situation: "Usted se ha postulado para un cargo de Conductor Mecánico en la Convocatoria Antioquia 3. En este tipo de empleos, se aplica una prueba específica que suplirá la valoración de antecedentes.", question: "Para los empleos de Conductor Mecánico o Conductor, ¿qué tipo de prueba se aplica en lugar de la prueba de valoración de antecedentes?", options: ["Una prueba psicotécnica.", "Una prueba de ejecución.", "Una entrevista por competencias."], answer: "Una prueba de ejecución.", explanation: "En los empleos de conductor, se aplica una prueba de ejecución en lugar de la valoración de antecedentes." },
+            { situation: "Usted se está preparando para las Pruebas Escritas del Concurso Antioquia 3 y busca información sobre los temas que serán evaluados.", question: "¿Dónde puede consultar las temáticas que serán evaluadas en las Pruebas Escritas para su cargo específico?", options: ["En las redes sociales de la CNSC.", "En el Manual de Funciones del cargo al que está aplicando en la plataforma SIMO de la CNSC.", "En foros de estudio no oficiales."], answer: "En el Manual de Funciones del cargo al que está aplicando en la plataforma SIMO de la CNSC.", explanation: "El Manual de Funciones del cargo en la plataforma SIMO proporciona información detallada sobre las funciones y temáticas a evaluar." },
+            { situation: "Durante la prueba escrita, el tiempo es limitado y las preguntas están en un orden preestablecido. Usted quiere optimizar su desempeño.", question: "¿Qué estrategia se recomienda seguir para administrar el tiempo de manera eficiente?", options: ["Responder las preguntas en el orden en que aparecen.", "Responder primero las preguntas más sencillas y dejar las más difíciles para el final.", "Dedicar la mayor parte del tiempo a las preguntas de su área de competencia."], answer: "Responder primero las preguntas más sencillas y dejar las más difíciles para el final.", explanation: "Se recomienda responder primero las preguntas más sencillas para asegurar el mayor número de respuestas correctas y administrar el tiempo eficientemente." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionCounter = document.getElementById('question-counter');
+        const scoreCounter = document.getElementById('score-counter');
+        const questionTitle = document.getElementById('question-title');
+        const questionSituation = document.getElementById('question-situation');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtn = document.getElementById('next-btn');
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScore = document.getElementById('final-score');
+        const resultsSummary = document.getElementById('results-summary');
+
+        function loadQuestion() {
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionTitle.textContent = currentQuestion.question;
+            questionSituation.textContent = currentQuestion.situation;
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('option-btn', 'w-full', 'text-left', 'p-4', 'rounded-lg', 'border', 'border-gray-600', 'bg-gray-700');
+                button.onclick = () => selectAnswer(button, option, currentQuestion.answer);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(button, selectedOption, correctAnswer) {
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            for (let btn of allOptions) {
+                btn.disabled = true; // Deshabilitar todas las opciones
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('correct');
+                }
+            }
+
+            if (selectedOption === correctAnswer) {
+                score++;
+                scoreCounter.textContent = `Puntaje: ${score}`;
+                feedbackTitle.textContent = '¡Correcto!';
+                feedbackTitle.classList.remove('text-red-400');
+                feedbackTitle.classList.add('text-green-400');
+            } else {
+                button.classList.add('incorrect');
+                feedbackTitle.textContent = 'Incorrecto';
+                feedbackTitle.classList.remove('text-green-400');
+                feedbackTitle.classList.add('text-red-400');
+            }
+            
+            feedbackExplanation.textContent = quizData[currentQuestionIndex].explanation;
+            feedbackContainer.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.textContent = 'Finalizar Simulacro';
+            }
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScore.textContent = `${score} / ${quizData.length}`;
+            const percentage = (score / quizData.length) * 100;
+            let summaryText = `Obtuviste ${score} de ${quizData.length} respuestas correctas (${percentage.toFixed(1)}%). `;
+            if (percentage >= 70) {
+                summaryText += "¡Excelente trabajo! Estás muy bien preparado.";
+            } else if (percentage >= 50) {
+                summaryText += "¡Buen trabajo! Sigue repasando para mejorar.";
+            } else {
+                summaryText += "Sigue estudiando. ¡La práctica hace al maestro!";
+            }
+            resultsSummary.textContent = summaryText;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Cargar la primera pregunta al iniciar
+        loadQuestion();
+        nextBtn.classList.add('hidden');
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo - Línea de Tiempo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        /* Estilos para la línea de tiempo vertical */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+            border-left: 2px solid #374151;
+        }
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.5625rem; /* (20px / 2) - 2px */
+            top: 0;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: #3b82f6;
+            border-radius: 9999px;
+            border: 2px solid #111827;
+        }
+        .timeline-content {
+            background-color: #1f2937;
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Botón para volver al inicio -->
+        <div class="mb-8">
+            <a href="index.html" class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Volver al Menú Principal
+            </a>
+        </div>
+
+        <!-- Encabezado del Módulo -->
+        <header class="mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Línea de Tiempo de la Administración Pública</h1>
+            <p class="text-lg text-gray-400">Hitos y normativas clave en la historia reciente de Colombia.</p>
+        </header>
+
+        <main class="max-w-3xl mx-auto">
+            <div class="timeline">
+                <!-- Evento 2024 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2024</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Eventos Clave del Año</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li>Compilación de multas en el Ministerio de Transporte.</li>
+                            <li>Fiscalización a empresa minera en Antioquia.</li>
+                            <li>Fechas límite para inscripciones en Convocatoria Antioquia 3 (Ascenso y Abierto).</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2022 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2022</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Modernización y Transparencia</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Ley 2195:</strong> Fortalece estrategias anticorrupción.</li>
+                            <li><strong>Decreto 088:</strong> Define lineamientos para la digitalización y automatización de trámites.</li>
+                        </ul>
+                    </div>
+                </div>
+                 <!-- Evento 2020 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2020</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Regalías y Educación para el Trabajo</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Ley 2052:</strong> Medidas para la digitalización de trámites y educación para el trabajo.</li>
+                            <li><strong>Ley 2056:</strong> Nueva regulación del Sistema General de Regalías (SGR).</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2017 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2017</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Implementación del MIPG</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Decreto 1499:</strong> Establece el Modelo Integrado de Planeación y Gestión (MIPG) y actualiza el MECI.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2015 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2015</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Decretos Únicos y Participación Ciudadana</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Decreto 1083:</strong> Decreto Único Reglamentario del Sector de Función Pública.</li>
+                            <li><strong>Ley 1755:</strong> Regula el derecho de petición.</li>
+                            <li><strong>Ley 1757:</strong> Reglas para mecanismos de participación ciudadana.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2011 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2011</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Nuevos Códigos y Lucha Anticorrupción</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Ley 1437 (CPACA):</strong> Código de Procedimiento Administrativo y de lo Contencioso Administrativo.</li>
+                            <li><strong>Ley 1474:</strong> Establece estrategias anticorrupción.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2004 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2004</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Regulación de la Carrera Administrativa</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Ley 909:</strong> Regula el Régimen General de Carrera Administrativa y los concursos de méritos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 2002 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">2002</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Código de Tránsito y Código Disciplinario</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                             <li><strong>Ley 769:</strong> Código Nacional de Tránsito.</li>
+                             <li><strong>Ley 734:</strong> Código General Disciplinario.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 1991 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">1991</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Constitución Política de Colombia</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li>Crea la <strong>Comisión Nacional del Servicio Civil (CNSC)</strong>.</li>
+                            <li>Establece la elección popular de gobernadores.</li>
+                            <li>Consagra el derecho de petición como fundamental.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Evento 1979 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <time class="mb-1 text-sm font-normal leading-none text-gray-400">1979</time>
+                    <div class="timeline-content mt-2">
+                        <h3 class="text-lg font-semibold text-white">Estatuto de Seguridad Industrial</h3>
+                        <ul class="list-disc list-inside text-gray-300 mt-2 space-y-1">
+                            <li><strong>Resolución 2400:</strong> Establece lineamientos de seguridad, orden y aseo en lugares de trabajo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

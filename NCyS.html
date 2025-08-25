@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Lectura - Contratación y Supervisión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Prueba de Lectura - Contratación y Supervisión</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="reading-test">
+            
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Prueba de Lectura</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">Normatividad en Contratación y Supervisión en Colombia</p>
+                    <p id="reading-text-content">
+                        La contratación estatal y su subsiguiente supervisión y interventoría son pilares fundamentales para la gestión pública en Colombia, buscando garantizar la transparencia, eficiencia y el cumplimiento de los fines del Estado. Este marco normativo se rige principalmente por la Ley 80 de 1993, la Ley 1150 de 2007, la Ley 1474 de 2011, la Ley 1882 de 2018 y sus decretos reglamentarios, como el Decreto 1082 de 2015.
+                        El manejo de la herramienta SAP es un conocimiento esencial para un Profesional Especializado en la administración pública, cuyo propósito es elaborar e implementar metodologías y estrategias para el mejoramiento continuo de los procesos y objetivos de una dependencia, aplicando conocimientos especializados y la normatividad vigente [Conversación previa, 452, 455]. Este rol incluye específicamente la participación en procesos de contratación y la supervisión de contratos. Dado que SAP abarca módulos funcionales como gestión financiera (FI), compras y gestión de materiales (MM), ventas (SD) y control de costos (CO), su conocimiento es intrínsecamente relevante para la gestión administrativa, financiera y contable de los contratos, así como para la planeación y el seguimiento de los proyectos públicos.
+
+                        --------------------------------------------------------------------------------
+                        I. Normatividad en Contratación Estatal
+                        La contratación estatal en Colombia es el conjunto de actos jurídicos generadores de obligaciones que celebran las entidades estatales, regidos por disposiciones de derecho privado y especiales, o derivados de la autonomía de la voluntad.
+                        1. Fines y Principios de la Contratación Estatal Los contratos estatales buscan el cumplimiento de los fines estatales, la prestación eficiente de servicios públicos y la efectividad de los derechos e intereses de los administrados. Se fundamentan en principios como:
+                        • Principio de Planeación: Es esencial prever anticipadamente todas las circunstancias que puedan afectar la ejecución regular del contrato. Requiere la elaboración de estudios previos de conveniencia y oportunidad, que deben materializarse en documentos y realizarse antes del inicio del proceso de selección o de la firma del contrato. La omisión de estos estudios puede acarrear responsabilidades disciplinarias.
+                        • Principio de Selección Objetiva: La escogencia del contratista debe basarse en la oferta más favorable para la entidad y sus fines, sin consideraciones subjetivas.
+                        • Principio de Economía: Implica procedimientos y etapas estrictamente necesarias para la selección, con términos preclusivos y perentorios, buscando la pronta solución de controversias y la austeridad en tiempo, medios y gastos. Exige la existencia de partidas o disponibilidades presupuestales antes de iniciar los procesos.
+                        • Principio de Transparencia: Las actuaciones deben ser públicas, permitiendo el conocimiento y la controversia de informes y decisiones, y evitando la elusión de procedimientos de selección objetiva.
+                        • Principio de Responsabilidad: La dirección y manejo de la actividad contractual y los procesos de selección recaen en el jefe o representante de la entidad estatal.
+                        2. Etapas del Proceso de Contratación El proceso general de contratación se esquematiza en tres etapas principales:
+                        • Etapa Precontractual: Fase de planeación y preparación. Incluye sub-etapas como la maduración del proyecto con estudios y documentos previos (estudio de mercado), autorizaciones, permisos, licencias, planes de adquisición y certificados de disponibilidad presupuestal (CDP). También abarca la fase externa o pública, con el aviso de convocatoria, el acto administrativo de apertura o justificación de contratación directa, el pliego de condiciones, y la adjudicación.
+                        • Etapa Contractual: Comprende la legalización y perfeccionamiento del contrato, la verificación de los requisitos de ejecución, la ejecución propiamente dicha (incluyendo adiciones y prórrogas), y la terminación.
+                        • Etapa Postcontractual: Fase final enfocada en la liquidación del contrato, que implica el balance financiero y contable.
+                        3. Documentos y Aspectos Clave en la Etapa Precontractual
+                        • Plan Anual de Adquisiciones: Lista de bienes, obras y servicios que la entidad pretende adquirir, detallando la necesidad, el clasificador de bienes y servicios, el valor estimado, el tipo de recursos, la modalidad de selección y la fecha aproximada de inicio. Es importante señalar que este plan no obliga a la entidad a efectuar todas las adquisiciones enumeradas.
+                        • Estudios y Documentos Previos: Soporte fundamental para elaborar pliegos de condiciones y contratos. Deben incluir la descripción de la necesidad, el objeto a contratar, especificaciones, autorizaciones, el análisis de riesgos, la forma en que se satisfacerá la necesidad y el valor estimado. La elaboración es responsabilidad del área que requiere la contratación.
+                        • Pliegos de Condiciones: Documento elaborado por la entidad con las condiciones, requisitos y exigencias para las propuestas y el contrato. Pueden modificarse mediante adendas antes del vencimiento del plazo para presentar ofertas. El cronograma también puede modificarse por adendas. La publicación de adendas debe hacerse en días hábiles y con antelación suficiente.
+                        • Audiencias Obligatorias: En la licitación pública, son obligatorias las audiencias de Asignación de Riesgos y Adjudicación. En la primera, la entidad presenta el análisis y la asignación definitiva de riesgos. Los pliegos deben incluir la estimación, tipificación y asignación de riesgos previsibles.
+                        • Capacidad Residual: Se calcula como Presupuesto oficial estimado – Anticipo. En contratos de obra, la capacidad residual del proponente debe ser igual o superior a la establecida en los pliegos.
+                        4. Modalidades de Selección del Contratista
+                        • Licitación Pública: Para contratos de mayor cuantía o complejidad.
+                        • Selección Abreviada: Para bienes y servicios de características técnicas uniformes y de común utilización. También para bienes y servicios no uniformes de común utilización, mediante acuerdos marco de precios.
+                        • Contratación Directa: Procede en casos específicos como urgencia manifiesta, empréstitos o contratos interadministrativos. Requiere estudios previos y un acto administrativo de justificación. En caso de urgencia manifiesta, el acto declaratorio suple los estudios previos.
+                        • Concurso de Méritos: Para la selección de consultores o interventores. Cuando las propuestas técnicas o de proyectos puedan presentarse de forma anónima ante un jurado plural.
+                        5. Gestión Financiera del Contrato
+                        • Certificado de Disponibilidad Presupuestal (CDP): Afecta preliminarmente el presupuesto y es necesario para adiciones en valor.
+                        • Registro Presupuestal de Compromiso (RPC): Imputación presupuestal definitiva que garantiza el uso de recursos para el fin contratado, perfeccionando el compromiso.
+                        • Anticipos: El pago anticipado y la entrega de anticipos no pueden exceder el 50% del valor del contrato. Los rendimientos financieros de los anticipos son propiedad de la entidad.
+                        6. Inhabilidades e Incompatibilidades para Contratar Son prohibiciones legales que impiden a ciertas personas participar en licitaciones, concursos o celebrar contratos con entidades estatales. Buscan salvaguardar los principios de moralidad, imparcialidad y transparencia en la función pública. Algunos ejemplos incluyen:
+                        • Personas inhabilitadas por ley o la Constitución.
+                        • Quienes dieron lugar a la declaratoria de caducidad.
+                        • Servidores públicos.
+                        • Cónyuges, compañeros permanentes o parientes hasta segundo grado de consanguinidad o afinidad con proponentes en la misma licitación o concurso.
+                        • Socios de sociedades a las que se declaró caducidad.
+                        • Gerentes o directores de entidades descentralizadas que busquen prestar servicios profesionales en la misma entidad dentro del año siguiente a su retiro.
+                        • La Ley 80 de 1993 establece sanciones e inhabilidades por su incumplimiento.
+                        7. Documentos Tipo y SECOP
+                        • Documentos Tipo: Adoptados por la Agencia Nacional de Contratación Pública – Colombia Compra Eficiente (CCE) son de obligatorio cumplimiento para las entidades sujetas al Estatuto General de Contratación Pública. Incluyen requisitos habilitantes, factores de evaluación y buenas prácticas contractuales. Contribuyen a la transparencia, eliminan procesos dirigidos y promueven la pluralidad de oferentes. Su estructura incluye documento base, anexos (como la minuta del contrato), formatos (diligenciados por oferentes) y matrices (como la de experiencia).
+                        • Sistema Electrónico para la Contratación Pública (SECOP): Plataforma administrada por CCE, compuesta por SECOP I y SECOP II, que permite la consulta de información sobre procesos contractuales. Todas las actuaciones precontractuales y contractuales pueden realizarse por medios electrónicos. Los documentos relacionados con la actividad contractual, incluyendo los generados por oferentes, contratistas, contratantes, supervisores o interventores, deben publicarse en el SECOP II.
+
+                        --------------------------------------------------------------------------------
+                        II. Normatividad en Supervisión y la Interventoría
+
+                        La vigilancia de la gestión contractual es obligatoria para todas las entidades públicas, a través de la supervisión o interventoría, según sea el caso.
+                        1. Definiciones y Diferencias
+                        • Supervisión: Seguimiento técnico, administrativo, financiero, contable y jurídico del contrato o convenio, ejercido por la misma entidad estatal cuando no se requieren conocimientos especializados y la ley no impone la interventoría. El supervisor debe ser un servidor público del nivel directivo, asesor o profesional designado por el ordenador del gasto, quien podrá apoyarse en otros funcionarios sin delegar su responsabilidad.
+                        • Interventoría: Seguimiento técnico, administrativo, financiero, contable y jurídico de contratos de distintas tipologías, realizado por una persona natural o jurídica contratada específicamente para tal fin. Es obligatoria cuando la ley lo establece, el seguimiento requiere conocimiento especializado o la complejidad/extensión del contrato lo justifica. El contrato de interventoría es principal y autónomo, aunque su objeto suponga la existencia de otro contrato vigilado.
+                        • Diferencia Principal: El supervisor tiene un vínculo legal (funcionario) con la entidad, mientras que el interventor tiene una relación contractual. La interventoría demanda un conocimiento especializado.
+                        • Apoyo a la Supervisión: Persona encargada de brindar soporte técnico, administrativo, financiero, contable y/o jurídico al supervisor, apoyando la gestión, pero la vigilancia del contrato recae únicamente en el supervisor.
+                        2. Responsabilidades Generales de Supervisores e Interventores Las funciones de supervisión e interventoría implican la observancia del marco legal vigente, el Manual de Contratación de la Agencia y el Manual de Supervisión e Interventoría.
+                        • Objetivos Específicos: Aportar al cumplimiento de los objetivos contractuales (calidad, tiempo, costos), verificar, prevenir faltas, requerir al contratista y vigilar permanentemente la ejecución.
+                        • Documentación: Deben conocer y consultar permanentemente el contrato, los estudios previos, pliegos de condiciones, adendas y demás documentos del expediente contractual. Deben mantener un archivo digital actualizado en el SECOP II. Todas las comunicaciones deben ser escritas, con fecha y sin duplicidad.
+                        • Vigilancia Preventiva y Alerta Temprana: Es esencial una labor activa para anticipar y mitigar riesgos que puedan afectar la ejecución contractual y comprometer principios de transparencia y eficiencia. Incluye la identificación de riesgos, el monitoreo y reporte continuo, y la elaboración de planes de mitigación preventiva.
+                        • Informes: Deben rendir informes periódicos al ordenador del gasto sobre la ejecución, incluyendo situaciones particulares, conceptos sobre cumplimiento y sugerencias. Estos informes son la base para el procedimiento sancionatorio.
+                        • Comunicaciones: Son el interlocutor válido entre la entidad y el contratista. Deben registrar todas las decisiones en un lugar público para evitar cuestionamientos futuros [Conversación previa].
+                        3. Funciones Específicas del Supervisor y el Interventor
+                        • Funciones Generales: Velar por el cumplimiento de plazos, calidades, cantidades; mantener contacto entre las partes; evitar y solucionar controversias; monitorear y controlar riesgos; informar sobre actos de corrupción o riesgos de incumplimiento; realizar seguimientos periódicos; y organizar y mantener el archivo digital del contrato.
+                        • Funciones Jurídicas: Emitir conceptos sobre la viabilidad, conveniencia y pertinencia de modificaciones contractuales (adiciones, prórrogas, suspensiones, cesiones).
+                        • Funciones Técnicas: Verificar el uso del personal y equipos ofrecidos; aprobar cambios en el equipo de trabajo; verificar permanentemente la calidad de la obra, bienes o servicios; controlar el avance según cronograma; y analizar requerimientos técnicos.
+                        • Funciones Administrativas: Conocer el contrato y sus documentos de legalización; solicitar la designación de un nuevo supervisor si es necesario; velar por la existencia y actualización del expediente del contrato; diligenciar información en SECOP II; tramitar asuntos de supervisión; garantizar la publicación de documentos en SECOP I y II. También verificar el uso adecuado de bienes entregados al contratista y el cumplimiento de normas de seguridad, higiene y ambientales.
+                        • Funciones Financieras: Autorizar pagos previa verificación de cumplimiento y pago de obligaciones parafiscales; proyectar la liquidación del contrato; hacer seguimiento a rendimientos de anticipos; revisar facturas; y documentar pagos y ajustes.
+                        • Funciones Contables: Revisar solicitudes de pago, llevar registro cronológico de los mismos, y verificar la disponibilidad de recursos frente a registros presupuestales.
+                        4. Prohibiciones para Supervisores e Interventores No pueden suscribir documentos que impliquen incremento en el valor inicial del contrato, ni dar órdenes o sugerencias de forma verbal (deben ser escritas). Tampoco pueden exigir renuncias a cambio de modificaciones o adiciones, ni exonerar al contratista de obligaciones contractuales. Tienen prohibido permitir indebidamente el acceso de terceros a información del contrato o gestionar asuntos contractuales a título personal.
+                        5. Tratamiento de Información Sensible y Confidencial Los supervisores e interventores manejan información que, por su naturaleza, requiere un manejo riguroso.
+                        • Protección: Es fundamental para prevenir usos inadecuados y accesos no autorizados.
+                        • Procedimientos: Las comunicaciones deben realizarse a través de canales seguros, como correo electrónico cifrado corporativo, evitando correos personales y registrando todo en el expediente digital del contrato. El acceso y divulgación requieren autorización del ordenador del gasto.
+                        • Capacitación: Deben recibir formación continua sobre normativas de protección de datos y seguridad de la información.
+                        6. Uso y Actualización del SECOP II Es una responsabilidad clave del supervisor e interventor mantener la información contractual actualizada en el SECOP II.
+                        • Objetivo: Permitir una gestión contractual clara, verificable y en tiempo real, contribuyendo a la correcta ejecución, seguimiento de compromisos y anticipación de riesgos.
+                        • Procedimientos: Deben elaborar un cronograma de actualización periódica para cargar información mensual sobre el estado de ejecución, informes de avance y otra documentación relevante.
+                        • Sanciones: El incumplimiento de las obligaciones de actualización se considera una falta en la vigilancia contractual y puede dar lugar a sanciones disciplinarias.
+                        7. Responsabilidades en el Procedimiento Sancionatorio Contractual Cuando se advierte un posible incumplimiento del contratista, el supervisor o interventor debe interactuar con la entidad. Su rol es fundamental para documentar y reportar los posibles incumplimientos, proporcionando la información necesaria que sustente el inicio de un procedimiento sancionatorio.
+                        • Informe de Supervisión y Vigilancia: Es el documento que inicia el procedimiento sancionatorio, debe ser preciso, objetivo, detallar hechos, pruebas y normativas vulneradas.
+                        • Acompañamiento: El supervisor o interventor debe acompañar a la entidad en la audiencia de descargos del contratista.
+                        • Registro: Asegurar que la resolución de sanción se incorpore al expediente y se cargue al SECOP II. Monitorear el cumplimiento de las sanciones impuestas.
+                        8. Tipos de Responsabilidad Los supervisores e interventores están sujetos a diversos tipos de responsabilidad:
+                        • Responsabilidad Civil: Pago de indemnizaciones por perjuicios que les sean imputables.
+                        • Responsabilidad Disciplinaria: Por incumplimiento de deberes o infracción de prohibiciones, pudiendo llevar a multas, suspensión o destitución e inhabilidad.
+                        • Responsabilidad Fiscal: Cuando causan daño al patrimonio del Estado por acción u omisión, dolo o culpa en la gestión fiscal.
+                        • Responsabilidad Penal: Derivada de actuaciones u omisiones que transgreden bienes jurídicos tutelados por el ordenamiento penal, como la omisión del deber de informar sobre actos de corrupción.
+
+                        --------------------------------------------------------------------------------
+                        Este documento resalta la complejidad y el rigor del marco normativo que rige la contratación y supervisión en el ámbito público colombiano, enfatizando la importancia de una gestión diligente y transparente para el buen uso de los recursos del Estado.
+                    </p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lectura</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Data for Reading Test
+        const readingTestText = `La contratación estatal y su subsiguiente supervisión y interventoría son pilares fundamentales para la gestión pública en Colombia, buscando garantizar la transparencia, eficiencia y el cumplimiento de los fines del Estado. Este marco normativo se rige principalmente por la Ley 80 de 1993, la Ley 1150 de 2007, la Ley 1474 de 2011, la Ley 1882 de 2018 y sus decretos reglamentarios, como el Decreto 1082 de 2015.
+        El manejo de la herramienta SAP es un conocimiento esencial para un Profesional Especializado en la administración pública, cuyo propósito es elaborar e implementar metodologías y estrategias para el mejoramiento continuo de los procesos y objetivos de una dependencia, aplicando conocimientos especializados y la normatividad vigente [Conversación previa, 452, 455]. Este rol incluye específicamente la participación en procesos de contratación y la supervisión de contratos. Dado que SAP abarca módulos funcionales como gestión financiera (FI), compras y gestión de materiales (MM), ventas (SD) y control de costos (CO), su conocimiento es intrínsecamente relevante para la gestión administrativa, financiera y contable de los contratos, así como para la planeación y el seguimiento de los proyectos públicos.
+
+        --------------------------------------------------------------------------------
+        I. Normatividad en Contratación Estatal
+        La contratación estatal en Colombia es el conjunto de actos jurídicos generadores de obligaciones que celebran las entidades estatales, regidos por disposiciones de derecho privado y especiales, o derivados de la autonomía de la voluntad.
+        1. Fines y Principios de la Contratación Estatal Los contratos estatales buscan el cumplimiento de los fines estatales, la prestación eficiente de servicios públicos y la efectividad de los derechos e intereses de los administrados. Se fundamentan en principios como:
+        • Principio de Planeación: Es esencial prever anticipadamente todas las circunstancias que puedan afectar la ejecución regular del contrato. Requiere la elaboración de estudios previos de conveniencia y oportunidad, que deben materializarse en documentos y realizarse antes del inicio del proceso de selección o de la firma del contrato. La omisión de estos estudios puede acarrear responsabilidades disciplinarias.
+        • Principio de Selección Objetiva: La escogencia del contratista debe basarse en la oferta más favorable para la entidad y sus fines, sin consideraciones subjetivas.
+        • Principio de Economía: Implica procedimientos y etapas estrictamente necesarias para la selección, con términos preclusivos y perentorios, buscando la pronta solución de controversias y la austeridad en tiempo, medios y gastos. Exige la existencia de partidas o disponibilidades presupuestales antes de iniciar los procesos.
+        • Principio de Transparencia: Las actuaciones deben ser públicas, permitiendo el conocimiento y la controversia de informes y decisiones, y evitando la elusión de procedimientos de selección objetiva.
+        • Principio de Responsabilidad: La dirección y manejo de la actividad contractual y los procesos de selección recaen en el jefe o representante de la entidad estatal.
+        2. Etapas del Proceso de Contratación El proceso general de contratación se esquematiza en tres etapas principales:
+        • Etapa Precontractual: Fase de planeación y preparación. Incluye sub-etapas como la maduración del proyecto con estudios y documentos previos (estudio de mercado), autorizaciones, permisos, licencias, planes de adquisición y certificados de disponibilidad presupuestal (CDP). También abarca la fase externa o pública, con el aviso de convocatoria, el acto administrativo de apertura o justificación de contratación directa, el pliego de condiciones, y la adjudicación.
+        • Etapa Contractual: Comprende la legalización y perfeccionamiento del contrato, la verificación de los requisitos de ejecución, la ejecución propiamente dicha (incluyendo adiciones y prórrogas), y la terminación.
+        • Etapa Postcontractual: Fase final enfocada en la liquidación del contrato, que implica el balance financiero y contable.
+        3. Documentos y Aspectos Clave en la Etapa Precontractual
+        • Plan Anual de Adquisiciones: Lista de bienes, obras y servicios que la entidad pretende adquirir, detallando la necesidad, el clasificador de bienes y servicios, el valor estimado, el tipo de recursos, la modalidad de selección y la fecha aproximada de inicio. Es importante señalar que este plan no obliga a la entidad a efectuar todas las adquisiciones enumeradas.
+        • Estudios y Documentos Previos: Soporte fundamental para elaborar pliegos de condiciones y contratos. Deben incluir la descripción de la necesidad, el objeto a contratar, especificaciones, autorizaciones, el análisis de riesgos, la forma en que se satisfacerá la necesidad y el valor estimado. La elaboración es responsabilidad del área que requiere la contratación.
+        • Pliegos de Condiciones: Documento elaborado por la entidad con las condiciones, requisitos y exigencias para las propuestas y el contrato. Pueden modificarse mediante adendas antes del vencimiento del plazo para presentar ofertas. El cronograma también puede modificarse por adendas. La publicación de adendas debe hacerse en días hábiles y con antelación suficiente.
+        • Audiencias Obligatorias: En la licitación pública, son obligatorias las audiencias de Asignación de Riesgos y Adjudicación. En la primera, la entidad presenta el análisis y la asignación definitiva de riesgos. Los pliegos deben incluir la estimación, tipificación y asignación de riesgos previsibles.
+        • Capacidad Residual: Se calcula como Presupuesto oficial estimado – Anticipo. En contratos de obra, la capacidad residual del proponente debe ser igual o superior a la establecida en los pliegos.
+        4. Modalidades de Selección del Contratista
+        • Licitación Pública: Para contratos de mayor cuantía o complejidad.
+        • Selección Abreviada: Para bienes y servicios de características técnicas uniformes y de común utilización. También para bienes y servicios no uniformes de común utilización, mediante acuerdos marco de precios.
+        • Contratación Directa: Procede en casos específicos como urgencia manifiesta, empréstitos o contratos interadministrativos. Requiere estudios previos y un acto administrativo de justificación. En caso de urgencia manifiesta, el acto declaratorio suple los estudios previos.
+        • Concurso de Méritos: Para la selección de consultores o interventores. Cuando las propuestas técnicas o de proyectos puedan presentarse de forma anónima ante un jurado plural.
+        5. Gestión Financiera del Contrato
+        • Certificado de Disponibilidad Presupuestal (CDP): Afecta preliminarmente el presupuesto y es necesario para adiciones en valor.
+        • Registro Presupuestal de Compromiso (RPC): Imputación presupuestal definitiva que garantiza el uso de recursos para el fin contratado, perfeccionando el compromiso.
+        • Anticipos: El pago anticipado y la entrega de anticipos no pueden exceder el 50% del valor del contrato. Los rendimientos financieros de los anticipos son propiedad de la entidad.
+        6. Inhabilidades e Incompatibilidades para Contratar Son prohibiciones legales que impiden a ciertas personas participar en licitaciones, concursos o celebrar contratos con entidades estatales. Buscan salvaguardar los principios de moralidad, imparcialidad y transparencia en la función pública. Algunos ejemplos incluyen:
+        • Personas inhabilitadas por ley o la Constitución.
+        • Quienes dieron lugar a la declaratoria de caducidad.
+        • Servidores públicos.
+        • Cónyuges, compañeros permanentes o parientes hasta segundo grado de consanguinidad o afinidad con proponentes en la misma licitación o concurso.
+        • Socios de sociedades a las que se declaró caducidad.
+        • Gerentes o directores de entidades descentralizadas que busquen prestar servicios profesionales en la misma entidad dentro del año siguiente a su retiro.
+        • La Ley 80 de 1993 establece sanciones e inhabilidades por su incumplimiento.
+        7. Documentos Tipo y SECOP
+        • Documentos Tipo: Adoptados por la Agencia Nacional de Contratación Pública – Colombia Compra Eficiente (CCE) son de obligatorio cumplimiento para las entidades sujetas al Estatuto General de Contratación Pública. Incluyen requisitos habilitantes, factores de evaluación y buenas prácticas contractuales. Contribuyen a la transparencia, eliminan procesos dirigidos y promueven la pluralidad de oferentes. Su estructura incluye documento base, anexos (como la minuta del contrato), formatos (diligenciados por oferentes) y matrices (como la de experiencia).
+        • Sistema Electrónico para la Contratación Pública (SECOP): Plataforma administrada por CCE, compuesta por SECOP I y SECOP II, que permite la consulta de información sobre procesos contractuales. Todas las actuaciones precontractuales y contractuales pueden realizarse por medios electrónicos. Los documentos relacionados con la actividad contractual, incluyendo los generados por oferentes, contratistas, contratantes, supervisores o interventores, deben publicarse en el SECOP II.
+
+        --------------------------------------------------------------------------------
+        II. Normatividad en Supervisión y la Interventoría
+
+        La vigilancia de la gestión contractual es obligatoria para todas las entidades públicas, a través de la supervisión o interventoría, según sea el caso.
+        1. Definiciones y Diferencias
+        • Supervisión: Seguimiento técnico, administrativo, financiero, contable y jurídico del contrato o convenio, ejercido por la misma entidad estatal cuando no se requieren conocimientos especializados y la ley no impone la interventoría. El supervisor debe ser un servidor público del nivel directivo, asesor o profesional designado por el ordenador del gasto, quien podrá apoyarse en otros funcionarios sin delegar su responsabilidad.
+        • Interventoría: Seguimiento técnico, administrativo, financiero, contable y jurídico de contratos de distintas tipologías, realizado por una persona natural o jurídica contratada específicamente para tal fin. Es obligatoria cuando la ley lo establece, el seguimiento requiere conocimiento especializado o la complejidad/extensión del contrato lo justifica. El contrato de interventoría es principal y autónomo, aunque su objeto suponga la existencia de otro contrato vigilado.
+        • Diferencia Principal: El supervisor tiene un vínculo legal (funcionario) con la entidad, mientras que el interventor tiene una relación contractual. La interventoría demanda un conocimiento especializado.
+        • Apoyo a la Supervisión: Persona encargada de brindar soporte técnico, administrativo, financiero, contable y/o jurídico al supervisor, apoyando la gestión, pero la vigilancia del contrato recae únicamente en el supervisor.
+        2. Responsabilidades Generales de Supervisores e Interventores Las funciones de supervisión e interventoría implican la observancia del marco legal vigente, el Manual de Contratación de la Agencia y el Manual de Supervisión e Interventoría.
+        • Objetivos Específicos: Aportar al cumplimiento de los objetivos contractuales (calidad, tiempo, costos), verificar, prevenir faltas, requerir al contratista y vigilar permanentemente la ejecución.
+        • Documentación: Deben conocer y consultar permanentemente el contrato, los estudios previos, pliegos de condiciones, adendas y demás documentos del expediente contractual. Deben mantener un archivo digital actualizado en el SECOP II. Todas las comunicaciones deben ser escritas, con fecha y sin duplicidad.
+        • Vigilancia Preventiva y Alerta Temprana: Es esencial una labor activa para anticipar y mitigar riesgos que puedan afectar la ejecución contractual y comprometer principios de transparencia y eficiencia. Incluye la identificación de riesgos, el monitoreo y reporte continuo, y la elaboración de planes de mitigación preventiva.
+        • Informes: Deben rendir informes periódicos al ordenador del gasto sobre la ejecución, incluyendo situaciones particulares, conceptos sobre cumplimiento y sugerencias. Estos informes son la base para el procedimiento sancionatorio.
+        • Comunicaciones: Son el interlocutor válido entre la entidad y el contratista. Deben registrar todas las decisiones en un lugar público para evitar cuestionamientos futuros [Conversación previa].
+        3. Funciones Específicas del Supervisor y el Interventor
+        • Funciones Generales: Velar por el cumplimiento de plazos, calidades, cantidades; mantener contacto entre las partes; evitar y solucionar controversias; monitorear y controlar riesgos; informar sobre actos de corrupción o riesgos de incumplimiento; realizar seguimientos periódicos; y organizar y mantener el archivo digital del contrato.
+        • Funciones Jurídicas: Emitir conceptos sobre la viabilidad, conveniencia y pertinencia de modificaciones contractuales (adiciones, prórrogas, suspensiones, cesiones).
+        • Funciones Técnicas: Verificar el uso del personal y equipos ofrecidos; aprobar cambios en el equipo de trabajo; verificar permanentemente la calidad de la obra, bienes o servicios; controlar el avance según cronograma; y analizar requerimientos técnicos.
+        • Funciones Administrativas: Conocer el contrato y sus documentos de legalización; solicitar la designación de un nuevo supervisor si es necesario; velar por la existencia y actualización del expediente del contrato; diligenciar información en SECOP II; tramitar asuntos de supervisión; garantizar la publicación de documentos en SECOP I y II. También verificar el uso adecuado de bienes entregados al contratista y el cumplimiento de normas de seguridad, higiene y ambientales.
+        • Funciones Financieras: Autorizar pagos previa verificación de cumplimiento y pago de obligaciones parafiscales; proyectar la liquidación del contrato; hacer seguimiento a rendimientos de anticipos; revisar facturas; y documentar pagos y ajustes.
+        • Funciones Contables: Revisar solicitudes de pago, llevar registro cronológico de los mismos, y verificar la disponibilidad de recursos frente a registros presupuestales.
+        4. Prohibiciones para Supervisores e Interventores No pueden suscribir documentos que impliquen incremento en el valor inicial del contrato, ni dar órdenes o sugerencias de forma verbal (deben ser escritas). Tampoco pueden exigir renuncias a cambio de modificaciones o adiciones, ni exonerar al contratista de obligaciones contractuales. Tienen prohibido permitir indebidamente el acceso de terceros a información del contrato o gestionar asuntos contractuales a título personal.
+        5. Tratamiento de Información Sensible y Confidencial Los supervisores e interventores manejan información que, por su naturaleza, requiere un manejo riguroso.
+        • Protección: Es fundamental para prevenir usos inadecuados y accesos no autorizados.
+        • Procedimientos: Las comunicaciones deben realizarse a través de canales seguros, como correo electrónico cifrado corporativo, evitando correos personales y registrando todo en el expediente digital del contrato. El acceso y divulgación requieren autorización del ordenador del gasto.
+        • Capacitación: Deben recibir formación continua sobre normativas de protección de datos y seguridad de la información.
+        6. Uso y Actualización del SECOP II Es una responsabilidad clave del supervisor e interventor mantener la información contractual actualizada en el SECOP II.
+        • Objetivo: Permitir una gestión contractual clara, verificable y en tiempo real, contribuyendo a la correcta ejecución, seguimiento de compromisos y anticipación de riesgos.
+        • Procedimientos: Deben elaborar un cronograma de actualización periódica para cargar información mensual sobre el estado de ejecución, informes de avance y otra documentación relevante.
+        • Sanciones: El incumplimiento de las obligaciones de actualización se considera una falta en la vigilancia contractual y puede dar lugar a sanciones disciplinarias.
+        7. Responsabilidades en el Procedimiento Sancionatorio Contractual Cuando se advierte un posible incumplimiento del contratista, el supervisor o interventor debe interactuar con la entidad. Su rol es fundamental para documentar y reportar los posibles incumplimientos, proporcionando la información necesaria que sustente el inicio de un procedimiento sancionatorio.
+        • Informe de Supervisión y Vigilancia: Es el documento que inicia el procedimiento sancionatorio, debe ser preciso, objetivo, detallar hechos, pruebas y normativas vulneradas.
+        • Acompañamiento: El supervisor o interventor debe acompañar a la entidad en la audiencia de descargos del contratista.
+        • Registro: Asegurar que la resolución de sanción se incorpore al expediente y se cargue al SECOP II. Monitorear el cumplimiento de las sanciones impuestas.
+        8. Tipos de Responsabilidad Los supervisores e interventores están sujetos a diversos tipos de responsabilidad:
+        • Responsabilidad Civil: Pago de indemnizaciones por perjuicios que les sean imputables.
+        • Responsabilidad Disciplinaria: Por incumplimiento de deberes o infracción de prohibiciones, pudiendo llevar a multas, suspensión o destitución e inhabilidad.
+        • Responsabilidad Fiscal: Cuando causan daño al patrimonio del Estado por acción u omisión, dolo o culpa en la gestión fiscal.
+        • Responsabilidad Penal: Derivada de actuaciones u omisiones que transgreden bienes jurídicos tutelados por el ordenamiento penal, como la omisión del deber de informar sobre actos de corrupción.
+
+        --------------------------------------------------------------------------------
+        Este documento resalta la complejidad y el rigor del marco normativo que rige la contratación y supervisión en el ámbito público colombiano, enfatizando la importancia de una gestión diligente y transparente para el buen uso de los recursos del Estado.
+        `;
+        
+        const readingExamQuestions = [
+            {
+                question: '¿Cuál de las siguientes leyes NO es mencionada como un pilar del marco normativo de la contratación pública en Colombia?',
+                options: [ 'Ley 80 de 1993', 'Ley 100 de 1993', 'Ley 1150 de 2007', 'Ley 1474 de 2011' ],
+                answer: 1
+            },
+            {
+                question: '¿Qué principio de la contratación estatal exige la existencia de partidas presupuestales antes de iniciar el proceso?',
+                options: [ 'Principio de Transparencia', 'Principio de Planeación', 'Principio de Economía', 'Principio de Responsabilidad' ],
+                answer: 2
+            },
+            {
+                question: '¿Qué es un Certificado de Disponibilidad Presupuestal (CDP)?',
+                options: [ 'Un documento que legaliza el contrato', 'Una autorización para el pago anticipado', 'Un documento que afecta preliminarmente el presupuesto', 'Un certificado de cumplimiento del contratista' ],
+                answer: 2
+            },
+            {
+                question: 'La principal diferencia entre un supervisor y un interventor es:',
+                options: [ 'El supervisor es un funcionario de la entidad y el interventor es una persona contratada para tal fin.', 'El supervisor tiene conocimientos especializados y el interventor no.', 'El supervisor se encarga del seguimiento financiero y el interventor del seguimiento técnico.', 'El supervisor no tiene responsabilidades legales, a diferencia del interventor.' ],
+                answer: 0
+            },
+            {
+                question: '¿Cuál de las siguientes opciones es una prohibición para supervisores e interventores?',
+                options: [ 'Monitorear y controlar riesgos', 'Autorizar pagos al contratista', 'Suscribir documentos que impliquen incremento en el valor del contrato', 'Realizar seguimientos periódicos' ],
+                answer: 2
+            }
+        ];
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'reading-test') {
+                readingTextContent.textContent = readingTestText;
+            } else if (state === 'exam') {
+                startExam();
+            }
+        }
+        
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            setState('exam');
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const wordsInText = readingTestText.split(' ').length;
+            const readingSpeed = Math.round((wordsInText / readingTimeInSeconds) * 60);
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Lectura - Normatividad Eléctrica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+        /* Estilos mejorados para la lectura */
+        #reading-text-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        #reading-text-content h3 {
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        #reading-text-content ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Prueba de Lectura - Normatividad Eléctrica</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="reading-test">
+            
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Prueba de Lectura</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">Normatividad en Redes e Instalaciones Eléctricas en Colombia</p>
+                    <div id="reading-text-content">
+                        <p>La regulación de las redes e instalaciones eléctricas en Colombia es un pilar fundamental para garantizar la seguridad, eficiencia y calidad del servicio y de las infraestructuras. Estas normativas son de cumplimiento obligatorio y buscan prevenir accidentes, proteger el medio ambiente y asegurar un suministro energético confiable.</p>
+                        
+                        <h3>1. Marco Legal General</h3>
+                        <p>El sector eléctrico en Colombia está regido por un conjunto de leyes, decretos y resoluciones. Entre ellas, destacan la <b>Ley 143 de 1994</b> (base para la regulación del sector) y las leyes de Contratación Pública (Ley 80 de 1993, Ley 1150 de 2007, Ley 1474 de 2011). También es relevante el <b>Decreto 1082 de 2015</b>, que reglamenta el sector administrativo de planeación nacional, y el Código de Redes de Energía Eléctrica compilado por la CREG.</p>
+
+                        <h3>2. Reglamentos Técnicos Esenciales</h3>
+                        <p>Dos reglamentos técnicos son fundamentales y de cumplimiento obligatorio en Colombia:</p>
+                        <h4>2.1. Reglamento Técnico de Instalaciones Eléctricas (RETIE)</h4>
+                        <p>El RETIE es un instrumento técnico-legal de obligatorio cumplimiento. Su objeto fundamental es garantizar la seguridad de las personas, la vida animal y vegetal, y la preservación del medio ambiente. Se aplica a instalaciones con tensión nominal mayor o igual a 48 V en c.c. o más de 25 V en c.a.</p>
+                        <ul>
+                            <li><b>Requisitos Clave:</b> Incluye directrices de diseño y construcción, regula el uso de materiales con <b>Certificación de Conformidad</b>, exige análisis de riesgos y medidas de mitigación, y establece distancias de seguridad.</li>
+                            <li><b>Sistemas de Puesta a Tierra (SPT):</b> Toda instalación debe tener un SPT. El diseño debe hacerse conforme a la metodología <b>IEEE 80</b>.</li>
+                            <li><b>Protección contra Rayos:</b> Las subestaciones y líneas de transmisión deben contar con un estudio de riesgo y un sistema de protección.</li>
+                            <li><b>Actualizaciones 2024:</b> La Resolución 40117 del Ministerio de Minas y Energía actualizó el RETIE, reduciendo los productos con certificación obligatoria y permitiendo la aceptación de normas internacionales equivalentes.</li>
+                        </ul>
+                        <h4>2.2. Norma Técnica Colombiana (NTC 2050) / Código Eléctrico Colombiano (NEC)</h4>
+                        <p>La NTC 2050 es el Código Eléctrico Colombiano. Aunque originalmente era sugerida, el RETIE exige que las instalaciones se basen en esta norma. El RETIE declara de obligatorio cumplimiento los primeros siete capítulos de la NTC 2050 para instalaciones de uso final, siempre que no contradigan al propio RETIE.</p>
+
+                        <h3>3. Otros Actores y Requisitos Específicos</h3>
+                        <p>Los <b>Operadores de Red</b> (ej. Enel Codensa) exigen el cumplimiento de requisitos legales y técnicos específicos para la conexión de nuevas cargas. El <b>Departamento Nacional de Planeación (DNP)</b> es responsable de la organización de la Red Nacional de Bancos de Proyectos y ha desarrollado la Metodología General Ajustada (MGA) para la formulación de proyectos.</p>
+                        
+                        <h3>4. Importancia del Cumplimiento Normativo</h3>
+                        <p>El cumplimiento de estas normas es crucial para la prevención de accidentes, el aseguramiento de la calidad y la evitación de sanciones legales y disciplinarias.</p>
+
+                        <h3>5. Desafíos en la Implementación</h3>
+                        <p>Los desafíos incluyen la complejidad de las normas y la necesidad de una capacitación constante. La falta de estandarización en los proyectos puede causar retrasos y sanciones.</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lectura</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Data for Reading Test
+        const readingTestText = `La regulación de las redes e instalaciones eléctricas en Colombia es un pilar fundamental para garantizar la seguridad, eficiencia y calidad del servicio y de las infraestructuras. Estas normativas son de cumplimiento obligatorio y buscan prevenir accidentes, proteger el medio ambiente y asegurar un suministro energético confiable.
+        
+        ### 1. Marco Legal General
+        El sector eléctrico en Colombia está regido por un conjunto de leyes, decretos y resoluciones.
+        • Ley 143 de 1994: Esta ley establece el régimen para la generación, distribución, transmisión y comercialización de energía eléctrica en el país, siendo la base para la regulación del sector.
+        • Ley 152 de 1994: Relacionada con la inversión pública, requiere la organización de Bancos de Programas y Proyectos a nivel territorial.
+        • Leyes de Contratación Pública (Ley 80 de 1993, Ley 1150 de 2007, Ley 1474 de 2011): Rigen la contratación estatal y establecen la obligación de vigilar la correcta ejecución de contratos mediante supervisores o interventores. La Agencia Nacional de Contratación Pública - Colombia Compra Eficiente (CCE) debe adoptar documentos tipo de obligatorio cumplimiento para las entidades sujetas a este estatuto.
+        • Decreto 1082 de 2015: Reglamenta el sector administrativo de planeación nacional, incluyendo el Registro Único de Proponentes (RUP) y la información contractual en el Sistema Electrónico de Contratación Pública (SECOP). También define lineamientos para los Documentos Tipo en coordinación con el Departamento Nacional de Planeación (DNP) y el Ministerio de Transporte.
+        • Código de Redes de Energía Eléctrica: La Comisión de Regulación de Energía y Gas (CREG) ha compilado un Código de Redes que incluye partes sobre planeamiento de la expansión, conexión y operación del Sistema Interconectado Nacional (SIN), con requisitos técnicos para la conexión de generadores, distribuidores y grandes consumidores, así como requisitos para subestaciones, telecomunicaciones y protecciones.
+        
+        ### 2. Reglamentos Técnicos Esenciales
+        Dos reglamentos técnicos son fundamentales y de cumplimiento obligatorio en Colombia:
+        #### 2.1. Reglamento Técnico de Instalaciones Eléctricas (RETIE)
+        El RETIE es un instrumento técnico-legal de obligatorio cumplimiento en Colombia. Su objeto fundamental es establecer medidas para garantizar la seguridad de las personas, la vida animal y vegetal, y la preservación del medio ambiente, minimizando o eliminando los riesgos de origen eléctrico. También propicia el uso racional y eficiente de la energía.
+        • Ámbito de Aplicación:
+            ◦ Aplica a instalaciones eléctricas, productos utilizados en ellas y personas que las intervienen.
+            ◦ Considera como instalaciones eléctricas los circuitos con componentes que conforman un sistema eléctrico para generación, transmisión, transformación, distribución o uso final de la energía eléctrica, públicas o privadas, con tensión nominal mayor o igual a 48 V en corriente continua (c.c.) o más de 25 V en corriente alterna (c.a.) con frecuencia nominal inferior a 1000 Hz.
+            ◦ Los requisitos aplican a instalaciones construidas, remodeladas o ampliadas posteriormente al 1° de mayo de 2005.
+            ◦ No cumplir con el RETIE puede llevar a que una persona sea procesada jurídicamente.
+        • Requisitos Clave del RETIE:
+            ◦ Diseño y Construcción: Establece directrices para diseños seguros y eficientes. Toda instalación debe contar con un diseño realizado por profesionales legalmente competentes.
+            ◦ Materiales y Equipos: Regula el uso de materiales y equipos que cumplan con las normas de seguridad, exigiendo Certificación de Conformidad de Producto con el RETIE para aquellos listados en la Tabla 2.1. Errores comunes incluyen el uso de materiales sin este sello.
+            ◦ Inspección y Mantenimiento: Detalla procedimientos de inspección y mantenimiento necesarios para asegurar la operatividad y seguridad.
+            ◦ Análisis de Riesgos: Requiere análisis de riesgos de origen eléctrico y medidas para mitigarlos. Esto incluye considerar factores como sobrecargas, cortocircuitos, fallas de aislamiento, violaciones de distancias de seguridad y presencia de materiales combustibles.
+            ◦ Distancias de Seguridad: Fija distancias mínimas entre líneas/redes eléctricas y elementos físicos para evitar contactos accidentales. Los constructores y diseñadores deben asegurar el cumplimiento de estas distancias.
+            ◦ Campos Electromagnéticos: Establece valores límite de exposición y métodos de medición, especialmente si el proyecto está cerca de líneas de transmisión.
+            ◦ Sistemas de Puesta a Tierra (SPT): Toda instalación debe disponer de un SPT para garantizar la seguridad de las personas, la protección de las instalaciones y la compatibilidad electromagnética. El diseño debe hacerse conforme a la metodología IEEE 80. Se especifican valores máximos de resistencia según la aplicación (ej. subestaciones MT: 10 Ω, punto neutro acometida BT: 25 Ω). Las conexiones del electrodo deben ser accesibles e inspeccionables.
+            ◦ Protección contra Rayos y Sobretensiones Transitorias (DPS): Las centrales de generación, líneas de transmisión, redes de distribución de media tensión y subestaciones deben tener un estudio del nivel de riesgo por rayos y un sistema de protección contra rayos basado en normas técnicas internacionales como la IEC 62305-2 o NTC 4552-2. Toda subestación y transición de línea aérea a cable aislado debe disponer de DPS.
+            ◦ Electrobarras: Para cargas considerables, se utilizan electrobarras prefabricadas. En el caso de cargas no lineales, el conductor de neutro debe dimensionarse al menos un 173% superior a la sección de las fases.
+            ◦ Plantas de Emergencia: Deben diseñarse e instalarse para que la energía producida no se registre en los equipos de medida del operador de red. La acometida del sistema contraincendios debe ser exclusiva e independiente.
+            ◦ Clasificación de Áreas Peligrosas: Lugares con riesgo de explosión por gases, vapores, líquidos inflamables o polvos combustibles deben estar documentados, con planos de clasificación y recomendaciones.
+            ◦ Vigilancia y Control: La vigilancia y control del cumplimiento del RETIE corresponde a la Superintendencia de Servicios Públicos Domiciliarios (SSPD), la Superintendencia de Industria y Comercio (SIC), la Dirección de Impuestos y Aduanas Nacionales (DIAN) y las alcaldías.
+        • Actualizaciones 2024 (Resolución 40117):
+            ◦ El Ministerio de Minas y Energía actualizó el RETIE para facilitar su implementación.
+            ◦ Se redujeron los productos con certificación obligatoria, enfocándose solo en aquellos que impactan directamente la seguridad.
+            ◦ Se permite la aceptación de normas internacionales equivalentes para equipos certificados, ampliando la oferta de materiales y tecnología sin comprometer la seguridad.
+        • Sanciones por Incumplimiento: El incumplimiento del RETIE conlleva sanciones legales según la legislación colombiana vigente. Los responsables pueden ser empresas de servicios públicos (Leyes 142 y 143 de 1994), profesionales (Leyes 842 de 2003 y 1264 de 2008), usuarios (Decreto 1842 de 1991, Ley 142 de 1994, Resolución CREG 108 de 1997), productores, comercializadores y constructores (Ley 1480 de 2011, Decreto 1074 de 2015), y laboratorios u organismos de certificación e inspección. La falta de identificación y señalización adecuada, como tableros sin rotulación o ausencia de diagramas unifilares, son causas frecuentes de no conformidad.
+        
+        #### 2.2. Norma Técnica Colombiana (NTC 2050) / Código Eléctrico Colombiano (NEC)
+        La NTC 2050 es la Norma Técnica Colombiana o Código Eléctrico Colombiano, cuya primera versión fue aprobada en 1985 y actualizada en 1998 y 2020. Esta norma establece los requisitos mínimos para el diseño, instalación y mantenimiento de las instalaciones eléctricas en Colombia.
+        • Naturaleza y Relación con RETIE:
+            ◦ Originalmente, la NTC 2050 funcionaba como un documento sugerido. Sin embargo, el RETIE es de obligatorio cumplimiento y exige que las instalaciones se basen en la NTC 2050 como norma.
+            ◦ Para instalaciones de uso final de la electricidad, el RETIE declara de obligatorio cumplimiento los primeros siete capítulos con las tablas relacionadas (incluidas las del Capítulo 9) de la NTC 2050, en los aspectos que no contradigan el RETIE mismo.
+            ◦ No se permite la combinación de las normas NTC 2050 e IEC 60364 en una misma instalación para evitar altos riesgos de seguridad. El diseñador debe mencionar claramente la norma utilizada.
+        • Capítulos de la NTC 2050 de Obligatorio Cumplimiento (según RETIE):
+            ◦ Capítulo 1: Definiciones y requisitos generales.
+            ◦ Capítulo 2: Requisitos de alambrado y protecciones.
+            ◦ Capítulo 3: Métodos y materiales de las instalaciones.
+            ◦ Capítulo 4: Requisitos de instalación para equipos y elementos de uso general.
+            ◦ Capítulo 5: Requisitos para ambientes especiales.
+            ◦ Capítulo 6: Requisitos para equipos especiales.
+            ◦ Capítulo 7: Condiciones especiales de las instalaciones.
+            ◦ Tablas relacionadas, incluyendo las del Capítulo 9.
+        
+        #### 2.3. Reglamento Técnico de Iluminación y Alumbrado Público (RETILAP)
+        El RETILAP tiene como objetivo establecer los requisitos para los sistemas de iluminación y alumbrado público, buscando garantizar los niveles y calidades de la energía lumínica, la seguridad en el abastecimiento energético, la protección del consumidor y la preservación del medio ambiente.
+        • Última Versión: La última versión fue expedida mediante la Resolución 40150 del 03 de mayo de 2024, y su entrada en vigencia está sujeta a su publicación oficial.
+        • Contenido: Se estructura en cuatro libros que cubren aspectos generales, productos objeto del RETILAP, instalaciones de sistemas de iluminación y evaluación de la conformidad.
+        • Relación con RETIE: Las extensiones para luces decorativas o iluminación navideña deben cumplir los requisitos establecidos en el RETILAP.
+        
+        ### 3. Otros Actores y Requisitos Específicos
+        • Operadores de Red (ej. Enel Codensa): Para la conexión de nuevas cargas, los proyectos deben presentar diseños eléctricos que cumplan con requisitos legales y técnicos específicos del operador, además de los reglamentos nacionales. Esto incluye la solicitud de "condiciones de servicio" y la posterior aprobación del diseño.
+        • Departamento Nacional de Planeación (DNP): Es responsable de organizar y coordinar una Red Nacional de Bancos de Proyectos. Ha desarrollado la Metodología General Ajustada (MGA) para la formulación de proyectos de inversión pública, la cual es una herramienta lógica para registrar información de identificación, preparación, evaluación y programación de proyectos.
+        
+        ### 4. Importancia del Cumplimiento Normativo
+        El estricto cumplimiento de estas normativas es crucial por:
+        • Prevención de Accidentes: Evita cortocircuitos, incendios y descargas eléctricas, protegiendo vidas y bienes.
+        • Aseguramiento de la Calidad: Garantiza instalaciones eficientes y un suministro de energía confiable y continuo.
+        • Evitación de Sanciones: Previene multas económicas, suspensiones de instalaciones y responsabilidades penales en casos graves.
+        • Promoción de la Competitividad e Innovación: Las actualizaciones, como la del RETIE en 2024, buscan reducir barreras y promover el acceso a nuevas tecnologías.
+        
+        ### 5. Desafíos en la Implementación
+        La aplicación de estas normativas presenta desafíos como la complejidad de las propias normas y la necesidad de capacitación constante para los profesionales del sector. El desconocimiento o la falta de estandarización en los proyectos pueden retrasar considerablemente su avance y aprobación. Mantenerse actualizado ante los frecuentes cambios y actualizaciones normativas es fundamental.
+        `;
+        
+        const readingExamQuestions = [
+            {
+                question: '¿Cuál es el objeto fundamental del Reglamento Técnico de Instalaciones Eléctricas (RETIE)?',
+                options: [ 'Garantizar la eficiencia de los medidores de energía', 'Establecer medidas para garantizar la seguridad de las personas, vida animal y vegetal', 'Crear un marco para la comercialización de energía', 'Fomentar la competencia entre operadores de red' ],
+                answer: 1
+            },
+            {
+                question: 'Según el texto, el RETIE aplica a instalaciones con una tensión nominal mayor o igual a:',
+                options: [ '12 V en c.c.', '25 V en c.a. con frecuencia mayor a 1000 Hz', '48 V en c.c.', '110 V en c.a.' ],
+                answer: 2
+            },
+            {
+                question: '¿Qué norma técnica es declarada de obligatorio cumplimiento por el RETIE para las instalaciones de uso final de la electricidad?',
+                options: [ 'NTC 2050', 'RETILAP', 'IEEE 80', 'IEC 62305' ],
+                answer: 0
+            },
+            {
+                question: '¿Cuál de las siguientes responsabilidades NO corresponde a los Operadores de Red?',
+                options: [ 'Solicitar "condiciones de servicio"', 'Aprobar el diseño del proyecto eléctrico', 'Entregar la Certificación de Conformidad de Producto', 'Revisar planos de diseño eléctrico' ],
+                answer: 2
+            },
+            {
+                question: 'El incumplimiento del RETIE puede acarrear:',
+                options: [ 'Únicamente multas económicas', 'Solo sanciones disciplinarias', 'Sanciones legales según la legislación vigente', 'Exclusivamente la suspensión del servicio' ],
+                answer: 2
+            }
+        ];
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'reading-test') {
+                readingTextContent.innerHTML = formatReadingText();
+            } else if (state === 'exam') {
+                startExam();
+            }
+        }
+
+        function formatReadingText() {
+            return `
+                <p>La regulación de las redes e instalaciones eléctricas en Colombia es un pilar fundamental para garantizar la seguridad, eficiencia y calidad del servicio y de las infraestructuras. Estas normativas son de cumplimiento obligatorio y buscan prevenir accidentes, proteger el medio ambiente y asegurar un suministro energético confiable.</p>
+                        
+                <h3>1. Marco Legal General</h3>
+                <p>El sector eléctrico en Colombia está regido por un conjunto de leyes, decretos y resoluciones. Entre ellas, destacan la <b>Ley 143 de 1994</b> (base para la regulación del sector) y las leyes de Contratación Pública (Ley 80 de 1993, Ley 1150 de 2007, Ley 1474 de 2011). También es relevante el <b>Decreto 1082 de 2015</b>, que reglamenta el sector administrativo de planeación nacional, y el Código de Redes de Energía Eléctrica compilado por la CREG.</p>
+
+                <h3>2. Reglamentos Técnicos Esenciales</h3>
+                <p>Dos reglamentos técnicos son fundamentales y de cumplimiento obligatorio en Colombia:</p>
+                <h4>2.1. Reglamento Técnico de Instalaciones Eléctricas (RETIE)</h4>
+                <p>El RETIE es un instrumento técnico-legal de obligatorio cumplimiento en Colombia. Su objeto fundamental es establecer medidas para garantizar la seguridad de las personas, la vida animal y vegetal, y la preservación del medio ambiente, minimizando o eliminando los riesgos de origen eléctrico. También propicia el uso racional y eficiente de la energía. Se aplica a instalaciones con tensión nominal mayor o igual a 48 V en c.c. o más de 25 V en c.a.</p>
+                <ul>
+                    <li><b>Requisitos Clave:</b> Incluye directrices de diseño y construcción, regula el uso de materiales con <b>Certificación de Conformidad</b>, exige análisis de riesgos y medidas de mitigación, y establece distancias de seguridad.</li>
+                    <li><b>Sistemas de Puesta a Tierra (SPT):</b> Toda instalación debe tener un SPT. El diseño debe hacerse conforme a la metodología <b>IEEE 80</b>.</li>
+                    <li><b>Protección contra Rayos:</b> Las subestaciones y líneas de transmisión deben contar con un estudio de riesgo y un sistema de protección.</li>
+                    <li><b>Actualizaciones 2024:</b> La Resolución 40117 del Ministerio de Minas y Energía actualizó el RETIE, reduciendo los productos con certificación obligatoria y permitiendo la aceptación de normas internacionales equivalentes.</li>
+                </ul>
+                <h4>2.2. Norma Técnica Colombiana (NTC 2050) / Código Eléctrico Colombiano (NEC)</h4>
+                <p>La NTC 2050 es el Código Eléctrico Colombiano. Aunque originalmente era sugerida, el RETIE exige que las instalaciones se basen en esta norma. El RETIE declara de obligatorio cumplimiento los primeros siete capítulos de la NTC 2050 para instalaciones de uso final, siempre que no contradigan al propio RETIE.</p>
+
+                <h3>3. Otros Actores y Requisitos Específicos</h3>
+                <p>Los <b>Operadores de Red</b> (ej. Enel Codensa) exigen el cumplimiento de requisitos legales y técnicos específicos para la conexión de nuevas cargas. El <b>Departamento Nacional de Planeación (DNP)</b> es responsable de la organización de la Red Nacional de Bancos de Proyectos y ha desarrollado la Metodología General Ajustada (MGA) para la formulación de proyectos.</p>
+                
+                <h3>4. Importancia del Cumplimiento Normativo</h3>
+                <p>El cumplimiento de estas normas es crucial para la prevención de accidentes, el aseguramiento de la calidad y la evitación de sanciones legales y disciplinarias.</p>
+
+                <h3>5. Desafíos en la Implementación</h3>
+                <p>Los desafíos incluyen la complejidad de las normas y la necesidad de una capacitación constante. La falta de estandarización en los proyectos puede causar retrasos y sanciones.</p>
+            `;
+        }
+
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            setState('exam');
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            // The word count is hardcoded to avoid recalculating the string constantly
+            const wordsInText = 1000; // Estimated word count
+            const readingSpeed = Math.round((wordsInText / readingTimeInSeconds) * 60);
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>

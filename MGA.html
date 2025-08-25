@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Lectura - MGA para proyectos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Prueba de Lectura - MGA para proyectos</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="reading-test">
+            
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Prueba de Lectura</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">MGA para proyectos</p>
+                    <p id="reading-text-content">
+                        La Metodología General Ajustada (MGA) es una herramienta informática desarrollada por el Departamento Nacional de Planeación (DNP) de Colombia, que permite la formulación de proyectos de inversión pública en sus diferentes etapas (identificación, preparación, evaluación y programación). La MGA no solo estandariza la presentación de los proyectos, sino que también sirve como un pilar fundamental para la optimización y asignación eficiente de los recursos públicos. Su principal objetivo es asegurar que las iniciativas de inversión sean sostenibles, pertinentes y socialmente rentables. A través de la MGA, se busca reducir la incertidumbre en la toma de decisiones, garantizando que los proyectos estén alineados con los planes de desarrollo y las necesidades de la población. La metodología se estructura en cuatro módulos principales: identificación, que define el problema y sus alternativas; preparación, donde se analizan los estudios técnicos, financieros y ambientales; evaluación, que mide la viabilidad y rentabilidad del proyecto; y programación, que organiza el plan de ejecución y los recursos necesarios. La adopción de la MGA es un requisito indispensable para que las entidades públicas puedan acceder a la financiación de sus proyectos, lo que la convierte en un instrumento clave en la gestión pública colombiana. Es un enfoque que promueve la transparencia, la eficiencia y la efectividad en la inversión pública, permitiendo una mejor rendición de cuentas y un seguimiento más riguroso de los resultados esperados.
+                    </p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lectura</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Data for Reading Test
+        const readingTestText = "La Metodología General Ajustada (MGA) es una herramienta informática desarrollada por el Departamento Nacional de Planeación (DNP) de Colombia, que permite la formulación de proyectos de inversión pública en sus diferentes etapas (identificación, preparación, evaluación y programación). La MGA no solo estandariza la presentación de los proyectos, sino que también sirve como un pilar fundamental para la optimización y asignación eficiente de los recursos públicos. Su principal objetivo es asegurar que las iniciativas de inversión sean sostenibles, pertinentes y socialmente rentables. A través de la MGA, se busca reducir la incertidumbre en la toma de decisiones, garantizando que los proyectos estén alineados con los planes de desarrollo y las necesidades de la población. La metodología se estructura en cuatro módulos principales: identificación, que define el problema y sus alternativas; preparación, donde se analizan los estudios técnicos, financieros y ambientales; evaluación, que mide la viabilidad y rentabilidad del proyecto; y programación, que organiza el plan de ejecución y los recursos necesarios. La adopción de la MGA es un requisito indispensable para que las entidades públicas puedan acceder a la financiación de sus proyectos, lo que la convierte en un instrumento clave en la gestión pública colombiana. Es un enfoque que promueve la transparencia, la eficiencia y la efectividad en la inversión pública, permitiendo una mejor rendición de cuentas y un seguimiento más riguroso de los resultados esperados.";
+        
+        const readingExamQuestions = [
+            {
+                question: '¿Qué es la Metodología General Ajustada (MGA)?',
+                options: [ 'Un sistema de gestión de recursos humanos', 'Una herramienta para la formulación de proyectos de inversión pública', 'Una plataforma de contabilidad para empresas privadas', 'Un software de diseño gráfico' ],
+                answer: 1
+            },
+            {
+                question: '¿Cuál es el principal objetivo de la MGA?',
+                options: [ 'Reducir el personal en las entidades públicas', 'Asegurar que las iniciativas de inversión sean sostenibles y rentables', 'Automatizar todos los procesos administrativos', 'Crear una base de datos de proveedores' ],
+                answer: 1
+            },
+            {
+                question: '¿Cuántos módulos principales tiene la metodología MGA?',
+                options: [ 'Dos', 'Tres', 'Cuatro', 'Cinco' ],
+                answer: 2
+            },
+            {
+                question: '¿Qué es lo que mide el módulo de evaluación de la MGA?',
+                options: [ 'La cantidad de empleados que participan en un proyecto', 'La viabilidad y rentabilidad del proyecto', 'El tiempo de ejecución de las tareas administrativas', 'La satisfacción del cliente con el producto final' ],
+                answer: 1
+            },
+        ];
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'reading-test') {
+                readingTextContent.textContent = readingTestText;
+            } else if (state === 'exam') {
+                startExam();
+            }
+        }
+        
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            setState('exam');
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const wordsInText = readingTestText.split(' ').length;
+            const readingSpeed = Math.round((wordsInText / readingTimeInSeconds) * 60);
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>

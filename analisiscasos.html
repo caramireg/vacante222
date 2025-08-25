@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Casos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .case-study-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+        #case-text-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .questions-split-view {
+            display: flex;
+            height: 100%;
+            flex-direction: row;
+            gap: 1.5rem;
+        }
+        .questions-split-view .text-column {
+            flex: 1;
+            padding-right: 1.5rem;
+            border-right: 1px solid #e2e8f0; /* slate-200 */
+            overflow-y: auto;
+            text-align: left;
+        }
+        .questions-split-view .questions-column {
+            flex: 1;
+            padding-left: 1.5rem;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .questions-split-view .questions-column button {
+            display: block;
+            margin-top: 1rem;
+        }
+        @media (max-width: 768px) {
+            .questions-split-view {
+                flex-direction: column;
+            }
+            .questions-split-view .text-column, .questions-split-view .questions-column {
+                border-right: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Menu Card -->
+        <div class="case-study-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="menu">
+            
+            <!-- Menu Screen -->
+            <div id="menu-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Módulo de Análisis de Casos</h2>
+                <p class="text-lg text-slate-600 mb-8">
+                    Selecciona un tema para comenzar.
+                </p>
+                <div class="flex flex-col w-full max-w-sm">
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('bpin-1')">
+                        Caso BPIN
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('mga-1')">
+                        Caso MGA
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('contratacion-1')">
+                        Caso Contratación
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('retie-1')">
+                        Caso RETIE
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('sap-1')">
+                        Caso SAP
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('investigacion-1')">
+                        Caso Metodologías de Investigación
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('calidad-1')">
+                        Caso Sistema de Gestión de Calidad
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('indicadores-1')">
+                        Caso Indicadores de Gestión
+                    </button>
+                    <button class="px-8 py-4 mb-2 bg-blue-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105" onclick="selectCase('control-interno-1')">
+                        Caso Sistema de Control Interno
+                    </button>
+                </div>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="start-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Análisis de Caso: <span id="case-title-start"></span></h2>
+                <p class="text-lg text-slate-600 mb-8">
+                    Lee detenidamente el siguiente caso y responde a las preguntas de análisis.
+                </p>
+                <button id="start-case-btn" class="px-8 py-4 bg-emerald-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Comenzar Análisis
+                </button>
+            </div>
+
+            <!-- Case Reading Screen -->
+            <div id="case-reading-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Caso de Estudio</h2>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-120px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4"><span id="case-title-reading"></span></p>
+                    <div id="case-text-content">
+                        <!-- Case text will be inserted here -->
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="finish-reading-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Terminar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Questions Screen -->
+            <div id="questions-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Preguntas de Análisis</h2>
+                <div class="questions-split-view max-h-[calc(100%-120px)] w-full">
+                    <div class="text-column">
+                        <p class="font-bold mb-4 text-center">Caso de Estudio</p>
+                        <div id="case-text-display" class="text-sm text-slate-600"></div>
+                    </div>
+                    <div class="questions-column">
+                        <div id="case-questions" class="text-left w-full max-w-lg mx-auto">
+                            <!-- Questions will be dynamically inserted here -->
+                        </div>
+                        <button id="submit-answers-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                            Entregar Respuestas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados del Análisis</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2 text-center">¡Análisis completado!</p>
+                        <!-- Results summary will be inserted here -->
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for different cases.
+        const cases = [
+            {
+                id: 'bpin-1',
+                title: 'Caso de Inversión Pública (BPIN)',
+                text: `En el municipio de San Juan del Dorado, la administración local ha decidido construir un puente sobre el río Afluente para conectar dos comunidades rurales. La inversión estimada es de 2000 millones de pesos. Sin embargo, el alcalde, bajo presión política, ha instruido a su equipo para iniciar la contratación sin tener los estudios de prefactibilidad y los certificados de disponibilidad presupuestal (CDP) necesarios. El equipo de planeación, aunque consciente de las falencias, procede con la elaboración de un plan de adquisiciones a la medida para agilizar el proceso, omitiendo la justificación técnica de la inversión. Un grupo de ciudadanos, preocupados por la falta de transparencia, ha denunciado el caso ante las autoridades. Este es el primer proyecto de inversión de gran envergadura en la administración, y su correcta gestión es fundamental para el desarrollo de la región.`,
+                questions: [
+                    {
+                        question: '¿Qué principio de la contratación estatal ha violado el alcalde al iniciar el proceso sin los estudios previos y los CDP?',
+                        options: ['Principio de Economía', 'Principio de Transparencia', 'Principio de Planeación', 'Principio de Responsabilidad'],
+                        answer: 2,
+                        analysis: 'La omisión de estudios previos y la falta de disponibilidad presupuestal son violaciones directas del Principio de Planeación, que exige prever todas las circunstancias que puedan afectar la ejecución del contrato.'
+                    },
+                    {
+                        question: '¿Qué herramienta del BPIN podría haber ayudado al equipo de planeación a estructurar correctamente este proyecto?',
+                        options: ['Metodología Simplificada', 'Metodología General Ajustada (MGA)', 'Software BPIN Original', 'Ficha de Estadísticas Básicas de Inversión (EBI)'],
+                        answer: 1,
+                        analysis: 'La Metodología General Ajustada (MGA) es la metodología oficial del DNP para la formulación de proyectos de inversión pública en Colombia, que habría guiado la correcta estructuración del proyecto en sus diferentes fases.'
+                    },
+                    {
+                        question: '¿Qué podría suceder si los estudios previos son omitidos?',
+                        options: ['Se agilizaría el proceso sin consecuencias', 'El proyecto sería aprobado más rápidamente', 'Podría acarrear responsabilidades disciplinarias para los funcionarios', 'El proyecto sería viable y rentable'],
+                        answer: 2,
+                        analysis: 'Según el documento, la omisión de estudios previos de conveniencia y oportunidad puede acarrear responsabilidades disciplinarias para los funcionarios.'
+                    },
+                    {
+                        question: '¿Cuál es el rol del DNP en este tipo de proyectos?',
+                        options: ['Financiar directamente el proyecto', 'Aprobar la contratación sin estudios', 'Gestionar el BPIN y articular la formulación de proyectos', 'Supervisar la ejecución de la obra'],
+                        answer: 2,
+                        analysis: 'El DNP gestiona el BPIN y articula la formulación y evaluación de proyectos de inversión pública para garantizar la eficiencia y calidad.'
+                    },
+                    {
+                        question: '¿Qué tipo de responsabilidad podrían enfrentar los funcionarios que omitieron la planeación?',
+                        options: ['Solo responsabilidad penal', 'Solo responsabilidad civil', 'Responsabilidad disciplinaria y fiscal', 'Ninguna, ya que cumplieron órdenes del alcalde'],
+                        answer: 2,
+                        analysis: 'La omisión de los estudios previos y documentos de justificación puede llevar a responsabilidades disciplinarias y fiscales por el uso indebido de recursos públicos.'
+                    }
+                ]
+            },
+            {
+                id: 'mga-1',
+                title: 'Caso de Formulación de Proyectos (MGA)',
+                text: `El departamento de Cundinamarca ha lanzado una convocatoria para proyectos de desarrollo rural. La Secretaría de Agricultura local desea postular una iniciativa para tecnificar a 500 pequeños agricultores, con un presupuesto de 3.500 millones de pesos. Para la formulación del proyecto, el equipo técnico decide usar una plantilla de Excel genérica, argumentando que la metodología MGA del DNP es demasiado compleja y consume mucho tiempo. Los técnicos elaboran un "árbol de problemas" superficial, sin un análisis riguroso de la población afectada ni de las causas reales de la baja productividad. En el módulo de "preparación", no se realizan los estudios de mercado ni el análisis de riesgos, y el análisis financiero se basa en estimaciones poco fundamentadas. El proyecto es presentado, pero durante la fase de evaluación, el DNP lo rechaza por falta de coherencia y viabilidad técnica, citando deficiencias en el marco conceptual y la ausencia de estudios sólidos, lo que retrasa la asignación de recursos y afecta a las comunidades que esperaban el apoyo.`,
+                questions: [
+                    {
+                        question: '¿Cuál es el principal error del equipo técnico al usar una plantilla de Excel genérica en lugar de la MGA?',
+                        options: ['La MGA no es obligatoria para proyectos de desarrollo rural.', 'La plantilla de Excel es más eficiente y rápida.', 'Ignoraron la metodología oficial que facilita la toma de decisiones y la gestión de proyectos.', 'La MGA solo se usa para proyectos de infraestructura.'],
+                        answer: 2,
+                        analysis: 'La MGA es la metodología oficial del DNP para la formulación de proyectos de inversión pública en Colombia y está diseñada para asegurar la coherencia y la viabilidad, algo que la plantilla de Excel genérica no garantiza.'
+                    },
+                    {
+                        question: '¿Qué módulo de la MGA fue deficiente en este caso y por qué?',
+                        options: ['Identificación, por no definir claramente el objetivo del proyecto.', 'Evaluación, por no comparar las alternativas de manera adecuada.', 'Preparación, por no consolidar los estudios de mercado y análisis de riesgos.', 'Programación, por no planificar las fuentes de financiación.'],
+                        answer: 2,
+                        analysis: 'El caso menciona específicamente que "no se realizan los estudios de mercado ni el análisis de riesgos" en el módulo de preparación, lo cual es una deficiencia crítica.'
+                    },
+                    {
+                        question: '¿Qué herramienta conceptual utiliza la MGA para organizar causas y efectos?',
+                        options: ['La Cadena de Valor (CV)', 'El Valor Presente Neto (VPN)', 'El árbol de problemas', 'El plan de adquisiciones'],
+                        answer: 2,
+                        analysis: 'El texto indica que el módulo de identificación de la MGA utiliza el "árbol de problemas" para organizar las causas y los efectos de la situación negativa.'
+                    },
+                    {
+                        question: '¿Qué consecuencia directa tuvo la falta de rigurosidad en la formulación del proyecto?',
+                        options: ['Afectó a la administración local pero no a la comunidad.', 'El proyecto fue aprobado con un presupuesto menor.', 'El proyecto fue rechazado por el DNP, retrasando la asignación de recursos.', 'El equipo de planeación fue sancionado disciplinariamente.'],
+                        answer: 2,
+                        analysis: 'La falta de coherencia y viabilidad técnica llevó a que el DNP rechazara el proyecto, lo que tuvo como consecuencia directa el retraso en la asignación de recursos para las comunidades afectadas.'
+                    },
+                    {
+                        question: '¿Qué principio de la MGA se vio comprometido por la falta de análisis de riesgos?',
+                        options: ['Principio de sostenibilidad', 'Principio de transparencia', 'Principio de eficiencia', 'Todas las anteriores'],
+                        answer: 3,
+                        analysis: 'La falta de un análisis de riesgos compromete la sostenibilidad y eficiencia del proyecto. La falta de un proceso riguroso y transparente también afecta a la transparencia de la gestión.'
+                    }
+                ]
+            },
+            {
+                id: 'contratacion-1',
+                title: 'Caso de Contratación Estatal',
+                text: `La Alcaldía de Puerto Nuevo está llevando a cabo un proceso de selección para la construcción de una nueva escuela. El jefe de la oficina de contratación ha recibido tres propuestas. Una de ellas, la de la empresa "Constructora Futuro", es la más favorable en términos de precio y experiencia técnica. Sin embargo, el jefe de contratación tiene una amistad de larga data con el representante legal de otra empresa participante, "Estructuras Modernas", cuya propuesta es menos competitiva. En un intento por favorecer a su amigo, el jefe de contratación omite la publicación de un informe técnico clave en el SECOP II que resalta las debilidades de la propuesta de "Estructuras Modernas". Además, durante la audiencia de adjudicación, decide de forma unilateral modificar un requisito del pliego de condiciones sin la debida justificación, lo que permite que la empresa de su amigo sea seleccionada.`,
+                questions: [
+                    {
+                        question: '¿Qué principio de la contratación estatal fue violado por el jefe de contratación?',
+                        options: ['Principio de Economía', 'Principio de Selección Objetiva', 'Principio de Responsabilidad', 'Principio de Planeación'],
+                        answer: 1,
+                        analysis: 'El jefe de contratación violó el Principio de Selección Objetiva al favorecer a una empresa basándose en una relación personal, en lugar de elegir la oferta más favorable para la entidad.'
+                    },
+                    {
+                        question: '¿Cuál es la principal función del SECOP II en este caso?',
+                        options: ['Garantizar el pago de anticipos.', 'Facilitar la comunicación entre el contratista y la entidad.', 'Permitir la publicación de actuaciones precontractuales para asegurar la transparencia.', 'Calcular la capacidad residual de los proponentes.'],
+                        answer: 2,
+                        analysis: 'El SECOP II es una plataforma diseñada para que todas las actuaciones precontractuales y contractuales sean públicas, lo que permite la transparencia y el control ciudadano.'
+                    },
+                    {
+                        question: '¿Cómo debería el jefe de contratación haber manejado la situación según el Principio de Transparencia?',
+                        options: ['Hablar directamente con su amigo para que mejore la oferta.', 'Eliminar la propuesta de la empresa de su amigo para evitar el conflicto.', 'Publicar el informe técnico y no modificar el pliego de condiciones de forma unilateral.', 'Posponer la adjudicación hasta resolver su conflicto de intereses.'],
+                        answer: 2,
+                        analysis: 'El Principio de Transparencia exige que las actuaciones sean públicas y que se evite la elusión de procedimientos de selección objetiva. La omisión de un informe y la modificación unilateral de los pliegos violan directamente este principio.'
+                    },
+                    {
+                        question: '¿Qué tipo de responsabilidad podría enfrentar el jefe de contratación por su actuación?',
+                        options: ['Solo responsabilidad penal.', 'Únicamente responsabilidad civil.', 'Responsabilidad disciplinaria, fiscal y penal.', 'Ninguna, si la empresa de su amigo cumple con el contrato.'],
+                        answer: 2,
+                        analysis: 'La actuación del jefe de contratación, al favorecer a un amigo y omitir información, puede configurar faltas disciplinarias, causar un daño fiscal al Estado y, dependiendo del caso, ser un delito penal.'
+                    },
+                    {
+                        question: '¿Qué documento sirve como soporte para elaborar pliegos de condiciones?',
+                        options: ['El Plan Anual de Adquisiciones', 'Los estudios y documentos previos', 'El certificado de disponibilidad presupuestal (CDP)', 'El registro presupuestal de compromiso (RPC)'],
+                        answer: 1,
+                        analysis: 'Los estudios y documentos previos son el soporte fundamental para la elaboración de los pliegos de condiciones, ya que justifican la necesidad y el valor del contrato.'
+                    }
+                ]
+            },
+            {
+                id: 'retie-1',
+                title: 'Caso de Seguridad Eléctrica (RETIE)',
+                text: `Un consorcio ha sido contratado para construir un nuevo hospital en la ciudad. Durante la instalación del sistema eléctrico, el equipo de ingenieros decide utilizar conductores y tableros que no cuentan con la Certificación de Conformidad con el RETIE, argumentando que estos productos son más económicos y que el plazo de entrega es más corto. Además, para ahorrar costos, no realizan un estudio de nivel de riesgo por rayos para la subestación principal, a pesar de que la zona es conocida por su alta actividad eléctrica. Un inspector de la Superintendencia de Servicios Públicos Domiciliarios (SSPD) realiza una visita sorpresa y encuentra las anomalías. También se detecta que las distancias de seguridad en la sala de equipos no cumplen con los mínimos exigidos por la norma, poniendo en riesgo al personal de mantenimiento. El consorcio ha continuado la obra a pesar de las advertencias verbales del interventor, quien no ha documentado adecuadamente las comunicaciones.`,
+                questions: [
+                    {
+                        question: '¿Cuál es la función principal del RETIE en este caso?',
+                        options: ['Reducir los costos de la obra.', 'Agilizar el proceso de construcción.', 'Establecer medidas para garantizar la seguridad de las personas y las instalaciones.', 'Promover el uso de materiales importados.'],
+                        answer: 2,
+                        analysis: 'El objeto fundamental del RETIE es establecer medidas para garantizar la seguridad de las personas, la vida animal y vegetal, y la preservación del medio ambiente, minimizando los riesgos de origen eléctrico.'
+                    },
+                    {
+                        question: '¿Qué requisito del RETIE se ignoró al utilizar materiales sin Certificación de Conformidad?',
+                        options: ['La necesidad de un SPT.', 'La regulación de los materiales y equipos.', 'El análisis de riesgos por rayos.', 'La prohibición de usar plantas de emergencia.'],
+                        answer: 1,
+                        analysis: 'El RETIE regula el uso de materiales y equipos, exigiendo una Certificación de Conformidad de Producto para aquellos que impactan directamente en la seguridad.'
+                    },
+                    {
+                        question: '¿Quién tiene la responsabilidad de la vigilancia y control del cumplimiento del RETIE?',
+                        options: ['El consorcio constructor.', 'El interventor del proyecto.', 'El operador de red.', 'La Superintendencia de Servicios Públicos Domiciliarios (SSPD) y otras entidades.'],
+                        answer: 3,
+                        analysis: 'La vigilancia y control del cumplimiento del RETIE corresponde a varias entidades, incluyendo la SSPD, la SIC, la DIAN y las alcaldías.'
+                    },
+                    {
+                        question: '¿Qué consecuencia directa podría tener el incumplimiento de las distancias de seguridad?',
+                        options: ['Un retraso en la obra sin mayores consecuencias.', 'Una multa económica para el consorcio.', 'Un riesgo de descarga eléctrica para el personal de mantenimiento.', 'La aprobación del diseño por parte del operador de red.'],
+                        answer: 2,
+                        analysis: 'El incumplimiento de las distancias de seguridad aumenta el riesgo de accidentes, como descargas eléctricas, para las personas que interactúan con las instalaciones.'
+                    },
+                    {
+                        question: '¿Qué debería haber hecho el interventor para actuar correctamente?',
+                        options: ['Ignorar las advertencias y continuar la obra.', 'Dar órdenes de forma verbal para agilizar el proceso.', 'Documentar todas las advertencias por escrito y registrarlas en el SECOP II.', 'Permitir que el consorcio utilice los materiales más económicos.'],
+                        answer: 2,
+                        analysis: 'El interventor debe documentar todas las comunicaciones y requerimientos por escrito y registrarlos en el expediente del contrato, preferiblemente en el SECOP II, para evitar responsabilidades futuras.'
+                    }
+                ]
+            },
+            {
+                id: 'sap-1',
+                title: 'Caso de Gestión Empresarial (SAP)',
+                text: `La empresa "Tecnologías del Sol" está migrando su sistema de gestión a SAP S/4HANA. El gerente de finanzas ha contratado a un consultor técnico ABAP para que diseñe un informe financiero personalizado. Sin embargo, el consultor técnico, aunque es un experto en programación, no tiene un conocimiento profundo de los procesos de contabilidad de la empresa y no consulta con el equipo de finanzas. El informe que desarrolla es técnicamente funcional, pero no cumple con los requisitos de información del departamento, ya que omite indicadores clave para la toma de decisiones. Mientras tanto, el equipo de recursos humanos de la empresa sigue utilizando un sistema de nómina obsoleto, a pesar de que el módulo HCM de SAP podría integrarse para agilizar el proceso. El arquitecto de soluciones de la empresa, enfocado en el diseño general, no ha detectado la desconexión entre las necesidades de los departamentos y las soluciones implementadas. Esto genera un cuello de botella en la gestión, retrasando el cierre contable y la planeación estratégica.`,
+                questions: [
+                    {
+                        question: '¿Cuál es el rol del consultor técnico ABAP en este caso?',
+                        options: ['Configurar los módulos para las necesidades del negocio.', 'Actuar como puente entre los procesos de negocio y las funcionalidades de SAP.', 'Encargarse de la programación y la administración del sistema.', 'Diseñar soluciones personalizadas basadas en la integración de diferentes módulos.'],
+                        answer: 2,
+                        analysis: 'El consultor técnico ABAP se encarga de la programación, administración, instalación y actualización de los servidores y la seguridad del sistema.'
+                    },
+                    {
+                        question: '¿Quién habría sido el perfil profesional más adecuado para diseñar el informe financiero personalizado?',
+                        options: ['Un Usuario SAP', 'Un Consultor Funcional', 'Un Técnico Funcional', 'Un Arquitecto de Soluciones SAP'],
+                        answer: 2,
+                        analysis: 'Un Técnico Funcional combina el conocimiento del proceso funcional (finanzas) con la habilidad técnica para diseñar soluciones a medida, lo cual era necesario para crear un informe que satisfaga las necesidades del departamento.'
+                    },
+                    {
+                        question: '¿Qué tipo de desventaja se evidencia en la empresa al no integrar el módulo HCM con el sistema de nómina?',
+                        options: ['Aumento de la complejidad del sistema.', 'Duplicidad de la información y flujos de trabajo lentos.', 'Reducción de los costos de la empresa.', 'Mejora en la toma de decisiones.'],
+                        answer: 1,
+                        analysis: 'La no integración de módulos en SAP puede generar silos de información, lo que ralentiza los procesos y afecta la eficiencia, una de las principales ventajas de SAP.'
+                    },
+                    {
+                        question: '¿Qué se podría haber hecho para evitar el problema con el informe financiero?',
+                        options: ['Contratar a un Consultor Técnico con más experiencia.', 'Aumentar el presupuesto del proyecto.', 'Asegurar que el consultor trabajara en estrecha colaboración con el equipo de finanzas.', 'Eliminar la necesidad de un informe personalizado.'],
+                        answer: 2,
+                        analysis: 'Un consultor funcional o un técnico funcional actúan como puente entre los procesos de negocio y las funcionalidades de SAP, lo que asegura que las soluciones se adapten a las necesidades de la empresa.'
+                    },
+                    {
+                        question: '¿Cuál es la función del módulo de Finanzas (FI) de SAP?',
+                        options: ['Gestionar los inventarios.', 'Gestionar la producción.', 'Gestionar los recursos humanos.', 'Gestionar los procesos contables y financieros.'],
+                        answer: 3,
+                        analysis: 'El módulo de Finanzas (FI) de SAP se destina a la gestión administrativa, financiera y contable de los procesos empresariales.'
+                    }
+                ]
+            },
+            {
+                id: 'investigacion-1',
+                title: 'Caso de Metodologías de Investigación',
+                text: `Una universidad ha encargado al departamento de sociología un estudio sobre el impacto de la digitalización en la calidad de vida de los adultos mayores en zonas urbanas. El equipo de investigación, liderado por la Dra. Elena Ramírez, decide aplicar una metodología puramente cuantitativa, basándose en encuestas masivas enviadas por correo electrónico. Argumentan que esta es la forma más rápida y eficiente de obtener un gran volumen de datos estadísticos. Sin embargo, no consideran la posibilidad de que muchos adultos mayores no tengan acceso o no estén familiarizados con el correo electrónico, lo que podría sesgar los resultados. Además, no incluyen entrevistas a profundidad ni grupos focales para comprender las experiencias personales y las percepciones cualitativas de los participantes. El estudio se publica con los resultados estadísticos, pero es criticado por la comunidad académica por no reflejar la complejidad real de la situación.`,
+                questions: [
+                    {
+                        question: '¿Cuál fue el principal error en la metodología de investigación de la Dra. Ramírez?',
+                        options: ['Usar encuestas masivas.', 'Ignorar las metodologías cualitativas y el posible sesgo de la muestra.', 'No tener un presupuesto suficiente.', 'No publicar el estudio en una revista académica.'],
+                        answer: 1,
+                        analysis: 'El principal error del equipo fue confiar únicamente en un enfoque cuantitativo (encuestas por correo electrónico) sin considerar los posibles sesgos de la muestra, lo cual es fundamental en una investigación rigurosa.'
+                    },
+                    {
+                        question: '¿Qué tipo de metodología de investigación habría sido más adecuada para complementar el estudio?',
+                        options: ['Un estudio de caso.', 'Un enfoque puramente cualitativo.', 'Un enfoque mixto que combine encuestas con entrevistas a profundidad.', 'Una investigación-acción participativa.'],
+                        answer: 2,
+                        analysis: 'Un enfoque mixto, que combine la recolección de datos cuantitativos (encuestas) con un análisis cualitativo (entrevistas), habría permitido obtener una comprensión más completa y profunda del problema.'
+                    },
+                    {
+                        question: '¿Qué tipo de sesgo podría haber afectado la investigación al usar solo encuestas por correo electrónico?',
+                        options: ['Sesgo de selección.', 'Sesgo de publicación.', 'Sesgo de información.', 'Sesgo de confirmación.'],
+                        answer: 0,
+                        analysis: 'El uso de un solo método de recolección de datos puede introducir un sesgo de selección, ya que solo los adultos mayores con acceso a internet y correo electrónico participarían en el estudio, lo que no representa a toda la población.'
+                    },
+                    {
+                        question: '¿Por qué las entrevistas a profundidad y los grupos focales habrían sido valiosos en este caso?',
+                        options: ['Para obtener más datos estadísticos.', 'Para aumentar la velocidad de la investigación.', 'Para comprender las experiencias personales y las percepciones cualitativas de los participantes.', 'Para reducir el costo de la investigación.'],
+                        answer: 2,
+                        analysis: 'Las entrevistas a profundidad y los grupos focales son metodologías cualitativas que permiten comprender las experiencias y percepciones de los participantes, lo que habría enriquecido el análisis del impacto de la digitalización.'
+                    },
+                    {
+                        question: '¿Qué es una investigación-acción participativa?',
+                        options: ['Un tipo de investigación puramente cuantitativa.', 'Una metodología donde el investigador observa a los participantes sin interactuar.', 'Un enfoque donde el investigador y la comunidad trabajan juntos para resolver un problema.', 'Una metodología que se centra en el análisis de datos históricos.'],
+                        answer: 2,
+                        analysis: 'Una investigación-acción participativa es un enfoque donde el investigador y la comunidad trabajan de forma colaborativa para identificar, analizar y resolver un problema, lo que habría sido útil para este tipo de proyecto.'
+                    }
+                ]
+            },
+            {
+                id: 'calidad-1',
+                title: 'Caso de Gestión de Calidad',
+                text: `Una empresa de producción de alimentos, "Sabores del Campo", ha implementado un Sistema de Gestión de Calidad (SGC) basado en la norma ISO 9001. Sin embargo, el SGC se ha vuelto un proceso meramente burocrático, con una gran cantidad de documentos y registros que nadie lee o utiliza. El jefe de calidad, en lugar de capacitar al personal en la importancia de los procesos, se limita a realizar auditorías internas una vez al año y a llenar formularios para cumplir con la certificación. En la línea de producción, los operarios no tienen acceso a los manuales de procedimientos y no se les ha enseñado a identificar y registrar las no conformidades. Como resultado, se producen lotes de productos con defectos que no son detectados a tiempo, lo que genera un alto nivel de desperdicio, quejas de los clientes y pérdidas financieras para la empresa.`,
+                questions: [
+                    {
+                        question: '¿Cuál es el principal fallo en la implementación del SGC en "Sabores del Campo"?',
+                        options: ['El SGC no se basa en la norma ISO 9001.', 'Se ha convertido en un proceso burocrático sin una aplicación práctica en la producción.', 'No se realizan auditorías internas de forma regular.', 'El jefe de calidad no tiene la certificación necesaria.'],
+                        answer: 1,
+                        analysis: 'El texto indica que el SGC se ha vuelto un proceso "meramente burocrático", lo que significa que la empresa no está aplicando los principios de la gestión de calidad para mejorar sus procesos, sino que solo se limita a cumplir con los requisitos formales.'
+                    },
+                    {
+                        question: '¿Qué principio de un SGC se está ignorando al no capacitar al personal de producción?',
+                        options: ['Enfoque al cliente.', 'Liderazgo.', 'Participación del personal.', 'Mejora continua.'],
+                        answer: 2,
+                        analysis: 'El principio de "Participación del personal" es fundamental en un SGC, ya que el personal en la línea de producción es quien mejor conoce el proceso y es clave para identificar y resolver problemas de calidad.'
+                    },
+                    {
+                        question: '¿Qué tipo de impacto negativo tiene el mal funcionamiento del SGC en la empresa?',
+                        options: ['Aumento de la eficiencia.', 'Reducción de los costos.', 'Pérdidas financieras y quejas de los clientes.', 'Mejora en la reputación de la empresa.'],
+                        answer: 2,
+                        analysis: 'El mal funcionamiento del SGC ha llevado a "lotes de productos con defectos", lo que resulta en "quejas de los clientes y pérdidas financieras para la empresa".'
+                    },
+                    {
+                        question: '¿Cuál debería ser el enfoque del jefe de calidad para mejorar el SGC?',
+                        options: ['Contratar a un nuevo auditor.', 'Reducir la cantidad de documentos y registros.', 'Capacitar al personal y empoderarlo para que participe en la identificación de no conformidades.', 'Eliminar las auditorías internas.'],
+                        answer: 2,
+                        analysis: 'Para que un SGC sea efectivo, es fundamental que el personal esté capacitado y participe activamente en la identificación y registro de no conformidades, en lugar de que el proceso sea solo una formalidad burocrática.'
+                    },
+                    {
+                        question: '¿Qué es una no conformidad en un SGC?',
+                        options: ['Un producto con defectos.', 'Un documento que no se ha llenado correctamente.', 'El incumplimiento de un requisito de la norma o de un procedimiento interno.', 'Una queja del cliente.'],
+                        answer: 2,
+                        analysis: 'Una no conformidad es el incumplimiento de un requisito de la norma ISO 9001 o de un procedimiento interno, lo que puede llevar a defectos en el producto o servicio.'
+                    }
+                ]
+            },
+            {
+                id: 'indicadores-1',
+                title: 'Caso de Medición (Indicadores de Gestión)',
+                text: `Una empresa de desarrollo de software, "Código Ágil", ha implementado un nuevo sistema de gestión de proyectos, pero el gerente de área ha notado que no hay una forma clara de medir el progreso. Para solucionarlo, decide establecer dos indicadores de gestión: el número de líneas de código escritas por cada desarrollador y el tiempo total que cada desarrollador pasa frente al ordenador. El gerente argumenta que estos indicadores son objetivos y fáciles de medir. Sin embargo, los desarrolladores se sienten desmotivados, ya que se están enfocando en la cantidad en lugar de la calidad del código, lo que ha llevado a un aumento en los errores y en el tiempo de depuración. Además, la colaboración entre los equipos ha disminuido, ya que cada desarrollador se concentra en su propia métrica. Como resultado, los proyectos se están entregando con retraso y con un alto número de fallos, lo que afecta la reputación de la empresa y la satisfacción de los clientes.`,
+                questions: [
+                    {
+                        question: '¿Qué error se cometió en la implementación de los indicadores de gestión?',
+                        options: ['Se usaron demasiados indicadores.', 'Los indicadores no eran medibles.', 'Los indicadores no estaban alineados con los objetivos de calidad y entrega a tiempo del proyecto.', 'Se midió el progreso de los proyectos de forma individual.'],
+                        answer: 2,
+                        analysis: 'El principal error fue que los indicadores de gestión no estaban alineados con los objetivos estratégicos del proyecto (calidad y entrega a tiempo), lo que llevó a un comportamiento no deseado por parte de los desarrolladores.'
+                    },
+                    {
+                        question: '¿Qué tipo de indicador habría sido más adecuado para medir la calidad del código?',
+                        options: ['Número de líneas de código por desarrollador.', 'Tiempo total frente al ordenador.', 'Número de errores por cada 1000 líneas de código (tasa de defectos).', 'Número de reuniones de equipo.'],
+                        answer: 2,
+                        analysis: 'Un indicador de tasa de defectos (número de errores por cada 1000 líneas de código) se habría alineado mejor con el objetivo de calidad del código, en lugar de un indicador de cantidad.'
+                    },
+                    {
+                        question: '¿Qué impacto negativo tuvo la mala selección de indicadores en el equipo de trabajo?',
+                        options: ['Aumentó la motivación y la colaboración.', 'Redujo el número de errores en el código.', 'Generó un enfoque en la cantidad en lugar de la calidad, y disminuyó la colaboración.', 'Mejoró la reputación de la empresa.'],
+                        answer: 2,
+                        analysis: 'El texto menciona que los desarrolladores se sintieron desmotivados y se enfocaron en la cantidad, lo que llevó a un aumento de los errores y a una disminución de la colaboración entre los equipos.'
+                    },
+                    {
+                        question: '¿Cuál es el propósito de un indicador de gestión?',
+                        options: ['Medir la cantidad de trabajo realizado.', 'Ayudar a los empleados a competir entre ellos.', 'Proporcionar información para la toma de decisiones y el mejoramiento continuo.', 'Aumentar la carga de trabajo de los desarrolladores.'],
+                        answer: 2,
+                        analysis: 'Un indicador de gestión debe proporcionar información relevante y de calidad para la toma de decisiones y para impulsar la mejora continua en los procesos de una organización.'
+                    },
+                    {
+                        question: '¿Qué tipo de indicador mide el número de líneas de código escritas?',
+                        options: ['De eficiencia.', 'De eficacia.', 'De calidad.', 'De impacto.'],
+                        answer: 0,
+                        analysis: 'El número de líneas de código es un indicador de eficiencia, ya que mide la cantidad de trabajo realizado en un periodo de tiempo, sin considerar la calidad o el impacto.'
+                    }
+                ]
+            },
+            {
+                id: 'control-interno-1',
+                title: 'Caso de Control Interno',
+                text: `Una entidad pública, la "Secretaría de Desarrollo Social", ha implementado un Sistema de Control Interno (SCI) para asegurar el cumplimiento de sus objetivos misionales. Sin embargo, la dirección ha percibido el SCI como un requisito legal que debe cumplirse en el papel, sin una verdadera aplicación en el día a día. Los funcionarios no han recibido capacitación sobre sus responsabilidades en el SCI y no hay canales claros para reportar irregularidades. Un empleado del área financiera descubre que se están desviando fondos de un proyecto de ayuda humanitaria a cuentas personales. El empleado, al no tener un canal de denuncia seguro ni un conocimiento claro de la estructura del SCI, teme represalias y decide no reportar el hecho. La falta de un sistema de control interno funcional permite que la irregularidad continúe sin ser detectada, lo que causa un daño fiscal al Estado, afecta a la población vulnerable y pone en riesgo la credibilidad de la entidad.`,
+                questions: [
+                    {
+                        question: '¿Qué componente del SCI falló en este caso?',
+                        options: ['El ambiente de control.', 'La evaluación de riesgos.', 'Las actividades de control.', 'La información y comunicación.'],
+                        answer: 3,
+                        analysis: 'El caso menciona que "no hay canales claros para reportar irregularidades", lo que es una falla directa en el componente de Información y Comunicación de un SCI.'
+                    },
+                    {
+                        question: '¿Qué es un Sistema de Control Interno (SCI)?',
+                        options: ['Una herramienta de contabilidad.', 'Un conjunto de leyes para prevenir el fraude.', 'Un mecanismo para sancionar a los funcionarios.', 'Un conjunto de políticas, procedimientos y mecanismos para garantizar el cumplimiento de los objetivos de la entidad.'],
+                        answer: 3,
+                        analysis: 'Un SCI es un conjunto de políticas, procedimientos y mecanismos diseñados para ayudar a una entidad a alcanzar sus objetivos de manera eficiente, efectiva y ética.'
+                    },
+                    {
+                        question: '¿Cuál es la consecuencia directa de la falta de un SCI funcional en este caso?',
+                        options: ['Un aumento en la eficiencia de la entidad.', 'Un ahorro de costos en el proyecto de ayuda humanitaria.', 'Un daño fiscal al Estado y un impacto negativo en la población vulnerable.', 'La mejora de la reputación de la entidad.'],
+                        answer: 2,
+                        analysis: 'La falta de un SCI funcional permitió que se desviaran fondos, lo que causó un "daño fiscal al Estado" y afectó a la población vulnerable.'
+                    },
+                    {
+                        question: '¿Qué debería haber hecho la dirección de la entidad para fortalecer el SCI?',
+                        options: ['Crear un nuevo reglamento sin capacitar al personal.', 'Minimizar los controles para agilizar los procesos.', 'Capacitar al personal sobre sus responsabilidades y establecer canales de denuncia seguros.', 'Esperar a que se produzcan las irregularidades para tomar medidas correctivas.'],
+                        answer: 2,
+                        analysis: 'La capacitación del personal y el establecimiento de canales de comunicación efectivos y seguros son fundamentales para que un SCI funcione y sea un mecanismo de prevención y detección de irregularidades.'
+                    },
+                    {
+                        question: '¿Qué tipo de responsabilidad podrían enfrentar los directivos por no haber implementado un SCI efectivo?',
+                        options: ['Solo responsabilidad penal.', 'Solo responsabilidad civil.', 'Responsabilidad disciplinaria, fiscal y penal.', 'Ninguna, ya que el empleado no reportó la irregularidad.'],
+                        answer: 2,
+                        analysis: 'La omisión en la implementación y el funcionamiento de un SCI puede llevar a los directivos a enfrentar responsabilidades disciplinarias, fiscales y penales, dependiendo del daño causado y de la gravedad de la omisión.'
+                    }
+                ]
+            }
+        ];
+
+        // Global variables
+        const caseTitleStart = document.getElementById('case-title-start');
+        const caseTitleReading = document.getElementById('case-title-reading');
+        const caseTextContent = document.getElementById('case-text-content');
+        const startScreen = document.getElementById('start-screen');
+        const caseReadingScreen = document.getElementById('case-reading-screen');
+        const questionsScreen = document.getElementById('questions-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const questionsContainer = document.getElementById('case-questions');
+        const startCaseBtn = document.getElementById('start-case-btn');
+        const finishReadingBtn = document.getElementById('finish-reading-btn');
+        const submitAnswersBtn = document.getElementById('submit-answers-btn');
+        const caseTextDisplay = document.getElementById('case-text-display');
+        const menuScreen = document.getElementById('menu-screen');
+        
+        let currentCase = null;
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('menu', 'start', 'case-reading', 'questions', 'results').
+         */
+        function setState(state) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+        }
+
+        /**
+         * Selects a case from the menu and loads it.
+         * @param {string} caseId - The ID of the case to load.
+         */
+        function selectCase(caseId) {
+            currentCase = cases.find(c => c.id === caseId);
+            if (currentCase) {
+                caseTitleStart.textContent = currentCase.title;
+                caseTitleReading.textContent = currentCase.title;
+                caseTextContent.innerHTML = `<p>${currentCase.text.replace(/\n/g, '</p><p>')}</p>`;
+                caseTextDisplay.innerHTML = `<p>${currentCase.text.replace(/\n/g, '</p><p>')}</p>`;
+                setState('start');
+            }
+        }
+
+        /**
+         * Starts the case study by moving to the reading screen.
+         */
+        function startCaseReading() {
+            setState('case-reading');
+        }
+
+        /**
+         * Loads the questions after the reading is finished.
+         */
+        function loadQuestions() {
+            questionsContainer.innerHTML = '';
+            currentCase.questions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50 text-left';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                questionsContainer.appendChild(questionElement);
+            });
+            setState('questions');
+        }
+
+        /**
+         * Submits the answers and shows the results.
+         */
+        function submitAnswers() {
+            const resultsContainer = document.getElementById('results-screen').querySelector('.p-6');
+            resultsContainer.innerHTML = `<p class="mb-4 text-xl font-bold">Análisis de tus respuestas:</p>`;
+            let correctAnswers = 0;
+
+            currentCase.questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                const resultElement = document.createElement('div');
+                resultElement.className = 'mb-4 text-left';
+                
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    resultElement.innerHTML = `
+                        <p class="font-bold text-emerald-600">Pregunta ${index + 1}: Correcta</p>
+                        <p class="text-sm">Análisis del caso: ${q.analysis}</p>
+                    `;
+                    correctAnswers++;
+                } else {
+                    resultElement.innerHTML = `
+                        <p class="font-bold text-red-600">Pregunta ${index + 1}: Incorrecta</p>
+                        <p class="text-sm">Respuesta correcta: ${q.options[q.answer]}</p>
+                        <p class="text-sm">Análisis del caso: ${q.analysis}</p>
+                    `;
+                }
+                resultsContainer.appendChild(resultElement);
+            });
+            
+            const scoreElement = document.createElement('p');
+            scoreElement.className = 'mt-4 text-xl font-bold text-slate-800';
+            scoreElement.textContent = `Puntuación: ${correctAnswers} de ${currentCase.questions.length}`;
+            resultsContainer.appendChild(scoreElement);
+
+            const restartButton = document.createElement('button');
+            restartButton.className = 'mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105';
+            restartButton.textContent = 'Reiniciar';
+            restartButton.onclick = () => window.location.reload();
+            resultsContainer.appendChild(restartButton);
+
+            setState('results');
+        }
+
+        // --- Event Listeners and Initial Load ---
+        startCaseBtn.addEventListener('click', startCaseReading);
+        finishReadingBtn.addEventListener('click', loadQuestions);
+        submitAnswersBtn.addEventListener('click', submitAnswers);
+
+    </script>
+
+</body>
+</html>

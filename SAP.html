@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Lectura - SAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Prueba de Lectura - SAP para proyectos</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="reading-test">
+            
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Prueba de Lectura</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">Manejo de SAP para la Gestión Empresarial</p>
+                    <p id="reading-text-content">
+                        El manejo de la herramienta SAP es un conocimiento fundamental debido a su rol central en la gestión empresarial y su amplia adopción en diversos sectores y tamaños de organizaciones. A continuación, se detalla qué implica este manejo y por qué es crucial:
+                        Definición y Propósito de SAP
+                        SAP (Systems, Applications, and Products in Data Processing, o Sistemas, Aplicaciones y Productos para el procesamiento de datos) es uno de los principales proveedores mundiales de software de Planificación de Recursos Empresariales (ERP). Fue fundado en Alemania en 1972.
+                        Su propósito fundamental es agilizar y optimizar los procesos de negocios de las empresas, modelando y automatizando áreas como producción, logística, inventario, envíos y contabilidad.
+                        Integra todos los flujos de información en una base de datos centralizada, lo que permite organizar y gestionar datos y recursos de manera automatizada, mejorando la toma de decisiones basada en análisis. Se estima que un 75% de las transacciones globales se comunican con soluciones SAP.
+                        Modularidad e Integración
+                        SAP funciona como un sistema modular. Cada módulo se destina a gestionar una sección departamental específica de la empresa, como Finanzas (FI), Control de Costos (CO), Ventas y Distribución (SD), Gestión de Materiales (MM), Gestión de Capital Humano (HCM o HR), Planificación de la Producción (PP), Mantenimiento de Planta (PM), Gestión de Proyectos (PS), Gestión de Calidad (QM), Tesorería (TR), Gestión de Relaciones con Clientes (CRM) y Business Intelligence (BI).
+                        La información generada en un módulo está disponible para los otros, permitiendo que diferentes áreas se conecten y trabajen de manera coordinada, disminuyendo los tiempos de los procesos y mejorando la toma de decisiones.
+                        Roles y Tipos de Manejo de SAP
+                        El manejo de SAP involucra diferentes perfiles profesionales:
+                        Usuarios SAP: Personas que utilizan el sistema para ejecutar sus labores diarias, como gestionar inventarios, facturación o recursos humanos.
+                        Consultores SAP: Profesionales especializados en una o varias áreas de SAP que intervienen en la configuración o parametrización del sistema, o en su mantenimiento. Se dividen en:
+                        Consultores Técnicos (ABAP, BASIS, BI BW): Se encargan de la programación, administración, instalación y actualización de servidores, seguridad, e integración de sistemas.
+                        Consultores Funcionales: Se dedican a la configuración de los módulos para satisfacer las necesidades de información de la empresa, actuando como puente entre los procesos de negocio y las funcionalidades de SAP.
+                        Técnicos Funcionales: Combinan el conocimiento del proceso funcional con la habilidad técnica para diseñar soluciones a medida cuando el SAP estándar no cumple una necesidad específica del cliente.
+                        Arquitectos de Soluciones SAP: Diseñan soluciones personalizadas basadas en SAP, integrando diferentes módulos y tecnologías como Fiori.
+                        En la Administración Pública, el manejo de SAP es un conocimiento básico o esencial para un empleo de Nivel Profesional como "PROFESIONAL ESPECIALIZADO", cuyo propósito es mejorar continuamente los procesos y objetivos de la dependencia mediante la aplicación de conocimientos especializados.
+                        Implementación y Evolución
+                        La implementación de SAP es un proceso complejo que abarca fases de planificación, diseño y creación. Requiere una estrategia detallada, un equipo específico y una auditoría constante de los procesos internos.
+                        Existen diferentes versiones de SAP, desde el tradicional SAP ECC hasta la plataforma de nueva generación SAP S/4HANA, que ofrece procesamiento de datos en tiempo real, una interfaz moderna (SAP Fiori) y mayor eficiencia, siendo la migración a S/4HANA una evolución estratégica para las empresas.
+                        Formación y Oportunidades Laborales
+                        Contar con certificaciones SAP es una inversión estratégica que valida los conocimientos y habilidades, mejorando las perspectivas laborales, el salario potencial y la credibilidad en el mercado. Estas certificaciones son reconocidas a nivel mundial.
+                        Hay una gran demanda de profesionales especializados en SAP en el mercado laboral, con salarios competitivos. Las oportunidades se encuentran en empresas multinacionales, consultorías SAP y roles estratégicos de crecimiento profesional.
+                        Se puede aprender SAP a través de recursos gratuitos (documentación oficial, cursos introductorios online) o mediante capacitación pagada en academias y cursos oficiales, que suelen ofrecer temarios estructurados, entornos de práctica y mentoría.
+                    </p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lectura</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Data for Reading Test
+        const readingTestText = `El manejo de la herramienta SAP es un conocimiento fundamental debido a su rol central en la gestión empresarial y su amplia adopción en diversos sectores y tamaños de organizaciones.
+        A continuación, se detalla qué implica este manejo y por qué es crucial:
+        Definición y Propósito de SAP
+        SAP (Systems, Applications, and Products in Data Processing, o Sistemas, Aplicaciones y Productos para el procesamiento de datos) es uno de los principales proveedores mundiales de software de Planificación de Recursos Empresariales (ERP). Fue fundado en Alemania en 1972.
+        Su propósito fundamental es agilizar y optimizar los procesos de negocios de las empresas, modelando y automatizando áreas como producción, logística, inventario, envíos y contabilidad.
+        Integra todos los flujos de información en una base de datos centralizada, lo que permite organizar y gestionar datos y recursos de manera automatizada, mejorando la toma de decisiones basada en análisis. Se estima que un 75% de las transacciones globales se comunican con soluciones SAP.
+        Modularidad e Integración
+        SAP funciona como un sistema modular. Cada módulo se destina a gestionar una sección departamental específica de la empresa, como Finanzas (FI), Control de Costos (CO), Ventas y Distribución (SD), Gestión de Materiales (MM), Gestión de Capital Humano (HCM o HR), Planificación de la Producción (PP), Mantenimiento de Planta (PM), Gestión de Proyectos (PS), Gestión de Calidad (QM), Tesorería (TR), Gestión de Relaciones con Clientes (CRM) y Business Intelligence (BI).
+        La información generada en un módulo está disponible para los otros, permitiendo que diferentes áreas se conecten y trabajen de manera coordinada, disminuyendo los tiempos de los procesos y mejorando la toma de decisiones.
+        Roles y Tipos de Manejo de SAP
+        El manejo de SAP involucra diferentes perfiles profesionales:
+        Usuarios SAP: Personas que utilizan el sistema para ejecutar sus labores diarias, como gestionar inventarios, facturación o recursos humanos.
+        Consultores SAP: Profesionales especializados en una o varias áreas de SAP que intervienen en la configuración o parametrización del sistema, o en su mantenimiento. Se dividen en:
+        Consultores Técnicos (ABAP, BASIS, BI BW): Se encargan de la programación, administración, instalación y actualización de servidores, seguridad, e integración de sistemas.
+        Consultores Funcionales: Se dedican a la configuración de los módulos para satisfacer las necesidades de información de la empresa, actuando como puente entre los procesos de negocio y las funcionalidades de SAP.
+        Técnicos Funcionales: Combinan el conocimiento del proceso funcional con la habilidad técnica para diseñar soluciones a medida cuando el SAP estándar no cumple una necesidad específica del cliente.
+        Arquitectos de Soluciones SAP: Diseñan soluciones personalizadas basadas en SAP, integrando diferentes módulos y tecnologías como Fiori.
+        En la Administración Pública, el manejo de SAP es un conocimiento básico o esencial para un empleo de Nivel Profesional como "PROFESIONAL ESPECIALIZADO", cuyo propósito es mejorar continuamente los procesos y objetivos de la dependencia mediante la aplicación de conocimientos especializados [Conversación previa, 591].
+        Implementación y Evolución
+        La implementación de SAP es un proceso complejo que abarca fases de planificación, diseño y creación. Requiere una estrategia detallada, un equipo específico y una auditoría constante de los procesos internos.
+        Existen diferentes versiones de SAP, desde el tradicional SAP ECC hasta la plataforma de nueva generación SAP S/4HANA, que ofrece procesamiento de datos en tiempo real, una interfaz moderna (SAP Fiori) y mayor eficiencia, siendo la migración a S/4HANA una evolución estratégica para las empresas.
+        Formación y Oportunidades Laborales
+        Contar con certificaciones SAP es una inversión estratégica que valida los conocimientos y habilidades, mejorando las perspectivas laborales, el salario potencial y la credibilidad en el mercado. Estas certificaciones son reconocidas a nivel mundial.
+        Hay una gran demanda de profesionales especializados en SAP en el mercado laboral, con salarios competitivos. Las oportunidades se encuentran en empresas multinacionales, consultorías SAP y roles estratégicos de crecimiento profesional.
+        Se puede aprender SAP a través de recursos gratuitos (documentación oficial, cursos introductorios online) o mediante capacitación pagada en academias y cursos oficiales, que suelen ofrecer temarios estructurados, entornos de práctica y mentoría.`;
+        
+        const readingExamQuestions = [
+            {
+                question: '¿Qué significa SAP?',
+                options: [ 'Software para Automatización de Proyectos', 'Sistemas, Aplicaciones y Productos para el procesamiento de datos', 'Soluciones Avanzadas para la Productividad', 'Servicios de Administración de Procesos' ],
+                answer: 1
+            },
+            {
+                question: 'Según el texto, ¿cuál es el propósito fundamental de SAP?',
+                options: [ 'Crear diseños de software', 'Agilizar y optimizar los procesos de negocios de las empresas', 'Ofrecer cursos de programación', 'Gestionar redes sociales' ],
+                answer: 1
+            },
+            {
+                question: '¿Qué porcentaje de las transacciones globales se comunican con soluciones SAP?',
+                options: [ '25%', '50%', '75%', '100%' ],
+                answer: 2
+            },
+            {
+                question: 'Un consultor funcional de SAP se encarga de:',
+                options: [ 'La programación del sistema', 'La instalación de servidores', 'La configuración de módulos para las necesidades de la empresa', 'El diseño de hardware' ],
+                answer: 2
+            },
+            {
+                question: '¿Qué ofrece la plataforma SAP S/4HANA?',
+                options: [ 'Una interfaz antigua', 'Procesamiento de datos en tiempo real y mayor eficiencia', 'Unicamente gestión de recursos humanos', 'Capacitación gratuita' ],
+                answer: 1
+            }
+        ];
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'reading-test') {
+                readingTextContent.textContent = readingTestText;
+            } else if (state === 'exam') {
+                startExam();
+            }
+        }
+        
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            setState('exam');
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const wordsInText = readingTestText.split(' ').length;
+            const readingSpeed = Math.round((wordsInText / readingTimeInSeconds) * 60);
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>

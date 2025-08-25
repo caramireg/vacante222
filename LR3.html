@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Lectura Mejor - Nivel 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .dot {
+            width: 1rem;
+            height: 1rem;
+            background-color: #ef4444; /* red-500 */
+            border-radius: 50%;
+            position: absolute;
+            transition: all 0.2s ease-out;
+        }
+        .word {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #334155; /* slate-700 */
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.1s linear;
+        }
+        .word-active {
+            opacity: 1;
+        }
+        .progress-bar-container {
+            width: 80%;
+            height: 0.75rem;
+            background-color: #e2e8f0; /* slate-200 */
+            border-radius: 9999px; /* rounded-full */
+            margin-top: 1.5rem;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: #10b981; /* emerald-500 */
+            border-radius: 9999px;
+            transition: width 0.3s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Juego de Lectura Rápida - Nivel 3</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="welcome">
+            
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="content-section active">
+                <p class="text-2xl text-slate-700 font-semibold mb-6 text-center">
+                    ¡Bienvenido! Has llegado a la Lección 3.
+                </p>
+                <p class="text-lg text-slate-600 mb-8">
+                    Completarás 3 fases: **Explicación**, **Ejercicios** y **Examen**.
+                </p>
+                <button id="start-btn" class="px-8 py-4 bg-emerald-500 text-white text-lg font-bold rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Comenzar Lección
+                </button>
+            </div>
+            
+            <!-- Explanation Screen -->
+            <div id="explanation-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Explicación de la Lección</h2>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-120px)]">
+                    <p class="mb-4">
+                        En esta etapa, el alumno empezará a trabajar en las técnicas correctas de la lectura ampliando el campo de ella, proyectándose a realizar lectura vertical.
+                    </p>
+                    <p class="mb-4">
+                        Por otra parte, se implementará en la realización de técnicas de velocidad, siendo ya un técnico en la Lectura Integral (equilibrio entre comprensión y velocidad).
+                    </p>
+                </div>
+                <button id="explanation-next-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entendido. Pasar a los Ejercicios
+                </button>
+            </div>
+
+            <!-- Exercises Screen -->
+            <div id="exercises-screen" class="content-section">
+                <div class="text-center w-full">
+                    <h2 id="exercise-title" class="text-3xl font-bold text-slate-800 mb-4">Ejercicios - Parte Práctica</h2>
+                    <p id="exercise-instructions" class="text-xl font-medium text-gray-700 mb-8"></p>
+                    <div id="display-area" class="relative w-full h-64 flex items-center justify-center"></div>
+                    <div class="progress-bar-container mt-auto">
+                        <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <button id="exercises-next-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Terminar ejercicios
+                </button>
+            </div>
+
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Lectura No. 3</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">NIMRUD DAG, LOS GIGANTESCOS GUARDIANES DE UN SECRETO MILENARIO</p>
+                    <p id="reading-text-content"></p>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lección</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Lección
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startBtn = document.getElementById('start-btn');
+        const explanationNextBtn = document.getElementById('explanation-next-btn');
+        const exercisesNextBtn = document.getElementById('exercises-next-btn');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        const exerciseTitle = document.getElementById('exercise-title');
+        const exerciseInstructions = document.getElementById('exercise-instructions');
+        const displayArea = document.getElementById('display-area');
+        const progressBar = document.getElementById('progress-bar');
+        
+        let exerciseInterval;
+        let currentExerciseIndex = 0;
+        const totalExercises = 7; // 7 exercises in total for the practice part
+        let isRunning = false;
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Exercise Data
+        const practiceExercises = [
+            { name: 'Rápida Percepción de Palabras', duration: 5 * 60 },
+            { name: 'Discriminación Visual', duration: 1 * 60 },
+            { name: 'Amplitud Visual para la Lectura', duration: 1 * 60 },
+            { name: 'Contra las Regresiones', duration: 60 },
+            { name: 'Reconocimiento de palabras', duration: 60 },
+            { name: 'Discriminación de Palabras', duration: 60 },
+            { name: 'Asociación de Palabras', duration: 60 }
+        ];
+
+        // Words for Ejercicio No. 1
+        const rapidPerceptionWords = [
+            ['vacas', 'condiciones', 'lobo', 'poner', 'anciano', 'baile', 'biblioteca', 'oyó', 'proyecto', 'sillas', 'hospital', 'monte', 'piña', 'bicicleta'],
+            ['meses', 'plumas', 'vienen', 'mata', 'muchacha', 'contento', 'roto', 'leña', 'daba', 'propio', 'grupo', 'encuentra', 'llega'],
+            ['banco', 'alta', 'oficina', 'dientes', 'calles', 'derecho', 'anda', 'necesario', 'brazos', 'seguro', 'pena', 'gracia', 'perdió', 'siguientes'],
+            ['bastante', 'fea', 'gloria', 'próximo', 'pensar', 'platos', 'seguida', 'nombres', 'edificio', 'lleno', 'nuevos', 'papas', 'montañas'],
+            ['acuerdo', 'jardines', 'bailar', 'inteligente', 'pelea', 'tabla', 'comen', 'llevaba', 'pusieron', 'enfermedad', 'haga', 'cartero', 'doy', 'aprender'],
+            ['corral', 'tercer', 'popular', 'conocer', 'llevaron', 'pensamiento', 'hada', 'ninguno', 'pocos', 'honor', 'oveja', 'aceite', 'tomó', 'pelear', 'corto', 'cree', 'época', 'juegan', 'locos', 'sabemos', 'jóvenes', 'vale', 'arte', 'medicina', 'real', 'piano', 'semanas'],
+            ['señores', 'fuiste', 'dije', 'alambre', 'cien', 'artista', 'palmas', 'ciego', 'entró', 'cepillo', 'plan', 'cancha', 'comunidad', 'evitar', 'largas', 'discípulos', 'propósito', 'valiente', 'bolero', 'presente', 'victoria', 'recibió', 'contar', 'abrió', 'hecha', 'honrado', 'ave', 'chocolate', 'indio', 'ciencia', 'pasto', 'lectura'],
+            ['vieron', 'belleza', 'letras', 'encabezar', 'nota', 'naranja', 'labor', 'habitación', 'servicios', 'trae', 'eléctrica', 'natural', 'evitar', 'vinieron', 'comité', 'experiencia', 'cuchillo', 'arroyo', 'llorando', 'cueva', 'título', 'felicidad', 'abrió', 'hacerlo', 'honrado', 'ejército', 'sacó', 'contenta', 'brincar', 'fuerzas', 'abril', 'perder', 'pagar'],
+            ['social', 'contó', 'mirando', 'seguridad', 'cuánto', 'pescar', 'altura', 'especial', 'vasos', 'decían', 'empezaron', 'observar', 'guitarra', 'habitaciones', 'compañero', 'carga', 'ganan', 'esposos', 'sale', 'habló', 'cámara', 'llorando', 'información', 'casos', 'insectos', 'verdadero', 'jugo', 'bailo', 'leyes', 'hacerlo', 'martillo', 'ejército', 'vuestros', 'contenta', 'labios', 'fuerzas', 'tronco', 'abril', 'alguno', 'perder', 'camas'],
+            ['junta', 'reunión', 'terminó', 'hechos', 'borradores', 'dólares', 'preciosa', 'bueyes', 'bebé', 'patos', 'volar', 'comiendo', 'compañero', 'ganan', 'sale', 'cámara', 'información', 'insectos', 'jugo', 'leyes', 'martillo', 'vuestros', 'labios', 'tronco', 'alguno', 'camas']
+        ];
+        let rapidPerceptionInterval;
+        let columnIndex = 0;
+        let wordIndex = 0;
+
+        // Word pairs for Ejercicio No. 2
+        const visualDiscriminationWords = [
+            ['par', 'mar'], ['rey', 'ley'], ['ríe', 'río'], ['pía', 'vía'], ['Sra', 'Dra'],
+            ['lío', 'río'], ['veo', 'leo'], ['mes', 'mas'], ['mía', 'ría'], ['hoy', 'hay'],
+            ['ajo', 'aja'], ['tía', 'día'], ['gol', 'col'], ['son', 'sin'], ['ves', 'vea'],
+            ['ase', 'ose'], ['oid', 'oír'], ['esa', 'asa'], ['sal', 'mal'], ['las', 'los'],
+            ['eme', 'ame'], ['par', 'por'], ['iba', 'ida'], ['veo', 'reo'], ['mía', 'día'],
+            ['red', 'sed'], ['ara', 'ama'], ['vez', 'tez'], ['oro', 'aro'], ['cal', 'sal'],
+            ['por', 'par'], ['san', 'sin'], ['dos', 'los'], ['ojo', 'oso'], ['une', 'una'],
+            ['mío', 'tío'], ['leo', 'reo'], ['vil', 'mil'], ['aro', 'ara'], ['ala', 'ama'],
+            ['ola', 'ole'], ['oso', 'eso'], ['pon', 'con'], ['mil', 'mal'], ['ora', 'ira'],
+            ['una', 'uno'], ['coz', 'hoz'], ['tal', 'tul'], ['don', 'pon']
+        ];
+        let visualDiscriminationInterval;
+        let visualDiscriminationIndex = 0;
+
+        // Visual expansion words for Ejercicio No. 3
+        const visualExpansionWords = [
+            ['otro', 'frente', 'comercio', 'imagínese', 'decoraciones', 'construcciones', 'ladrillos huecos', 'mostrador adecuado', 'circulación ambiente'],
+            ['para', 'técnicas', 'creaciones', 'del esfuerzo', 'otros esquemas', 'maneja habilidad', 'enseñan conjuntos', 'enseñanzas razonadas', 'problemas matemáticos'],
+            ['los', 'males', 'notorios', 'consecuencia', 'proceso mundial', 'falta de adaptación', 'tendencia conservadora', 'desarrollos económicos']
+        ];
+        let visualExpansionInterval;
+        let setIndex = 0;
+        let lineIndex = 0;
+
+        // Word sets for Ejercicio No. 5
+        const wordRecognitionSets = [
+            {
+                key: 'colegio',
+                words: ['cabina', 'sobre', 'cáustico', 'poético', 'colegio', 'continuo', 'tedio', 'primero', 'causa', 'fracaso', 'después', 'diurno', 'llamado', 'frío', 'finalmente', 'colegio'],
+                correctCount: 2
+            },
+            {
+                key: 'ejemplar',
+                words: ['afable', 'ejemplar', 'completo', 'negro', 'instrumento', 'afiche', 'tablero', 'unidad', 'persona', 'contagio', 'figura', 'cuidadoso', 'adición', 'lector', 'ángel', 'bosque'],
+                correctCount: 1
+            },
+            {
+                key: 'molino',
+                words: ['real', 'comprensible', 'viejo', 'caso', 'molino', 'físico', 'amigable', 'pistola', 'molino', 'misterio', 'símbolo', 'extradición', 'pestilencia', 'grande', 'cero', 'contener'],
+                correctCount: 2
+            },
+            {
+                key: 'quejas',
+                words: ['largo', 'aceptar', 'doble', 'cuidado', 'expediente', 'quejar', 'duración', 'desecado', 'culebra', 'quejas', 'habilidad', 'raramente', 'sistema', 'cada', 'sobretodo', 'penuria'],
+                correctCount: 1
+            },
+            {
+                key: 'inmóvil',
+                words: ['rey', 'ondular', 'congénito', 'tiempo', 'controlarlo', 'actuación', 'exterminar', 'inmóvil', 'zapato', 'usable', 'inmóvil', 'rápidamente', 'pobre', 'confusión', 'oculto', 'lejos'],
+                correctCount: 2
+            }
+        ];
+        let wordRecognitionInterval;
+        let recognitionSetIndex = 0;
+        let recognitionScore = 0;
+
+        // Exercise No. 6 Data (Placeholder)
+        const visualDiscriminationWords_L2 = [
+            ['piso', 'paso'], ['vaso', 'raso'], ['peso', 'paso'], ['boca', 'loca'], ['soda', 'sola'],
+            ['hizo', 'hilo'], ['olas', 'alas'], ['rato', 'reto'], ['masa', 'pasa'], ['seco', 'saco'],
+            ['moja', 'maja'], ['coma', 'cama'], ['urbe', 'orbe'], ['lado', 'lodo'], ['gozo', 'godo'],
+            ['solo', 'silo'], ['nube', 'sube'], ['caja', 'cada'], ['foto', 'loto'], ['nido', 'nado'],
+            ['loma', 'loza'], ['caña', 'daña'], ['mago', 'malo'], ['vino', 'lino'], ['miel', 'piel'],
+            ['rifo', 'rico'], ['fijo', 'hijo'], ['rosa', 'cosa'], ['paso', 'pavo'], ['sopa', 'ropa'],
+            ['saña', 'seña'], ['vaso', 'raso'], ['mozo', 'pozo'], ['pata', 'lata'], ['diga', 'saga'],
+            ['celo', 'pelo'], ['rada', 'raja'], ['dura', 'duna'], ['robo', 'rojo'], ['coz', 'hoz'],
+            ['tal', 'tul'], ['don', 'pon']
+        ];
+        let visualDiscriminationIndex_L2 = 0;
+
+        // Exercise No. 7 Data (Placeholder)
+        const associationWords = [
+            { key: 'dibujar', words: ['agricultura', 'selecto', 'lápiz', 'arranque', 'papel', 'eventual', 'varios', 'hermoso', 'agitador', 'equipo', 'carboncillo', 'número'] },
+            { key: 'secretaria', words: ['oficina', 'fortificación', 'triple', 'dental', 'batido', 'fantasma', 'jefe', 'irónico', 'escritorio', 'felonía', 'locura', 'control', 'dictado', 'constante', 'marco', 'detective'] },
+            { key: 'fábrica', words: ['claustro', 'colaborar', 'separa', 'descripción', 'castigar', 'envolver', 'operarios', 'talleres', 'motivar', 'destrucción', 'herramientas', 'cualidad', 'rápido', 'intriga', 'postrado', 'columna'] },
+            { key: 'redactor', words: ['decoración', 'fundamental', 'escenario', 'plegaria', 'relojes', 'corredor', 'revista', 'extracto', 'texto', 'actual', 'creación', 'noticia', 'irritable', 'emoción', 'mano', 'triciclo'] },
+            { key: 'aviación', words: ['ropa', 'dinero', 'errado', 'halagar', 'declaración', 'bosque', 'dentífrico', 'monasterio', 'aeropuerto', 'desordenado', 'instrumental', 'costa', 'pasajero', 'indicar', 'abanico', 'pasaje'] },
+            { key: 'deportista', words: ['cigarrillo', 'globos', 'mesa', 'eléctrico', 'competencia', 'ensalada', 'record', 'modificar', 'cabeza', 'traicionar', 'ganador', 'cajones', 'entrar', 'función', 'monstruoso', 'vital'] }
+        ];
+        let associationSetIndex = 0;
+
+        // Text for the reading test (from user input)
+        const readingTestText = "ochocientos metros de altura el Nimrud Dag o monte Nimrud. En su cumbre, árida y rocosa, yace desde hace dos mil años uno de los más grandes conjuntos monumentales de la antigüedad, elevado en honor de los dioses. Ilustra maravillosamente, por su belleza, la conjunción del Oriente y del Occidente de las culturas de Grecia, Persia y Anatolia. Fue construido en el primer siglo de nuestra era por Antioco I, rey de Comagene, como recinto sagrado, común a todos los dioses, y lugar de peregrinación para su pueblo. Labrado en la mole rocosa, el conjunto monumental comprende tres terrazas decoradas con estatuas del rey y de los dioses que, desde su base, se elevan a la altura de un edificio de cinco pisos. Las paredes de fondo de las terrazas están adornadas con altorrelieves que representan “la heroica asamblea de los antepasados reales”. En el centro de tres terrazas, más altas que ellas y que las dominan, Antioco I hizo construir un túmulo de tierra desmenuzada que forma una cúspide artificial simétrica de 50 metros de altura. ¿Es la sepultura del rey? Los arqueólogos creen que debajo del túmulo esta su tumba, pero las exploraciones realizadas hasta ahora no han permitido comprobarlo. Actualmente el monte Nimrud se eleva con una región árida en la que ha desaparecido desde hace tiempo la vieja civilización, pero hace dos mil años el pequeño reino de Comagene ocupaba una fértil llanura al pie de la cordillera del Antitauro, entre Cilicia y el Éufrates. Era un apacible estado fronterizo que separaba las grandes potencias mundiales de entonces. Roma y Persia tenían puestos los ojos en este pequeño reino que Estrabón describía como “extraordinariamente fértil aunque pequeño”. Poco se conoce de su historia, pero se sabe que en el año 64 antes de nuestra era, Pompeyo firmó un tratado de fronteras con Antioco I, y que más tarde, en el año 72 después de J.C., en tiempos del emperador Vespasiano, el país pasó a formar parte del Imperio Romano.";
+        
+        // Exam questions based on the reading test text (from user input)
+        const readingExamQuestions = [
+            {
+                question: "1. EL MONUMENTO CONSTRUIDO EN EL MONTE NIMRUD SE ENCUENTRA SOBRE:",
+                options: [ "la ladera, sin especificarse altura", "la ladera, a mil ochocientos metros de altura", "la cumbre, árida y rocosa", "la cumbre, a mil seiscientos metros de altura", "la cumbre, a dos mil metros de altura" ],
+                answer: 2 // la cumbre, árida y rocosa
+            },
+            {
+                question: "2. POR SU BELLEZA ILUSTRA MARAVILLOSAMENTE LA CONJUNCION DE LAS CULTURAS DE:",
+                options: [ "Grecia y Persia", "Grecia, Persia y Anatolia", "Grecia, Roma y Persia", "Libia, Grecia y Persia", "Roma, Persia y Anatolia" ],
+                answer: 1 // Grecia, Persia y Anatolia
+            },
+            {
+                question: "3. EL CONJUNTO FUE CONSTRUIDO POR ANTIOCO I, REY DE COMAGENE, COMO:",
+                options: [ "homenaje al tratado de fronteras firmado con Pompeyo", "base de su tumba, que se encuentra allí", "recinto sagrado común a todos los dioses", "recinto sagrado para el dios supremo de Comagene", "consecuencia de la anexión dispuesta por el emperador Vespasiano" ],
+                answer: 2 // recinto sagrado común a todos los dioses
+            },
+            {
+                question: "4. LAS PAREDES DE FONDO DE LAS TERRAZAS ESTAN ADORNADAS CON ALTARRELIEVES QUE REPRESENTAN:",
+                options: [ "la efigie del Rey Antioco I y de Pompeyo", "los funerales del rey Antioco I", "una asamblea de representantes de Persia y Comagene", "la heroica asamblea de los antepasados reales", "la suprema reunión de los dioses de Comagene" ],
+                answer: 3 // la heroica asamblea de los antepasados reales
+            },
+            {
+                question: "5. HACE DOS MIL AÑOS EL REINO DE COMAGENE ERA:",
+                options: [ "una provincia romana que estaba a punto de alcanzar su independencia", "un apacible estado fronterizo que separaba a Roma y Persia", "una región de extensión media que lindaba con Grecia y Anatolia", "un extenso imperio que abarcaba una amplia zona fértil del Asia Menor", "un pequeño pero aburrido pueblo que hostilizaba permanentemente a Persia" ],
+                answer: 1 // un apacible estado fronterizo que separaba a Roma y Persia
+            }
+        ];
+
+        const examAnswers = {
+            1: 2, // 'c'
+            2: 1, // 'b'
+            3: 2, // 'c'
+            4: 3, // 'd'
+            5: 1  // 'b'
+        };
+
+        const quizAnswers = {
+            1: false,
+            2: true,
+            3: false,
+            4: false,
+            5: true,
+            6: false,
+            7: false,
+            8: false,
+            9: true,
+            10: false
+        };
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('welcome', 'explanation', 'exercises', 'reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'exercises') {
+                runNextExercise();
+            } else if (state === 'reading-test') {
+                readingTextContent.textContent = readingTestText;
+            }
+        }
+        
+        /**
+         * Initializes the game state.
+         */
+        function startLesson() {
+            setState('explanation');
+        }
+
+        /**
+         * Runs the next exercise in the sequence.
+         */
+        function runNextExercise() {
+            if (currentExerciseIndex >= totalExercises) {
+                endExercises();
+                return;
+            }
+
+            clearInterval(exerciseInterval);
+            displayArea.innerHTML = '';
+            
+            const exercise = practiceExercises[currentExerciseIndex];
+            exerciseTitle.textContent = 'Ejercicio No. ' + (currentExerciseIndex + 1) + ' - ' + exercise.name;
+            
+            currentExerciseIndex++;
+
+            switch(currentExerciseIndex - 1) {
+                case 0: // Rápida Percepción de Palabras
+                    runRapidPerceptionExercise();
+                    break;
+                case 1: // Discriminación Visual
+                    runVisualDiscriminationExercise();
+                    break;
+                case 2: // Ampliación Visual para la Lectura
+                    runVisualExpansionExercise();
+                    break;
+                case 3: // Contra las Regresiones (Placeholder)
+                    exerciseInstructions.textContent = 'Ejercicio No. 4: Contra las Regresiones (Se requiere más información para la implementación).';
+                    setTimeout(runNextExercise, 3000);
+                    break;
+                case 4: // Reconocimiento de palabras
+                    runWordRecognitionExercise();
+                    break;
+                case 5: // Discriminación de Palabras (Placeholder)
+                    exerciseInstructions.textContent = 'Ejercicio No. 6: Discriminación de Palabras (Se requiere más información para la implementación).';
+                    setTimeout(runNextExercise, 3000);
+                    break;
+                case 6: // Asociación de Palabras (Placeholder)
+                    exerciseInstructions.textContent = 'Ejercicio No. 7: Asociación de Palabras (Se requiere más información para la implementación).';
+                    setTimeout(runNextExercise, 3000);
+                    break;
+            }
+            
+            updateProgressBar();
+        }
+
+        /**
+         * Runs the "Rápida Percepción de Palabras" exercise.
+         */
+        function runRapidPerceptionExercise() {
+            const duration = practiceExercises[0].duration;
+            exerciseInstructions.textContent = 'Deslice su mirada por la columna de palabras sin detenerse.';
+            displayArea.innerHTML = `<p id="word-display" class="text-3xl font-bold text-slate-800"></p><p id="column-counter" class="absolute bottom-4 right-4 text-sm text-gray-400">Columnas completadas: 0</p>`;
+
+            let currentColumnIndex = 0;
+            let currentWordIndex = 0;
+            const wordDisplay = document.getElementById('word-display');
+            const columnCounter = document.getElementById('column-counter');
+
+            const startExerciseTimer = Date.now();
+            const exerciseLoop = () => {
+                const elapsed = Date.now() - startExerciseTimer;
+                if (elapsed > duration * 1000) {
+                    clearInterval(exerciseInterval);
+                    runNextExercise();
+                    return;
+                }
+
+                if (currentWordIndex >= rapidPerceptionWords[currentColumnIndex].length) {
+                    currentColumnIndex++;
+                    if (currentColumnIndex >= rapidPerceptionWords.length) {
+                        currentColumnIndex = 0;
+                    }
+                    currentWordIndex = 0;
+                    columnCounter.textContent = `Columnas completadas: ${currentColumnIndex}`;
+                }
+
+                wordDisplay.textContent = rapidPerceptionWords[currentColumnIndex][currentWordIndex];
+                currentWordIndex++;
+            };
+
+            exerciseLoop();
+            exerciseInterval = setInterval(exerciseLoop, 300);
+        }
+
+        /**
+         * Runs the "Discriminación Visual" exercise.
+         */
+        function runVisualDiscriminationExercise() {
+            const duration = practiceExercises[1].duration;
+            exerciseInstructions.textContent = 'Capta las dos palabras de un solo vistazo enfocando el espacio en blanco entre ellas.';
+            displayArea.innerHTML = `<div id="word-pair-display" class="flex justify-center items-center text-3xl font-bold text-slate-800"></div>`;
+            
+            visualDiscriminationIndex = 0;
+            const wordPairDisplay = document.getElementById('word-pair-display');
+
+            const startExerciseTimer = Date.now();
+            const exerciseLoop = () => {
+                const elapsed = Date.now() - startExerciseTimer;
+                if (elapsed > duration * 1000) {
+                    clearInterval(exerciseInterval);
+                    runNextExercise();
+                    return;
+                }
+
+                if (visualDiscriminationIndex >= visualDiscriminationWords.length) {
+                    visualDiscriminationIndex = 0;
+                }
+                
+                const pair = visualDiscriminationWords[visualDiscriminationIndex];
+                wordPairDisplay.innerHTML = `<span class="mr-4">${pair[0]}</span><span class="ml-4">${pair[1]}</span>`;
+                visualDiscriminationIndex++;
+            };
+
+            exerciseLoop();
+            exerciseInterval = setInterval(exerciseLoop, 500);
+        }
+
+        /**
+         * Runs the "Ampliación Visual para la Lectura" exercise.
+         */
+        function runVisualExpansionExercise() {
+            const duration = practiceExercises[2].duration;
+            exerciseInstructions.textContent = 'Observe la vertical central. Deslice su mirada hacia abajo, captando la línea completa en una sola fijación.';
+            displayArea.innerHTML = `<div id="visual-expansion-display" class="flex flex-col justify-center items-center text-3xl font-bold text-slate-800"></div>`;
+
+            setIndex = 0;
+            lineIndex = 0;
+            const display = document.getElementById('visual-expansion-display');
+            
+            const startExerciseTimer = Date.now();
+            const exerciseLoop = () => {
+                const elapsed = Date.now() - startExerciseTimer;
+                if (elapsed > duration * 1000) {
+                    clearInterval(exerciseInterval);
+                    runNextExercise();
+                    return;
+                }
+                
+                if (lineIndex >= visualExpansionWords[setIndex].length) {
+                    setIndex++;
+                    if (setIndex >= visualExpansionWords.length) {
+                        setIndex = 0;
+                    }
+                    lineIndex = 0;
+                }
+
+                const line = visualExpansionWords[setIndex][lineIndex];
+                display.innerHTML = `<p>${line}</p>`;
+                lineIndex++;
+            };
+            
+            exerciseLoop();
+            exerciseInterval = setInterval(exerciseLoop, 500);
+        }
+
+        /**
+         * Runs the "Reconocimiento de palabras" exercise.
+         */
+        function runWordRecognitionExercise() {
+            const duration = practiceExercises[4].duration;
+            recognitionScore = 0;
+            recognitionSetIndex = 0;
+            updateRecognitionDisplay();
+
+            const startExerciseTimer = Date.now();
+            const checkDuration = () => {
+                const elapsed = Date.now() - startExerciseTimer;
+                if (elapsed > duration * 1000) {
+                    clearInterval(wordRecognitionInterval);
+                    displayArea.innerHTML = `
+                        <div class="text-center">
+                            <p class="text-2xl font-bold">¡Ejercicio completado!</p>
+                            <p class="mt-2 text-xl">Tu puntuación es: ${recognitionScore} de ${wordRecognitionSets.length}</p>
+                        </div>
+                    `;
+                    setTimeout(runNextExercise, 3000);
+                }
+            };
+            wordRecognitionInterval = setInterval(checkDuration, 1000);
+        }
+
+        function updateRecognitionDisplay() {
+            const currentSet = wordRecognitionSets[recognitionSetIndex];
+            const keyWord = currentSet.key;
+            const wordList = currentSet.words.join(' - ');
+            document.getElementById('exercise-instructions').textContent = `Encuentra la palabra clave en el conjunto. Ronda ${recognitionSetIndex + 1} de ${wordRecognitionSets.length}`;
+            displayArea.innerHTML = `
+                <div id="recognition-display" class="flex flex-col items-center w-full text-lg">
+                    <div class="w-full flex items-center mb-4">
+                        <span class="font-bold text-2xl text-slate-800 w-1/4 text-right pr-4">${keyWord}</span>
+                        <div class="w-3/4 text-left p-2 border rounded-lg">${wordList}</div>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <label for="user-count" class="mr-4 text-xl">¿Cuántas veces la viste?</label>
+                        <input type="number" id="user-count" class="w-20 p-2 border rounded-md text-center" min="0">
+                        <button id="submit-recognition-btn" class="ml-4 px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600">Siguiente</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('submit-recognition-btn').onclick = () => {
+                const userCount = document.getElementById('user-count').value;
+                const correctCount = currentSet.correctCount;
+                if (parseInt(userCount) === correctCount) {
+                    recognitionScore++;
+                }
+                recognitionSetIndex++;
+                if (recognitionSetIndex < wordRecognitionSets.length) {
+                    updateRecognitionDisplay();
+                } else {
+                    displayArea.innerHTML = `
+                        <div class="text-center">
+                            <p class="text-2xl font-bold">¡Ejercicio completado!</p>
+                            <p class="mt-2 text-xl">Tu puntuación es: ${recognitionScore} de ${wordRecognitionSets.length}</p>
+                        </div>
+                    `;
+                    setTimeout(runNextExercise, 3000);
+                }
+            };
+        }
+        
+        /**
+         * Updates the progress bar based on the current exercise.
+         */
+        function updateProgressBar() {
+            const progress = (currentExerciseIndex / totalExercises) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        /**
+         * Hides exercises and shows the button to proceed to the exam.
+         */
+        function endExercises() {
+            isRunning = false;
+            setState('reading-test');
+        }
+
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            startExam();
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            setState('exam');
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            // Calculate metrics
+            const wordsInText = readingTestText.split(' ').length;
+            const readingSpeed = Math.round((21180 / readingTimeInSeconds));
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            // Update UI with results
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            // Go to results screen
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startBtn.addEventListener('click', startLesson);
+        explanationNextBtn.addEventListener('click', () => setState('exercises'));
+        exercisesNextBtn.addEventListener('click', () => {
+            clearInterval(exerciseInterval);
+            runNextExercise();
+        });
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>

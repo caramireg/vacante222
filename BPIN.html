@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Lectura - BPIN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .game-area {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .content-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+        .content-section.active {
+            display: flex;
+        }
+        /* Estilos mejorados para la lectura */
+        #reading-text-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        #reading-text-content h3 {
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        #reading-text-content ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Game Title and Description -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-slate-800">LECTURA MEJOR</h1>
+            <p class="mt-2 text-xl text-slate-600">Prueba de Lectura - BPIN</p>
+        </div>
+        
+        <!-- Game Area (Canvas) -->
+        <div id="game-area" class="game-area relative p-8">
+            <!-- State Management -->
+            <input type="hidden" id="current-state" value="reading-test">
+            
+            <!-- Reading Test Screen -->
+            <div id="reading-test-screen" class="content-section active">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Prueba de Lectura</h2>
+                <p id="timer" class="text-4xl font-extrabold text-slate-800 mb-6">00:00</p>
+                <div class="text-left text-lg text-slate-600 overflow-y-auto max-h-[calc(100%-180px)] mb-4 p-4 border rounded-lg">
+                    <p class="font-bold text-center mb-4">Metodologías del Banco de Programas y Proyectos de Inversión Nacional (BPIN)</p>
+                    <div id="reading-text-content">
+                        <p>El Banco de Programas y Proyectos de Inversión Nacional (BPIN) es una herramienta fundamental en Colombia que articula los procesos y actores involucrados en la formulación y evaluación de proyectos de inversión pública. Su propósito es llevar a la práctica las iniciativas de desarrollo económico, social y ambiental del país, vinculando la planeación estratégica y el presupuesto. El BPIN, gestionado por el Departamento Nacional de Planeación (DNP), busca asegurar la eficiencia y calidad de la inversión pública.</p>
+
+                        <h3>1. Orígenes y Evolución del BPIN</h3>
+                        <p>El BPIN fue creado formalmente el 21 de abril de 1989 mediante la Ley 38 o Estatuto Orgánico del Presupuesto General de la Nación. Antes de su creación, la gestión de la inversión pública se caracterizaba por asignaciones presupuestales basadas en decisiones particulares, lo que a menudo resultaba en proyectos ejecutados sin parámetros técnicos adecuados, con bajo impacto e incluso inconclusos. Una primera aproximación en 1987, con apoyo de la OEA, condujo a la "Metodología para la Priorización de Proyectos en los Niveles Nacional y Regional". Posteriormente, un proyecto con apoyo del BID estableció como objetivos la implantación de un banco nacional y bancos territoriales de proyectos, así como la consolidación de una red nacional.</p>
+                        <p>La institucionalización del BPIN implicó su incorporación dentro de la organización del DNP a través de divisiones de Metodologías y de Operación y Sistemas. Este proceso fue crítico para darle continuidad a la capacitación y asistencia técnica, mantener el soporte a usuarios del software BPIN y divulgar los reglamentos operativos.</p>
+
+                        <h3>2. Componentes del BPIN</h3>
+                        <p>El diseño e implementación del BPIN se estructuró en cuatro componentes principales:</p>
+                        <ul>
+                            <li><b>Legal e Institucional:</b> Define responsabilidades, competencias y procedimientos para la operación del Banco.</li>
+                            <li><b>Metodológico:</b> Se encarga de desarrollar los soportes conceptuales y metodológicos para la formulación, evaluación, seguimiento físico y financiero de proyectos.</li>
+                            <li><b>Capacitación y Asistencia Técnica:</b> Busca ampliar los recursos humanos con conocimientos en técnicas de proyectos y el manejo de herramientas.</li>
+                            <li><b>Sistemas de Información:</b> Administra las herramientas computacionales para la gestión de proyectos, incluyendo registro, programación presupuestal y ejecución financiera.</li>
+                        </ul>
+                        
+                        <h3>3. Metodologías de Formulación y Evaluación</h3>
+                        <p>Inicialmente, la División de Metodologías creó una metodología general para la evaluación de factibilidad y priorización de proyectos, aplicable a todos los sectores. Sobre esta base, se desarrollaron 12 metodologías enfocadas a sectores específicos y una Metodología Simplificada para proyectos menores en departamentos y municipios. Estos documentos fueron compilados en el "Manual de Operaciones y Metodologías".</p>
+                        <p>En 1993, se amplió con 21 manuales metodológicos adicionales. Sin embargo, la gran variedad de metodologías llevó a un consenso sobre la necesidad de revisarlas para que fueran más útiles y a la idea de consolidar un marco conceptual básico, con cartillas guía para particularidades por tipo de proyecto. La evolución más significativa en las metodologías fue la creación de la Metodología General Ajustada (MGA):</p>
+                        <ul>
+                            <li><b>Definición:</b> La MGA es la metodología oficial para la formulación de proyectos de inversión pública en Colombia. Se estructura como una secuencia ordenada de información integrada de manera sistemática para facilitar la toma de decisiones y la gestión de proyectos.</li>
+                            <li><b>Sustento Conceptual:</b> La MGA se apoya en instrumentos internacionales como la Metodología de Marco Lógico (MML) y la Cadena de Valor (CV), adaptadas a las necesidades colombianas.</li>
+                            <li><b>Módulos/Etapas:</b> La herramienta informática MGA está conformada por cuatro módulos organizados secuencialmente: Identificación, Preparación, Evaluación y Programación.</li>
+                        </ul>
+                        
+                        <h3>4. Herramientas y Sistemas Informáticos</h3>
+                        <p>Se lanzaron diferentes versiones de software y herramientas, como el Software BPIN Original, el Nuevo BPIN (2005) y la Metodología General Ajustada (MGA) Web, una aplicación informática en línea desarrollada por el DNP para la captura de información. Actualmente, la Plataforma Integrada de Inversión Pública (PIIP) soporta el Sistema Unificado de Inversiones Públicas (SUIP).</p>
+
+                        <h3>5. Capacitación y Asistencia Técnica</h3>
+                        <p>El DNP ha liderado la capacitación y asistencia técnica para garantizar la sostenibilidad del BPIN. Se divulgaron metodologías y se crearon recursos como un canal de YouTube (Soporte MGA) y una página de ayudas MGA con tutoriales y preguntas frecuentes.</p>
+
+                        <h3>6. Retos y Perspectivas Futuras</h3>
+                        <p>A pesar de los avances, persisten desafíos en la asignación eficiente de recursos. El BPIN necesita consolidarse como una herramienta flexible y adaptable a la realidad de la inversión del país. Los retos incluyen mejorar la calidad de la información, actualizar metodologías y afrontar la frecuente rotación de funcionarios públicos.</p>
+
+                        <h3>7. Comparación BPIN/MGA y BPP</h3>
+                        <p>Existe una falta de estandarización debido a la coexistencia de la MGA (a nivel nacional) y el Banco de Programas y Proyectos (BPP) a nivel distrital en Bogotá. Aunque la MGA es percibida como más adecuada, algunas entidades distritales aún operan con el BPP. Se recomienda estandarizar la MGA a nivel nacional para unificar procesos y optimizar recursos.</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="start-test-btn" class="px-6 py-3 bg-blue-500 text-white text-base rounded-full shadow-lg hover:bg-blue-600 transition-transform transform hover:scale-105">
+                        Iniciar Lectura
+                    </button>
+                    <button id="end-test-btn" class="px-6 py-3 bg-red-500 text-white text-base rounded-full shadow-lg hover:bg-red-600 transition-transform transform hover:scale-105 hidden">
+                        Finalizar Lectura
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Screen -->
+            <div id="exam-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Cuestionario de Comprensión</h2>
+                <div id="exam-questions" class="text-left w-full max-w-lg mx-auto overflow-y-auto max-h-[calc(100%-120px)]">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+                <button id="submit-exam-btn" class="mt-8 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                    Entregar Examen
+                </button>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="content-section">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Resultados de la Lectura</h2>
+                <div class="flex flex-col items-center text-left w-full max-w-lg mx-auto p-6 bg-gray-50 rounded-lg shadow-inner">
+                    <div class="w-full text-lg mb-4">
+                        <p class="mb-2"><span class="font-bold">Tiempo de Lectura:</span> <span id="reading-time" class="text-emerald-600 font-semibold"></span> segundos</p>
+                        <p class="mb-2"><span class="font-bold">Velocidad de Lectura:</span> <span id="reading-speed" class="text-emerald-600 font-semibold"></span> PPM</p>
+                        <p class="mb-2"><span class="font-bold">Porcentaje de Comprensión:</span> <span id="comprehension-score" class="text-emerald-600 font-semibold"></span>%</p>
+                        <p class="mb-2"><span class="font-bold">Rendimiento del Lector:</span> <span id="performance-score" class="text-emerald-600 font-semibold"></span></p>
+                    </div>
+                    <button onclick="window.location.reload()" class="mt-4 px-6 py-3 bg-emerald-500 text-white text-base rounded-full shadow-lg hover:bg-emerald-600 transition-transform transform hover:scale-105">
+                        Reiniciar Prueba
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game variables
+        const gameArea = document.getElementById('game-area');
+        const currentStateInput = document.getElementById('current-state');
+        const startTestBtn = document.getElementById('start-test-btn');
+        const endTestBtn = document.getElementById('end-test-btn');
+        const submitExamBtn = document.getElementById('submit-exam-btn');
+        const timerDisplay = document.getElementById('timer');
+        const readingTextContent = document.getElementById('reading-text-content');
+        const readingTimeDisplay = document.getElementById('reading-time');
+        const readingSpeedDisplay = document.getElementById('reading-speed');
+        const comprehensionScoreDisplay = document.getElementById('comprehension-score');
+        const performanceScoreDisplay = document.getElementById('performance-score');
+        
+        let timerInterval;
+        let startTime;
+        let readingTimeInSeconds;
+
+        // Data for Reading Test
+        const readingTestText = `El Banco de Programas y Proyectos de Inversión Nacional (BPIN) es una herramienta fundamental en Colombia que articula los procesos y actores involucrados en la formulación y evaluación de proyectos de inversión pública. Su propósito es llevar a la práctica las iniciativas de desarrollo económico, social y ambiental del país, vinculando la planeación estratégica y el presupuesto. El BPIN, gestionado por el Departamento Nacional de Planeación (DNP), busca asegurar la eficiencia y calidad de la inversión pública.
+        1. Orígenes y Evolución del BPIN El BPIN fue creado formalmente el 21 de abril de 1989 mediante la Ley 38 o Estatuto Orgánico del Presupuesto General de la Nación. Antes de su creación, la gestión de la inversión pública se caracterizaba por asignaciones presupuestales basadas en decisiones particulares, lo que a menudo resultaba en proyectos ejecutados sin parámetros técnicos adecuados, con bajo impacto e incluso inconclusos.
+        Una primera aproximación en 1987, con apoyo de la OEA, condujo a la "Metodología para la Priorización de Proyectos en los Niveles Nacional y Regional". Posteriormente, un proyecto con apoyo del BID estableció como objetivos la implantación de un banco nacional y bancos territoriales de proyectos, así como la consolidación de una red nacional.
+        La institucionalización del BPIN implicó su incorporación dentro de la organización del DNP a través de divisiones de Metodologías y de Operación y Sistemas. Este proceso fue crítico para darle continuidad a la capacitación y asistencia técnica, mantener el soporte a usuarios del software BPIN y divulgar los reglamentos operativos.
+        2. Componentes del BPIN El diseño e implementación del BPIN se estructuró en cuatro componentes principales:
+        • Legal e Institucional: Define responsabilidades, competencias y procedimientos para la operación del Banco.
+        • Metodológico: Se encarga de desarrollar los soportes conceptuales y metodológicos para la formulación, evaluación, seguimiento físico y financiero de proyectos.
+        • Capacitación y Asistencia Técnica: Busca ampliar los recursos humanos con conocimientos en técnicas de proyectos y el manejo de herramientas.
+        • Sistemas de Información: Administra las herramientas computacionales para la gestión de proyectos, incluyendo registro, programación presupuestal y ejecución financiera.
+        3. Metodologías de Formulación y Evaluación
+        Inicialmente, la División de Metodologías creó una metodología general para la evaluación de factibilidad y priorización de proyectos, aplicable a todos los sectores. Sobre esta base, se desarrollaron 12 metodologías enfocadas a sectores específicos y una Metodología Simplificada para proyectos menores en departamentos y municipios. Estos documentos fueron compilados en el "Manual de Operaciones y Metodologías".
+        En 1993, se amplió con 21 manuales metodológicos adicionales. Sin embargo, la gran variedad de metodologías llevó a un consenso sobre la necesidad de revisarlas para que fueran más útiles y a la idea de consolidar un marco conceptual básico, con cartillas guía para particularidades por tipo de proyecto.
+        La evolución más significativa en las metodologías fue la creación de la Metodología General Ajustada (MGA):
+        • Definición: La MGA es la metodología oficial para la formulación de proyectos de inversión pública en Colombia. Se estructura como una secuencia ordenada de información integrada de manera sistemática para facilitar la toma de decisiones y la gestión de proyectos.
+        • Sustento Conceptual: La MGA se apoya en instrumentos internacionales como la Metodología de Marco Lógico (MML) y la Cadena de Valor (CV), adaptadas a las necesidades colombianas.
+        • Módulos/Etapas: La herramienta informática MGA está conformada por cuatro módulos organizados secuencialmente:
+            1. Identificación: Se identifica la situación negativa (problema u oportunidad), la población afectada, y se definen el objetivo general y las alternativas de solución. Utiliza el "árbol de problemas" para organizar causas y efectos.
+            2. Preparación: Se consolidan los resultados de estudios (legal, de mercado, técnico, ambiental, de riesgos, financiero) para determinar con precisión las alternativas. Se incluyen análisis de localización y la estructuración de la cadena de valor.
+            3. Evaluación: Se comparan las alternativas mediante indicadores económicos y financieros (como el Valor Presente Neto - VPN), considerando beneficios sociales, para seleccionar la más conveniente.
+            4. Programación: Permite planificar las fuentes de financiación y generar una matriz resumen de la alternativa seleccionada, reflejando indicadores de producto y gestión, fuentes de verificación y supuestos. Incluye la regionalización de productos y recursos, y la focalización en políticas transversales.
+        • Requisitos: Se requiere conocimiento detallado de la metodología y de conceptos básicos de la teoría de proyectos para diligenciarla. Además, se debe tener toda la información del proyecto antes de registrar los datos en la MGA web.
+        4. Herramientas y Sistemas Informáticos
+        • Software BPIN Original: Un sistema multiusuario que permitía el registro, actualización y gestión de información de proyectos de inversión pública, sirviendo de insumo para el POAI. Sin embargo, su versión inicial tuvo que ser sustituida.
+        • Ficha de Estadísticas Básicas de Inversión (EBI): Un formulario que resume los datos generales del proyecto y facilita el registro y actualización de la información. La MGA incluye una nueva ficha EBI.
+        • Nuevo BPIN (2005): Se lanzó esta versión con mejoras tecnológicas, reduciendo tiempos y minimizando errores, y era capaz de recibir información de la MGA y del software BPIN anterior.
+        • Sistema de Seguimiento y Evaluación de Proyectos de Inversión (SSEPI): Implementado en el 80% de los entes territoriales asistidos, con un módulo de seguimiento y evaluación.
+        • Metodología General Ajustada (MGA) Web: Una aplicación informática en línea desarrollada por el DNP para la captura de información de proyectos de inversión pública. Ha experimentado modificaciones en formularios y sistemas operativos desde 2003.
+        • Plataforma Integrada de Inversión Pública (PIIP): Es la herramienta informática que actualmente soporta el Sistema Unificado de Inversiones Públicas (SUIP) y el Banco Único de Proyectos de Inversión Pública. La viabilidad de un proyecto en la MGA lo activa inmediatamente para pasar a la PIIP. El DNP está realizando ajustes para que las entidades territoriales puedan cargar información presupuestal y de seguimiento a través de PDF como solución temporal para cuellos de botella.
+        • Otras Herramientas: Se crearon el Banco de Indicadores Sectoriales (BIS), el Banco de Costos Prototipo (BCP) y el Banco de Proyectos Exitosos (BPE) para apoyar la formulación y gestión.
+        5. Capacitación y Asistencia Técnica El DNP ha liderado la capacitación y asistencia técnica para garantizar la sostenibilidad del BPIN, inicialmente con el apoyo de ILPES y OEA. Se divulgaron la metodología general, las sectoriales y la simplificada a través de diversas modalidades de capacitación (magistrales, talleres, para replicadores). El objetivo era familiarizar a los participantes con la formulación y evaluación de proyectos, los procedimientos del banco y los procesos presupuestales. Existe un canal de YouTube (Soporte MGA) y una página de ayudas MGA con tutoriales y preguntas frecuentes. El DNP está implementando un plan de choque que incluye la capacitación interna para la dirección de estrategia regional, buscando que puedan brindar asistencia técnica en territorio y así reducir el número de casos en la mesa de ayuda.
+        6. Retos y Perspectivas Futuras A pesar de los avances, persisten desafíos en la asignación eficiente de recursos. El BPIN necesita consolidarse como una herramienta flexible y adaptable a la realidad de la inversión del país, trascendiendo el mero registro de proyectos. Los retos incluyen:
+        • Consolidarse como la fuente oficial de información primaria para la toma de decisiones.
+        • Contar con información oportuna y de calidad para minimizar asimetrías.
+        • Ofrecer instrumentos suficientes para que la priorización del gasto de inversión se realice con criterios técnicos.
+        • Resolver la integración conceptual y operativa del seguimiento de proyectos con la evaluación de políticas públicas.
+        • Implementar nuevas metodologías para la formulación diferenciada de proyectos de manera participativa y gradual, construyendo sobre las fortalezas de la MGA.
+        • Mejorar la calidad de la información sobre inversión pública.
+        • Superar la desactualización de metodologías y la ausencia de metodologías para el seguimiento y evaluación ex-post de programas y proyectos.
+        • Afrontar la frecuente rotación de funcionarios públicos y la necesidad de calificación permanente.
+        • Mejorar los sistemas de información, incluyendo la actualización de aplicaciones como BPIN y SSEPI.
+        7. Comparación BPIN/MGA y BPP La investigación destaca la existencia de dos herramientas para formular proyectos de inversión: la MGA a nivel nacional y el Banco de Programas y Proyectos (BPP) a nivel distrital en Bogotá. La coexistencia de estas herramientas ha generado una falta de estandarización en la formulación de proyectos. Se ha observado que la MGA presenta un sistema y proceso más organizado y detallado, mientras que la metodología del BPP es limitada y carece de los componentes necesarios para abordar el desarrollo actual en sostenibilidad social, económica y ambiental. Existe una familiaridad por parte de los profesionales con ambas herramientas, pero la MGA es percibida como una herramienta más adecuada por la mayoría. Las entidades distritales, aunque obligadas por la resolución 1450 de 2013 a adoptar la MGA, aún continúan operando bajo el BPP o en una transición. Se recomienda estandarizar la MGA a nivel nacional para unificar procesos y optimizar recursos.
+        --------------------------------------------------------------------------------
+        Este documento ha sido elaborado a partir de la información proporcionada en las fuentes dadas.
+        `;
+        
+        const readingExamQuestions = [
+            {
+                question: '¿Cuál es el propósito fundamental del BPIN?',
+                options: [ 'Financiar proyectos privados', 'Agilizar la contratación estatal', 'Articular la formulación y evaluación de proyectos de inversión pública', 'Gestionar el presupuesto de la nación en su totalidad' ],
+                answer: 2
+            },
+            {
+                question: 'El BPIN fue creado formalmente por:',
+                options: [ 'El DNP en 1987', 'La OEA en 1989', 'La Ley 38 de 1989', 'El BID en 1993' ],
+                answer: 2
+            },
+            {
+                question: '¿Cuántos componentes principales tiene el diseño del BPIN?',
+                options: [ 'Dos', 'Tres', 'Cuatro', 'Cinco' ],
+                answer: 2
+            },
+            {
+                question: 'La evolución más significativa en las metodologías del BPIN fue la creación de:',
+                options: [ 'El Manual de Operaciones y Metodologías', 'La Ficha de Estadísticas Básicas de Inversión (EBI)', 'La Metodología General Ajustada (MGA)', 'La Plataforma Integrada de Inversión Pública (PIIP)' ],
+                answer: 2
+            },
+            {
+                question: '¿Qué herramienta se usa actualmente para la captura de información de proyectos de inversión pública?',
+                options: [ 'El Software BPIN Original', 'La Ficha EBI', 'La Plataforma Integrada de Inversión Pública (PIIP)', 'La Metodología General Ajustada (MGA) Web' ],
+                answer: 3
+            }
+        ];
+
+        // --- State Management and UI Updates ---
+        
+        /**
+         * Sets the current state of the game and updates the UI.
+         * @param {string} state - The new state ('reading-test', 'exam', 'results').
+         */
+        function setState(state) {
+            currentStateInput.value = state;
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${state}-screen`).classList.add('active');
+            
+            if (state === 'reading-test') {
+                readingTextContent.textContent = readingTestText;
+            } else if (state === 'exam') {
+                startExam();
+            }
+        }
+        
+        /**
+         * Starts the reading test timer.
+         */
+        function startReadingTest() {
+            startTestBtn.classList.add('hidden');
+            endTestBtn.classList.remove('hidden');
+            startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        /**
+         * Ends the reading test and proceeds to the exam.
+         */
+        function endReadingTest() {
+            clearInterval(timerInterval);
+            readingTimeInSeconds = Math.floor((Date.now() - startTime) / 1000);
+            startTestBtn.classList.remove('hidden');
+            endTestBtn.classList.add('hidden');
+            setState('exam');
+        }
+
+        /**
+         * Loads and displays the exam questions.
+         */
+        function startExam() {
+            const examQuestionsContainer = document.getElementById('exam-questions');
+            examQuestionsContainer.innerHTML = '';
+            readingExamQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'mb-6 p-4 border rounded-lg bg-gray-50';
+                questionElement.innerHTML = `
+                    <p class="font-bold mb-2">${index + 1}. ${q.question}</p>
+                    ${q.options.map((option, optIndex) => `
+                        <label class="block mb-1">
+                            <input type="radio" name="question-${index}" value="${optIndex}" class="mr-2">
+                            ${option}
+                        </label>
+                    `).join('')}
+                `;
+                examQuestionsContainer.appendChild(questionElement);
+            });
+        }
+
+        /**
+         * Submits the exam and calculates the score.
+         */
+        function submitExam() {
+            let correctAnswers = 0;
+            const totalQuestions = readingExamQuestions.length;
+            
+            readingExamQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question-${index}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === q.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const wordsInText = readingTestText.split(' ').length;
+            const readingSpeed = Math.round((wordsInText / readingTimeInSeconds) * 60);
+            const comprehension = Math.round((correctAnswers / totalQuestions) * 100);
+            const performance = Math.round((readingSpeed * comprehension) / 100);
+
+            readingTimeDisplay.textContent = readingTimeInSeconds;
+            readingSpeedDisplay.textContent = readingSpeed;
+            comprehensionScoreDisplay.textContent = comprehension;
+            performanceScoreDisplay.textContent = performance;
+            
+            setState('results');
+        }
+
+        // --- Event Listeners ---
+        startTestBtn.addEventListener('click', startReadingTest);
+        endTestBtn.addEventListener('click', endReadingTest);
+        submitExamBtn.addEventListener('click', submitExam);
+    </script>
+
+</body>
+</html>
